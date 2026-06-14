@@ -32,15 +32,15 @@ void main() {
   vec2 uv  = gl_FragCoord.xy / u_res.xy;
   float ar = u_res.x / u_res.y;
   vec2 p   = vec2(uv.x * ar, uv.y);
-  float t  = u_time * 0.035;
+  float t  = u_time * 0.07;
 
   vec2  q = vec2(fbm(p + vec2(0.0, t)), fbm(p + vec2(3.7, -t * 0.8)));
   float f = fbm(p + q * 1.5 + vec2(t * 0.4, t * 0.25));
 
-  // neon yellow base — wisps stay in #ccff00 family, darks near black
+  // neon yellow base — sparse wisps, mostly dark
   vec3 neon  = vec3(0.80, 1.0, 0.0);  // #ccff00
   vec3 dark  = vec3(0.02, 0.03, 0.0);
-  vec3 col   = mix(dark, neon, pow(f, 1.4));
+  vec3 col   = mix(dark, neon, pow(f, 2.8));
 
   // vignette
   float vig = smoothstep(1.1, 0.2, length(uv - 0.5));
