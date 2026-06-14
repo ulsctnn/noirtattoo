@@ -44,7 +44,7 @@ export default function HeroSection() {
               display: "flex",
               flexDirection: "column",
               justifyContent: "center",
-              padding: "60px 32px 60px 56px",
+              padding: "60px 32px 60px 140px",
             }}
           >
             <h1
