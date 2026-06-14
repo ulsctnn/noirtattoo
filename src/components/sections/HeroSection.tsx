@@ -64,7 +64,7 @@ export default function HeroSection() {
         {/* Center: portrait image */}
         <div style={{ position: "relative", overflow: "hidden" }}>
           <Image
-            src="/images/hero-bg.webp"
+            src="/images/hero1.png"
             alt="Hero portrait"
             fill
             priority
