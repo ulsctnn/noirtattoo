@@ -69,6 +69,7 @@ export default function HeroSection() {
                 color: "#ccff00",
                 letterSpacing: "0.12em",
                 margin: 0,
+                whiteSpace: "nowrap",
                 textShadow: "0 0 20px rgba(204,255,0,0.4)",
               }}
             >
