@@ -20,8 +20,6 @@ export default function Home() {
       <ContactSection />
       <FooterSection />
       <FloatingNav />
-      {/* Bottom padding so nav doesn't overlap footer */}
-      <div style={{ height: 120 }} />
     </main>
   );
 }
