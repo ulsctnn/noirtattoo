@@ -51,9 +51,15 @@ export default function Contact() {
             </div>
             <div>
               <p className="text-xs tracking-[0.2em] uppercase mb-1" style={{ color: "var(--accent)" }}>
+                Phone
+              </p>
+              <p style={{ color: "#888" }}>0 551 721 12 70</p>
+            </div>
+            <div>
+              <p className="text-xs tracking-[0.2em] uppercase mb-1" style={{ color: "var(--accent)" }}>
                 Email
               </p>
-              <p style={{ color: "#888" }}>hello@noirtattoo.com</p>
+              <p style={{ color: "#888" }}>thevoidink@gmail.com</p>
             </div>
             <div>
               <p className="text-xs tracking-[0.2em] uppercase mb-1" style={{ color: "var(--accent)" }}>
@@ -65,7 +71,7 @@ export default function Contact() {
               <p className="text-xs tracking-[0.2em] uppercase mb-1" style={{ color: "var(--accent)" }}>
                 Instagram
               </p>
-              <p style={{ color: "#888" }}>@noirtattoo</p>
+              <a href="https://www.instagram.com/inkthevoid.tattoo/" target="_blank" rel="noopener noreferrer" style={{ color: "#888" }}>@inkthevoid.tattoo</a>
             </div>
           </motion.div>
         </div>

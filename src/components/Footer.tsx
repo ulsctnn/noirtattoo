@@ -17,14 +17,20 @@ export default function Footer() {
         </div>
 
         <div className="flex items-center gap-8">
-          {["Instagram", "TikTok", "WhatsApp"].map((s) => (
+          {[
+            { label: "Instagram", href: "https://www.instagram.com/inkthevoid.tattoo/" },
+            { label: "TikTok", href: "#" },
+            { label: "WhatsApp", href: "https://wa.me/905517211270" },
+          ].map((s) => (
             <a
-              key={s}
-              href="#"
+              key={s.label}
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-xs tracking-[0.15em] uppercase transition-colors duration-300 hover:text-[#c9a96e]"
               style={{ color: "#555" }}
             >
-              {s}
+              {s.label}
             </a>
           ))}
         </div>
