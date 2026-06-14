@@ -49,7 +49,7 @@ export default function LogoMarquee() {
                 sizes="240px"
                 style={{
                   objectFit: "contain",
-                  filter: "grayscale(1) brightness(0) invert(1)",
+                  filter: "grayscale(1) brightness(1.1) contrast(1.05)",
                 }}
               />
             </div>
