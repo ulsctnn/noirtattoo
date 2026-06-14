@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 
 const navLinks = [
   { label: "ANASAYFA", href: "/" },
@@ -96,33 +97,7 @@ export default function FloatingNav() {
 
         {/* Nav links */}
         {navLinks.map((link) => (
-          <Link
-            key={link.label}
-            href={link.href}
-            style={{
-              position: "relative",
-              zIndex: 1,
-              fontSize: "clamp(9px, 2.4vw, 11px)",
-              fontFamily: "var(--font-kode), monospace",
-              fontWeight: 500,
-              color: "#111111",
-              textDecoration: "none",
-              letterSpacing: "0.07em",
-              padding: "10px clamp(9px, 3vw, 18px)",
-              borderRadius: "100px",
-              whiteSpace: "nowrap",
-              transition: "background 0.2s, color 0.2s",
-            }}
-            onMouseEnter={(e) => {
-              (e.currentTarget as HTMLElement).style.background =
-                "rgba(0,0,0,0.06)";
-            }}
-            onMouseLeave={(e) => {
-              (e.currentTarget as HTMLElement).style.background = "transparent";
-            }}
-          >
-            {link.label}
-          </Link>
+          <NavItem key={link.label} href={link.href} label={link.label} />
         ))}
 
         {/* Divider */}
@@ -139,59 +114,118 @@ export default function FloatingNav() {
         />
 
         {/* Contact button — inner liquid glass pill */}
-        <Link
-          href="/contact"
-          style={{
-            position: "relative",
-            zIndex: 1,
-            display: "flex",
-            alignItems: "center",
-            borderRadius: "100px",
-            padding: "10px clamp(12px, 3.2vw, 22px)",
-            fontSize: "clamp(9px, 2.4vw, 11px)",
-            fontFamily: "var(--font-kode), monospace",
-            fontWeight: 500,
-            letterSpacing: "0.07em",
-            textDecoration: "none",
-            whiteSpace: "nowrap",
-            color: "#ffffff",
-            overflow: "hidden",
-            background: "transparent",
-          }}
-        >
-          {/* Dark glass shell */}
-          <div
-            aria-hidden="true"
-            style={{
-              position: "absolute",
-              inset: 0,
-              borderRadius: "100px",
-              background: "rgba(0,0,0,0.75)",
-              backdropFilter: "blur(8px) saturate(150%)",
-              WebkitBackdropFilter: "blur(8px) saturate(150%)",
-            }}
-          />
-          {/* Liquid distortion on button */}
-          <div
-            aria-hidden="true"
-            style={{
-              position: "absolute",
-              inset: 0,
-              borderRadius: "100px",
-              backdropFilter: 'url("#navbar-glass")',
-              WebkitBackdropFilter: 'url("#navbar-glass")',
-              zIndex: 0,
-              pointerEvents: "none",
-            }}
-          />
-          {/* Glass rim shadow */}
-          <div
-            aria-hidden="true"
-            style={{
-              position: "absolute",
-              inset: 0,
-              borderRadius: "100px",
-              boxShadow: `
+        <ContactButton />
+      </nav>
+    </>
+  );
+}
+
+function NavItem({ href, label }: { href: string; label: string }) {
+  const [hover, setHover] = useState(false);
+  return (
+    <Link
+      href={href}
+      onMouseEnter={() => setHover(true)}
+      onMouseLeave={() => setHover(false)}
+      onFocus={() => setHover(true)}
+      onBlur={() => setHover(false)}
+      style={{
+        position: "relative",
+        zIndex: 1,
+        fontSize: "clamp(9px, 2.4vw, 11px)",
+        fontFamily: "var(--font-kode), monospace",
+        fontWeight: 500,
+        color: hover ? "#000000" : "#111111",
+        textDecoration: "none",
+        letterSpacing: hover ? "0.12em" : "0.07em",
+        padding: "10px clamp(9px, 3vw, 18px)",
+        borderRadius: "100px",
+        whiteSpace: "nowrap",
+        background: hover ? "rgba(0,0,0,0.07)" : "transparent",
+        boxShadow: hover ? "inset 0 0 0 1px rgba(0,0,0,0.08)" : "none",
+        transform: hover ? "translateY(-1px) scale(1.04)" : "translateY(0) scale(1)",
+        transition:
+          "transform 0.25s cubic-bezier(0.34,1.56,0.64,1), background 0.25s ease, color 0.2s ease, letter-spacing 0.25s ease, box-shadow 0.25s ease",
+      }}
+    >
+      {label}
+    </Link>
+  );
+}
+
+function ContactButton() {
+  const [hover, setHover] = useState(false);
+  return (
+    <Link
+      href="/contact"
+      onMouseEnter={() => setHover(true)}
+      onMouseLeave={() => setHover(false)}
+      onFocus={() => setHover(true)}
+      onBlur={() => setHover(false)}
+      style={{
+        position: "relative",
+        zIndex: 1,
+        display: "flex",
+        alignItems: "center",
+        borderRadius: "100px",
+        padding: "10px clamp(12px, 3.2vw, 22px)",
+        fontSize: "clamp(9px, 2.4vw, 11px)",
+        fontFamily: "var(--font-kode), monospace",
+        fontWeight: 500,
+        letterSpacing: hover ? "0.12em" : "0.07em",
+        textDecoration: "none",
+        whiteSpace: "nowrap",
+        color: "#ffffff",
+        overflow: "hidden",
+        background: "transparent",
+        transform: hover ? "translateY(-1px) scale(1.06)" : "translateY(0) scale(1)",
+        transition:
+          "transform 0.25s cubic-bezier(0.34,1.56,0.64,1), letter-spacing 0.25s ease",
+      }}
+    >
+      {/* Dark glass shell */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          inset: 0,
+          borderRadius: "100px",
+          background: hover ? "rgba(0,0,0,0.88)" : "rgba(0,0,0,0.75)",
+          backdropFilter: "blur(8px) saturate(150%)",
+          WebkitBackdropFilter: "blur(8px) saturate(150%)",
+          transition: "background 0.25s ease",
+        }}
+      />
+      {/* Liquid distortion on button */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          inset: 0,
+          borderRadius: "100px",
+          backdropFilter: 'url("#navbar-glass")',
+          WebkitBackdropFilter: 'url("#navbar-glass")',
+          zIndex: 0,
+          pointerEvents: "none",
+        }}
+      />
+      {/* Glass rim shadow */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          inset: 0,
+          borderRadius: "100px",
+          boxShadow: hover
+            ? `
+                inset 3px 3px 0.5px -3px rgba(255,255,255,1),
+                inset -3px -3px 0.5px -3px rgba(255,255,255,0.95),
+                inset 1px 1px 1px -0.5px rgba(255,255,255,0.7),
+                inset -1px -1px 1px -0.5px rgba(255,255,255,0.7),
+                inset 0 0 6px 6px rgba(255,255,255,0.12),
+                0 4px 16px rgba(204,255,0,0.30)
+              `
+            : `
                 inset 3px 3px 0.5px -3px rgba(255,255,255,0.9),
                 inset -3px -3px 0.5px -3px rgba(255,255,255,0.85),
                 inset 1px 1px 1px -0.5px rgba(255,255,255,0.6),
@@ -199,14 +233,24 @@ export default function FloatingNav() {
                 inset 0 0 6px 6px rgba(255,255,255,0.08),
                 0 2px 8px rgba(0,0,0,0.25)
               `,
-              border: "1px solid rgba(255,255,255,0.18)",
-              zIndex: 1,
-              pointerEvents: "none",
-            }}
-          />
-          <span style={{ position: "relative", zIndex: 2 }}>İLETİŞİM +</span>
-        </Link>
-      </nav>
-    </>
+          border: hover
+            ? "1px solid rgba(204,255,0,0.35)"
+            : "1px solid rgba(255,255,255,0.18)",
+          zIndex: 1,
+          pointerEvents: "none",
+          transition: "box-shadow 0.25s ease, border 0.25s ease",
+        }}
+      />
+      <span
+        style={{
+          position: "relative",
+          zIndex: 2,
+          color: hover ? "#ccff00" : "#ffffff",
+          transition: "color 0.2s ease",
+        }}
+      >
+        İLETİŞİM +
+      </span>
+    </Link>
   );
 }
