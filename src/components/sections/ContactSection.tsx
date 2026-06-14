@@ -9,7 +9,7 @@ export default function ContactSection() {
       style={{
         width: "100%",
         padding: "0 8px 8px",
-        background: "#000000",
+        background: "#ffffff",
       }}
     >
       <div

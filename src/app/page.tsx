@@ -10,7 +10,7 @@ import FooterSection from "@/components/FooterSection";
 
 export default function Home() {
   return (
-    <main style={{ background: "#000000" }}>
+    <main style={{ background: "#ffffff" }}>
       <HeroSection />
       <ProjectsSection />
       <AboutSection />

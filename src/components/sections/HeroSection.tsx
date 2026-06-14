@@ -9,7 +9,7 @@ export default function HeroSection() {
       style={{
         width: "100%",
         padding: "8px",
-        background: "#000000",
+        background: "#ffffff",
       }}
     >
       <div

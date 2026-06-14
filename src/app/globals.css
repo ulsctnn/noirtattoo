@@ -22,13 +22,13 @@
   --font-body: var(--font-inter), Inter, sans-serif;
 
   /* Layout */
-  --section-radius: 32px;
+  --section-radius: 160px;
   --section-padding: 8px;
   --container-max: 1360px;
 }
 
 @theme inline {
-  --color-background: var(--black);
+  --color-background: var(--white);
   --color-foreground: var(--white);
   --color-card: var(--card-bg);
   --color-muted: var(--gray-600);
@@ -42,11 +42,11 @@
 }
 
 html {
-  background: #000000;
+  background: #ffffff;
 }
 
 body {
-  background: #000000;
+  background: #ffffff;
   color: #ffffff;
   font-family: var(--font-body);
   overflow-x: hidden;
