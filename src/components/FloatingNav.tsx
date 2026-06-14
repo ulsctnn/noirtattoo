@@ -3,10 +3,9 @@
 import Link from "next/link";
 
 const navLinks = [
-  { label: "HOME", href: "#" },
-  { label: "ABOUT", href: "#about" },
-  { label: "PROJECTS", href: "#projects" },
-  { label: "JOURNAL", href: "#journal" },
+  { label: "HOME", href: "/" },
+  { label: "ABOUT", href: "/about" },
+  { label: "PROJECTS", href: "/projects" },
 ];
 
 function GlassFilter() {
@@ -140,7 +139,7 @@ export default function FloatingNav() {
 
         {/* Contact button — inner liquid glass pill */}
         <Link
-          href="#contact"
+          href="/contact"
           style={{
             position: "relative",
             zIndex: 1,
