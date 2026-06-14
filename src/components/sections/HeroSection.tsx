@@ -90,7 +90,7 @@ export default function HeroSection() {
             zIndex: 2,
           }}
         >
-          <LiquidStarButton href="/contact" duration={3} lightWidth={60} lightColor="#ffffff">
+          <LiquidStarButton href="/contact" duration={3} ringWidth={2} lightColor="#ffffff">
             RANDEVU AL
           </LiquidStarButton>
         </div>
