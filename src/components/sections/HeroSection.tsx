@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import { LiquidStarButton } from "@/components/ui/liquid-star-button";
 
 export default function HeroSection() {
   return (
@@ -80,97 +80,19 @@ export default function HeroSection() {
           <div />
         </div>
 
-        {/* Bottom center: Randevu Al liquid glass button */}
+        {/* Bottom center: Randevu Al — liquid glass + star orbit */}
         <div
           style={{
             position: "absolute",
-            bottom: "48px",
+            bottom: "clamp(24px, 5vh, 56px)",
             left: "50%",
             transform: "translateX(-50%)",
             zIndex: 2,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
           }}
         >
-          {/* Outer spinning dashed ring */}
-          <div
-            style={{
-              position: "absolute",
-              width: "160px",
-              height: "160px",
-              borderRadius: "50%",
-              border: "1.5px dashed rgba(255,255,255,0.55)",
-              animation: "spinRing 5s linear infinite",
-              pointerEvents: "none",
-            }}
-          />
-
-          {/* Inner counter-spinning ring with dots */}
-          <div
-            style={{
-              position: "absolute",
-              width: "130px",
-              height: "130px",
-              borderRadius: "50%",
-              border: "1px solid rgba(255,255,255,0.2)",
-              animation: "spinRingReverse 8s linear infinite",
-              pointerEvents: "none",
-            }}
-          >
-            {/* Dot markers */}
-            {[0, 120, 240].map((deg) => (
-              <div
-                key={deg}
-                style={{
-                  position: "absolute",
-                  width: "6px",
-                  height: "6px",
-                  borderRadius: "50%",
-                  background: "#ffffff",
-                  top: "50%",
-                  left: "50%",
-                  marginTop: "-3px",
-                  marginLeft: "-3px",
-                  transform: `rotate(${deg}deg) translateX(62px)`,
-                  boxShadow: "0 0 6px rgba(255,255,255,0.8)",
-                }}
-              />
-            ))}
-          </div>
-
-          {/* Liquid glass button */}
-          <Link
-            href="/contact"
-            style={{
-              position: "relative",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              borderRadius: "100px",
-              padding: "16px 32px",
-              fontSize: "12px",
-              fontFamily: "var(--font-kode), monospace",
-              fontWeight: 600,
-              letterSpacing: "0.12em",
-              textDecoration: "none",
-              color: "#ffffff",
-              whiteSpace: "nowrap",
-              background: "rgba(255,255,255,0.15)",
-              backdropFilter: "blur(24px) saturate(180%)",
-              WebkitBackdropFilter: "blur(24px) saturate(180%)",
-              border: "1px solid rgba(255,255,255,0.4)",
-              animation: "pulseGlow 2.5s ease-in-out infinite",
-              boxShadow: `
-                inset 1px 1px 1px -0.5px rgba(255,255,255,0.7),
-                inset -1px -1px 1px -0.5px rgba(255,255,255,0.4),
-                inset 0 0 8px 4px rgba(255,255,255,0.08),
-                0 4px 20px rgba(0,0,0,0.2)
-              `,
-            }}
-          >
+          <LiquidStarButton href="/contact" duration={3} lightWidth={130} lightColor="#ffffff">
             RANDEVU AL
-          </Link>
+          </LiquidStarButton>
         </div>
       </div>
     </section>
