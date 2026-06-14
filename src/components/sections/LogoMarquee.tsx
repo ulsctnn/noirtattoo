@@ -25,7 +25,7 @@ export default function LogoMarquee() {
           position: "relative",
           overflow: "hidden",
           background: "#000000",
-          padding: "72px 0",
+          padding: "50px 0",
           borderRadius: 100,
         }}
       >
