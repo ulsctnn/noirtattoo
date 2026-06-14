@@ -1,18 +1,40 @@
 @import "tailwindcss";
 
 :root {
-  --background: #080808;
-  --foreground: #f0ede8;
-  --accent: #c9a96e;
-  --muted: #2a2a2a;
-  --border: #1e1e1e;
+  /* Magnetto color palette */
+  --black: #000000;
+  --card-bg: #161616;
+  --card-bg-alt: #1a1a1a;
+  --white: #ffffff;
+  --gray-700: #454545;
+  --gray-600: #707070;
+  --gray-500: #9ba1a5;
+  --gray-300: #f2f2f2;
+  --client-box: rgba(99, 99, 99, 0.24);
+  --white-06: rgba(255, 255, 255, 0.06);
+  --white-24: rgba(255, 255, 255, 0.24);
+  --white-32: rgba(255, 255, 255, 0.32);
+  --black-24: rgba(0, 0, 0, 0.24);
+
+  /* Typography */
+  --font-display: "Times New Roman", Times, serif;
+  --font-mono: var(--font-kode), "Kode Mono", monospace;
+  --font-body: var(--font-inter), Inter, sans-serif;
+
+  /* Layout */
+  --section-radius: 32px;
+  --section-padding: 8px;
+  --container-max: 1360px;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-accent: var(--accent);
-  --font-sans: var(--font-geist-sans);
+  --color-background: var(--black);
+  --color-foreground: var(--white);
+  --color-card: var(--card-bg);
+  --color-muted: var(--gray-600);
+  --color-border: var(--gray-700);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-mono);
 }
 
 * {
@@ -20,27 +42,67 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  background: #000000;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans, "Inter", sans-serif);
+  background: #000000;
+  color: #ffffff;
+  font-family: var(--font-body);
   overflow-x: hidden;
 }
 
+/* Section card pattern */
+.section-card {
+  background: var(--card-bg);
+  border-radius: var(--section-radius);
+  overflow: hidden;
+}
+
+/* Hide scrollbar */
 ::-webkit-scrollbar {
-  width: 3px;
+  display: none;
 }
-::-webkit-scrollbar-track {
-  background: var(--background);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--accent);
+* {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--background);
+  background: #ffffff;
+  color: #000000;
+}
+
+/* Kode Mono headings */
+.font-mono-display {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+/* Times New Roman display */
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+/* Utility: section wrapper spacing */
+.section-wrap {
+  padding: var(--section-padding);
+}
+
+/* Counter animation */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Fade up entry animation */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.7s ease forwards;
 }
