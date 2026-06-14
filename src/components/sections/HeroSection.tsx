@@ -25,7 +25,7 @@ export default function HeroSection() {
           alt="Hero portrait"
           fill
           priority
-          style={{ objectFit: "cover", objectPosition: "center 30%" }}
+          style={{ objectFit: "cover", objectPosition: "center 40%" }}
         />
 
         {/* Text overlay */}
