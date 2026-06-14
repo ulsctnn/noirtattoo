@@ -36,9 +36,9 @@ export default function LogoMarquee() {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                height: 80,
-                width: 180,
-                marginRight: 64,
+                height: 140,
+                width: 240,
+                marginRight: 28,
                 position: "relative",
               }}
             >
@@ -46,8 +46,11 @@ export default function LogoMarquee() {
                 src={src}
                 alt={`Logo ${(i % LOGOS.length) + 1}`}
                 fill
-                sizes="180px"
-                style={{ objectFit: "contain" }}
+                sizes="240px"
+                style={{
+                  objectFit: "contain",
+                  filter: "brightness(0) invert(1)",
+                }}
               />
             </div>
           ))}

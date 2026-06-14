@@ -152,10 +152,6 @@ body {
   animation: logoMarquee 40s linear infinite;
 }
 
-.logo-marquee-track:hover {
-  animation-play-state: paused;
-}
-
 /* Fade masks at edges */
 .logo-marquee-fade {
   position: absolute;
