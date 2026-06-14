@@ -69,6 +69,7 @@ export function LiquidStarButton({
           style={
             {
               position: "absolute",
+              inset: 0,
               aspectRatio: "1 / 1",
               width: "var(--light-width)",
               background:
@@ -77,9 +78,6 @@ export function LiquidStarButton({
               offsetDistance: "0%",
               animation:
                 "star-btn calc(var(--duration) * 1s) linear infinite",
-              // Center the element on the path point
-              transform: "translate(-50%, -50%)",
-              offsetAnchor: "50% 50%",
             } as CSSProperties
           }
         />
