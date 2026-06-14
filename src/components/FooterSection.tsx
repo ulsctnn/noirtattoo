@@ -58,8 +58,8 @@ export default function FooterSection() {
       <div
         className="section-card"
         style={{
-          padding: "60px",
-          minHeight: 800,
+          padding: "40px 60px",
+          minHeight: 400,
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
@@ -188,22 +188,8 @@ export default function FooterSection() {
           </div>
         </div>
 
-        {/* Büyük wordmark */}
-        <div style={{ marginTop: "auto", paddingTop: "60px" }}>
-          <h1
-            style={{
-              fontSize: "clamp(80px, 12vw, 180px)",
-              fontFamily: "var(--font-kode), monospace",
-              fontWeight: 500,
-              color: "rgba(255,255,255,0.15)",
-              letterSpacing: "-0.04em",
-              lineHeight: 1,
-              margin: "0 0 24px",
-            }}
-          >
-            NOIR
-          </h1>
-
+        {/* Alt copyright */}
+        <div style={{ marginTop: "32px", borderTop: "1px solid rgba(255,255,255,0.08)", paddingTop: "20px" }}>
           <p
             style={{
               fontSize: "12px",
