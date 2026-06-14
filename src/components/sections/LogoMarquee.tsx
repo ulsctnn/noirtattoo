@@ -31,6 +31,7 @@ export default function LogoMarquee() {
           {track.map((src, i) => (
             <div
               key={i}
+              className="group"
               style={{
                 flex: "0 0 auto",
                 display: "flex",
@@ -47,10 +48,7 @@ export default function LogoMarquee() {
                 alt={`Logo ${(i % LOGOS.length) + 1}`}
                 fill
                 sizes="240px"
-                style={{
-                  objectFit: "contain",
-                  filter: "grayscale(1) brightness(1.1) contrast(1.05)",
-                }}
+                className="object-contain grayscale opacity-45 transition-all duration-500 group-hover:grayscale-0 group-hover:opacity-95"
               />
             </div>
           ))}
