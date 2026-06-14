@@ -25,8 +25,8 @@ export default function LogoMarquee() {
           position: "relative",
           overflow: "hidden",
           background: "#000000",
-          padding: "48px 0",
-          borderRadius: 48,
+          padding: "72px 0",
+          borderRadius: 72,
         }}
       >
         {/* Animated WebGL shader background */}
@@ -46,9 +46,9 @@ export default function LogoMarquee() {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                height: 140,
-                width: 240,
-                marginRight: 28,
+                height: 180,
+                width: 300,
+                marginRight: 36,
                 position: "relative",
               }}
             >
