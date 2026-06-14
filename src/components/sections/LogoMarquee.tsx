@@ -3,7 +3,12 @@
 import Image from "next/image";
 import LogoShader from "./LogoShader";
 
-const LOGOS = Array.from({ length: 11 }, (_, i) => `/logolar/logo${i + 1}.png`);
+// Dark logos use the white-outlined variants so they read on the shader bg.
+const OUTLINED = new Set([2, 3, 9, 10]);
+const LOGOS = Array.from({ length: 11 }, (_, i) => {
+  const n = i + 1;
+  return `/logolar/logo${n}${OUTLINED.has(n) ? "-outline" : ""}.png`;
+});
 
 export default function LogoMarquee() {
   // Duplicate the list so the track can loop seamlessly
