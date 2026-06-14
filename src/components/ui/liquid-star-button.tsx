@@ -14,7 +14,7 @@ export function LiquidStarButton({
   href = "/contact",
   children,
   duration = 3,
-  lightWidth = 120,
+  lightWidth = 60,
   lightColor = "#ffffff",
 }: LiquidStarButtonProps) {
   const ref = useRef<HTMLAnchorElement>(null);
@@ -81,7 +81,8 @@ export function LiquidStarButton({
             aspectRatio: "1 / 1",
             width: "var(--light-width)",
             background:
-              "radial-gradient(ellipse at center, var(--light-color) 0%, rgba(255,255,255,0.6) 20%, transparent 60%)",
+              "radial-gradient(circle at center, var(--light-color) 0%, var(--light-color) 12%, rgba(255,255,255,0.5) 35%, transparent 70%)",
+            filter: "blur(1px)",
             offsetPath: "var(--path)",
             offsetDistance: "0%",
             animation: "star-btn calc(var(--duration) * 1s) linear infinite",
