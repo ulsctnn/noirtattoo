@@ -5,13 +5,9 @@ import LogoShader from "./LogoShader";
 
 // Dark logos use the white-outlined variants so they read on the shader bg.
 const OUTLINED = new Set([2, 3, 9, 10]);
-// Bump when an outlined PNG is re-edited, to bust the Next/Image cache.
-const OUTLINE_V = 2;
 const LOGOS = Array.from({ length: 11 }, (_, i) => {
   const n = i + 1;
-  return OUTLINED.has(n)
-    ? `/logolar/logo${n}-outline.png?v=${OUTLINE_V}`
-    : `/logolar/logo${n}.png`;
+  return `/logolar/logo${n}${OUTLINED.has(n) ? "-outline" : ""}.png`;
 });
 
 export default function LogoMarquee() {
@@ -61,6 +57,7 @@ export default function LogoMarquee() {
                 alt={`Logo ${(i % LOGOS.length) + 1}`}
                 fill
                 sizes="240px"
+                unoptimized
                 className="object-contain"
               />
             </div>
