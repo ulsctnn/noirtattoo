@@ -48,7 +48,7 @@ export default function LogoMarquee() {
                 alt={`Logo ${(i % LOGOS.length) + 1}`}
                 fill
                 sizes="240px"
-                className="object-contain grayscale opacity-45 transition-all duration-500 group-hover:grayscale-0 group-hover:opacity-95"
+                className="object-contain"
               />
             </div>
           ))}
