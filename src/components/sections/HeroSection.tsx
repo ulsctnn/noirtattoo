@@ -55,25 +55,25 @@ export default function HeroSection() {
                 fontSize: "clamp(52px, 5.5vw, 88px)",
                 fontFamily: "var(--font-kode), monospace",
                 fontWeight: 500,
-                color: "#000000",
+                color: "#ccff00",
                 letterSpacing: "-0.04em",
                 lineHeight: 1,
                 margin: "0 0 20px 0",
               }}
             >
-              MAGNETTO
+              NOIR
             </h1>
             <p
               style={{
                 fontSize: "11px",
                 fontFamily: "var(--font-kode), monospace",
                 fontWeight: 400,
-                color: "rgba(0,0,0,0.45)",
+                color: "#ccff00",
                 letterSpacing: "0.1em",
                 margin: 0,
               }}
             >
-              DESIGN STUDIO · LONDON
+              Tattoo Artist
             </p>
           </div>
 
