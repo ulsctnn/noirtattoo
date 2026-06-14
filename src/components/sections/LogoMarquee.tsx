@@ -26,7 +26,7 @@ export default function LogoMarquee() {
           overflow: "hidden",
           background: "#000000",
           padding: "72px 0",
-          borderRadius: 72,
+          borderRadius: 100,
         }}
       >
         {/* Animated WebGL shader background */}
