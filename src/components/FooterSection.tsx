@@ -1,11 +1,10 @@
 "use client";
 
 const navLinks = [
-  { label: "Home", href: "#" },
-  { label: "About", href: "#about" },
-  { label: "Projects", href: "#projects", count: "(06)" },
-  { label: "Journal", href: "#journal", count: "(05)" },
-  { label: "Contact us", href: "#contact" },
+  { label: "Anasayfa", href: "/" },
+  { label: "Hakkında", href: "/about" },
+  { label: "Projeler", href: "/projects" },
+  { label: "İletişim", href: "/contact" },
 ];
 
 const socialIcons = [
@@ -66,7 +65,7 @@ export default function FooterSection() {
           justifyContent: "space-between",
         }}
       >
-        {/* Top area */}
+        {/* Üst alan */}
         <div
           style={{
             display: "grid",
@@ -74,7 +73,7 @@ export default function FooterSection() {
             gap: "40px",
           }}
         >
-          {/* Left: info */}
+          {/* Sol: bilgi */}
           <div>
             <p
               style={{
@@ -86,7 +85,7 @@ export default function FooterSection() {
                 textTransform: "uppercase",
               }}
             >
-              STAY CONNTECTED.
+              BAĞLANTIDA KAL.
             </p>
             <h3
               style={{
@@ -99,7 +98,7 @@ export default function FooterSection() {
                 textTransform: "uppercase",
               }}
             >
-              HI@MAGNETTO.COM
+              NOIR@TATTOO.COM
             </h3>
             <p
               style={{
@@ -110,9 +109,9 @@ export default function FooterSection() {
                 margin: "0 0 24px",
               }}
             >
-              At Magnetto, we break boundaries to craft designs that stand out
-              and deliver results. We blend creativity with strategy, turning
-              bold ideas into digital experiences that captivate and inspire.
+              Sınırları aşarak öne çıkan ve sonuç odaklı tasarımlar yaratıyoruz.
+              Yaratıcılığı stratejiyle harmanlayarak cesur fikirleri büyüleyici
+              dijital deneyimlere dönüştürüyoruz.
             </p>
             <p
               style={{
@@ -122,12 +121,11 @@ export default function FooterSection() {
                 margin: 0,
               }}
             >
-              Made with Love by{" "}
-              <span style={{ color: "rgba(255,255,255,0.6)" }}>FTC Studio</span>
+              Sevgiyle yapıldı ❤
             </p>
           </div>
 
-          {/* Center: nav links */}
+          {/* Orta: navigasyon */}
           <div style={{ paddingTop: "48px" }}>
             {navLinks.map((link) => (
               <a
@@ -148,22 +146,11 @@ export default function FooterSection() {
                 }}
               >
                 <span>{link.label}</span>
-                {link.count && (
-                  <span
-                    style={{
-                      fontSize: "11px",
-                      color: "rgba(255,255,255,0.4)",
-                      fontFamily: "var(--font-kode), monospace",
-                    }}
-                  >
-                    {link.count}
-                  </span>
-                )}
               </a>
             ))}
           </div>
 
-          {/* Right: social */}
+          {/* Sağ: sosyal medya */}
           <div style={{ paddingTop: "48px" }}>
             <p
               style={{
@@ -175,7 +162,7 @@ export default function FooterSection() {
                 textTransform: "uppercase",
               }}
             >
-              Social Media
+              Sosyal Medya
             </p>
             <div style={{ display: "flex", gap: "16px" }}>
               {socialIcons.map((icon) => (
@@ -201,7 +188,7 @@ export default function FooterSection() {
           </div>
         </div>
 
-        {/* Large "Magnetto" wordmark */}
+        {/* Büyük wordmark */}
         <div style={{ marginTop: "auto", paddingTop: "60px" }}>
           <h1
             style={{
@@ -214,10 +201,9 @@ export default function FooterSection() {
               margin: "0 0 24px",
             }}
           >
-            Magnetto
+            NOIR
           </h1>
 
-          {/* Copyright */}
           <p
             style={{
               fontSize: "12px",
@@ -227,7 +213,7 @@ export default function FooterSection() {
               textAlign: "center",
             }}
           >
-            @2025 MAGNETTO Studio. All right reserved.
+            @2025 NOIR Tattoo. Tüm hakları saklıdır.
           </p>
         </div>
       </div>

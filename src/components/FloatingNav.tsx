@@ -3,9 +3,9 @@
 import Link from "next/link";
 
 const navLinks = [
-  { label: "HOME", href: "/" },
-  { label: "ABOUT", href: "/about" },
-  { label: "PROJECTS", href: "/projects" },
+  { label: "ANASAYFA", href: "/" },
+  { label: "HAKKINDA", href: "/about" },
+  { label: "PROJELER", href: "/projects" },
 ];
 
 function GlassFilter() {
@@ -203,7 +203,7 @@ export default function FloatingNav() {
               pointerEvents: "none",
             }}
           />
-          <span style={{ position: "relative", zIndex: 2 }}>CONTACT +</span>
+          <span style={{ position: "relative", zIndex: 2 }}>İLETİŞİM +</span>
         </Link>
       </nav>
     </>

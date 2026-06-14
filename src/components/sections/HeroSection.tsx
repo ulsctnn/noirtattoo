@@ -80,30 +80,8 @@ export default function HeroSection() {
           {/* Center: empty, image shows through */}
           <div />
 
-          {/* Right: description */}
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "center",
-              padding: "60px 56px 60px 32px",
-            }}
-          >
-            <p
-              style={{
-                fontSize: "14px",
-                fontFamily: "var(--font-inter), Inter, sans-serif",
-                color: "rgba(0,0,0,0.55)",
-                lineHeight: 1.8,
-                margin: 0,
-                maxWidth: 300,
-              }}
-            >
-              At Magnetto, we break boundaries to craft designs that stand out
-              and deliver results. We blend creativity with strategy, turning
-              bold ideas into digital experiences that captivate and inspire.
-            </p>
-          </div>
+          {/* Right: empty */}
+          <div />
         </div>
       </div>
     </section>
