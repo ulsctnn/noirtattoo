@@ -138,3 +138,42 @@ body {
 @keyframes borderSpin {
   to { --border-angle: 360deg; }
 }
+
+/* Logo marquee — scrolls right to left, seamless loop */
+@keyframes logoMarquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.logo-marquee-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: logoMarquee 40s linear infinite;
+}
+
+.logo-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Fade masks at edges */
+.logo-marquee-fade {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 120px;
+  z-index: 2;
+  pointer-events: none;
+}
+.logo-marquee-fade-left {
+  left: 0;
+  background: linear-gradient(to right, #000000, rgba(0,0,0,0));
+}
+.logo-marquee-fade-right {
+  right: 0;
+  background: linear-gradient(to left, #000000, rgba(0,0,0,0));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-marquee-track { animation: none; }
+}
