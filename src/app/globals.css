@@ -150,6 +150,36 @@ body {
   align-items: center;
   width: max-content;
   animation: logoMarquee 40s linear infinite;
+  position: relative;
+  z-index: 1;
+}
+
+/* Animated shader background */
+.logo-shader {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 60% at 20% 30%, rgba(120, 30, 40, 0.45), transparent 60%),
+    radial-gradient(45% 70% at 75% 70%, rgba(40, 60, 120, 0.40), transparent 60%),
+    radial-gradient(35% 55% at 50% 50%, rgba(80, 30, 110, 0.35), transparent 65%),
+    #050505;
+  background-size: 200% 200%, 220% 220%, 240% 240%, 100% 100%;
+  filter: blur(8px);
+  animation: logoShader 18s ease-in-out infinite alternate;
+}
+
+@keyframes logoShader {
+  0% {
+    background-position: 0% 0%, 100% 100%, 50% 50%, 0 0;
+  }
+  50% {
+    background-position: 60% 40%, 30% 70%, 70% 30%, 0 0;
+  }
+  100% {
+    background-position: 100% 100%, 0% 0%, 40% 60%, 0 0;
+  }
 }
 
 /* Fade masks at edges */
@@ -172,4 +202,5 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .logo-marquee-track { animation: none; }
+  .logo-shader { animation: none; }
 }

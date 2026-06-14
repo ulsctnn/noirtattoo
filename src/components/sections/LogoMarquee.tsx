@@ -23,6 +23,9 @@ export default function LogoMarquee() {
           borderRadius: 48,
         }}
       >
+        {/* Animated shader background */}
+        <div className="logo-shader" />
+
         {/* Edge fade masks */}
         <div className="logo-marquee-fade logo-marquee-fade-left" />
         <div className="logo-marquee-fade logo-marquee-fade-right" />
