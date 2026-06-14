@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import LogoShader from "./LogoShader";
 
 const LOGOS = Array.from({ length: 11 }, (_, i) => `/logolar/logo${i + 1}.png`);
 
@@ -23,8 +24,8 @@ export default function LogoMarquee() {
           borderRadius: 48,
         }}
       >
-        {/* Animated shader background */}
-        <div className="logo-shader" />
+        {/* Animated WebGL shader background */}
+        <LogoShader />
 
         {/* Edge fade masks */}
         <div className="logo-marquee-fade logo-marquee-fade-left" />
