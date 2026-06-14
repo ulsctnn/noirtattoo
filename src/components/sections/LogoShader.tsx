@@ -40,7 +40,7 @@ void main() {
   // neon yellow base — sparse wisps, mostly dark
   vec3 neon  = vec3(0.80, 1.0, 0.0);  // #ccff00
   vec3 dark  = vec3(0.02, 0.03, 0.0);
-  vec3 col   = mix(dark, neon, pow(f, 2.8));
+  vec3 col   = mix(dark, neon, pow(f, 5.5));
 
   // vignette
   float vig = smoothstep(1.1, 0.2, length(uv - 0.5));
