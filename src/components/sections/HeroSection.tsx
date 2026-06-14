@@ -65,7 +65,7 @@ export default function HeroSection() {
             </h1>
             <p
               style={{
-                fontSize: "11px",
+                fontSize: "16px",
                 fontFamily: "var(--font-kode), monospace",
                 fontWeight: 400,
                 color: "#ccff00",
