@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Kode_Mono } from "next/font/google";
+import { Inter, Kode_Mono, Pixelify_Sans } from "next/font/google";
 import "./globals.css";
 import LenisProvider from "@/components/LenisProvider";
 
@@ -15,6 +15,12 @@ const kodeMono = Kode_Mono({
   weight: ["400", "500", "600", "700"],
 });
 
+const pixelify = Pixelify_Sans({
+  variable: "--font-pixel",
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500", "600", "700"],
+});
+
 export const metadata: Metadata = {
   title: "Magnetto — Stylish Portfolio",
   description: "At Magnetto, we break boundaries to craft designs that stand out and deliver results.",
@@ -26,7 +32,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${kodeMono.variable}`}>
+    <html lang="en" className={`${inter.variable} ${kodeMono.variable} ${pixelify.variable}`}>
       <body className="min-h-screen antialiased">
         <LenisProvider>{children}</LenisProvider>
       </body>

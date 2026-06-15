@@ -1,5 +1,6 @@
 import FloatingNav from "@/components/FloatingNav";
 import FooterSection from "@/components/FooterSection";
+import ContactDetails from "@/components/sections/ContactDetails";
 import Image from "next/image";
 
 export default function ContactPage() {
@@ -11,18 +12,62 @@ export default function ContactPage() {
           style={{
             position: "relative",
             overflow: "hidden",
-            height: "calc(100vh - 100px)",
-            minHeight: 560,
-            background: "#f2f2f2",
+            minHeight: "calc(100vh - 100px)",
+            background: "#ededed",
           }}
         >
           <Image src="/images/contact.png" alt="İletişim" fill priority
-            style={{ objectFit: "cover", objectPosition: "center top" }} />
+            style={{ objectFit: "cover", objectPosition: "center 30%", transform: "translateX(-5%)" }} />
 
-          <div style={{ position: "absolute", inset: 0, display: "flex", justifyContent: "flex-end", paddingTop: "10%", paddingRight: "56px", zIndex: 1 }}>
-            <h1 style={{ fontSize: "clamp(52px, 5.5vw, 88px)", fontFamily: "var(--font-kode), monospace", fontWeight: 500, color: "#ccff00", letterSpacing: "-0.04em", lineHeight: 1, margin: 0, textAlign: "right" }}>
-              İLETİŞİM
-            </h1>
+          {/* Sag tarafi acan yumusak fade — panel bu acik zeminin uzerinde durur */}
+          <div
+            style={{
+              position: "absolute",
+              top: 0,
+              bottom: 0,
+              right: 0,
+              width: "60%",
+              background: "linear-gradient(to right, rgba(237,237,237,0) 0%, #ededed 45%)",
+              pointerEvents: "none",
+            }}
+          />
+
+          {/* Icerik: sag kolonda baslik + iletisim + form + harita */}
+          <div
+            style={{
+              position: "relative",
+              zIndex: 1,
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
+              minHeight: "calc(100vh - 100px)",
+            }}
+          >
+            <div />
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "center",
+                gap: "24px",
+                padding: "clamp(32px, 4vw, 64px) clamp(40px, 5vw, 80px) clamp(32px, 4vw, 64px) clamp(24px, 3vw, 48px)",
+              }}
+            >
+              <h1
+                style={{
+                  fontSize: "clamp(44px, 5vw, 80px)",
+                  fontFamily: "var(--font-kode), monospace",
+                  fontWeight: 500,
+                  color: "#ccff00",
+                  letterSpacing: "-0.04em",
+                  lineHeight: 1,
+                  margin: 0,
+                  textShadow: "0 2px 12px rgba(0,0,0,0.18)",
+                }}
+              >
+                İLETİŞİM
+              </h1>
+              <ContactDetails />
+            </div>
           </div>
         </div>
       </section>

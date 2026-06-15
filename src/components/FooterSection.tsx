@@ -110,8 +110,8 @@ export default function FooterSection() {
             </p>
           </div>
 
-          {/* Orta: navigasyon */}
-          <div style={{ paddingTop: "48px" }}>
+          {/* Orta: navigasyon — ilk link sol kolondaki mail adresi ile hizali */}
+          <div style={{ paddingTop: "15px" }}>
             {navLinks.map((link) => (
               <a
                 key={link.label}
@@ -120,13 +120,11 @@ export default function FooterSection() {
                   display: "flex",
                   alignItems: "center",
                   gap: "8px",
-                  padding: "8px 0",
-                  fontSize: "15px",
-                  fontFamily: "var(--font-inter), Inter, sans-serif",
+                  padding: "10px 0",
+                  fontSize: "26px",
+                  fontFamily: "var(--font-pixel), monospace",
                   color: "#ffffff",
                   textDecoration: "none",
-                  borderBottom: "1px solid rgba(255,255,255,0.08)",
-                  marginBottom: "4px",
                   transition: "opacity 0.2s",
                 }}
               >
