@@ -28,6 +28,18 @@ export default function HeroSection() {
           style={{ objectFit: "cover", objectPosition: "center 50%" }}
         />
 
+        {/* Left → right black gradient (same as About hero) */}
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            background:
+              "linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 70%)",
+            zIndex: 1,
+            pointerEvents: "none",
+          }}
+        />
+
         {/* Text overlay */}
         <div
           style={{
@@ -35,7 +47,7 @@ export default function HeroSection() {
             inset: 0,
             display: "grid",
             gridTemplateColumns: "1fr 1fr 1fr",
-            zIndex: 1,
+            zIndex: 2,
           }}
         >
           {/* Left: title */}
@@ -88,7 +100,7 @@ export default function HeroSection() {
             bottom: "clamp(24px, 5vh, 56px)",
             left: "50%",
             transform: "translateX(-50%)",
-            zIndex: 2,
+            zIndex: 3,
           }}
         >
           <LiquidStarButton href="/contact" duration={3} ringWidth={2} lightColor="#ffffff">
