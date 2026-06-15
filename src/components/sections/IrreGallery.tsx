@@ -18,7 +18,7 @@ export default function IrreGallery() {
       id="irre-gallery"
       style={{
         width: "100%",
-        padding: "60px 8px",
+        padding: "60px clamp(16px, 6vw, 96px)",
         // Transparent — the page-level gradient behind this group paints the
         // gutter, so the fade is continuous with the logo marquee and footer.
         background: "transparent",
