@@ -16,7 +16,7 @@ export default function Home() {
       <div
         style={{
           background:
-            "linear-gradient(to bottom, #ffffff 0%, #000000 13%, #000000 78%, #ffffff 100%)",
+            "linear-gradient(to bottom, #ffffff 0%, #000000 25%, #000000 70%, #ffffff 100%)",
         }}
       >
         <LogoMarquee />
