@@ -69,7 +69,7 @@ export default function FooterSection() {
           }}
         >
           {/* Sol: bilgi */}
-          <div>
+          <div style={{ paddingLeft: "32px" }}>
             <p
               style={{
                 fontSize: "11px",
@@ -104,9 +104,9 @@ export default function FooterSection() {
                 margin: 0,
               }}
             >
-              Sınırları aşarak öne çıkan ve sonuç odaklı tasarımlar yaratıyoruz.
-              Yaratıcılığı stratejiyle harmanlayarak cesur fikirleri büyüleyici
-              dijital deneyimlere dönüştürüyoruz.
+              Deri üzerine kalıcı izler bırakıyoruz. Her çizgi bir his,
+              her gölge bir hikaye. Özgün ve sınırları zorlayan —
+              zamana meydan okuyan dövmeler için buradayız.
             </p>
           </div>
 
