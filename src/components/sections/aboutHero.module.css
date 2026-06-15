@@ -1,0 +1,213 @@
+/* ===== About hero — torn-paper sticker / glitch hover ===== */
+/* Effect scoped to RIGHT region only via .hotzone + :has() */
+
+.card {
+  position: relative;
+  overflow: hidden;
+  height: calc(100vh - 100px);
+  min-height: 560px;
+  background: #f2f2f2;
+}
+
+/* Base photo — blurs slightly while right region hovered */
+.baseImg {
+  object-fit: cover;
+  object-position: center top;
+  transition: filter 0.45s ease, transform 0.45s ease;
+  will-change: filter;
+}
+
+.card:has(.hotzone:hover) .baseImg {
+  filter: blur(5px) brightness(0.82) saturate(0.85);
+  transform: scale(1.015);
+}
+
+/* Left → right black gradient (unchanged look) */
+.gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 70%);
+  z-index: 1;
+  transition: opacity 0.45s ease;
+}
+.card:has(.hotzone:hover) .gradient {
+  opacity: 0.85;
+}
+
+/* Text grid */
+.contentGrid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  z-index: 4;
+  pointer-events: none;
+}
+.textCol {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 32px 20% 56px;
+  pointer-events: auto;
+}
+.name {
+  font-size: clamp(32px, 4vw, 72px);
+  font-family: var(--font-kode), monospace;
+  font-weight: 500;
+  color: #ccff00;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin: 0 0 20px 0;
+  white-space: nowrap;
+}
+.role {
+  font-size: 16px;
+  font-family: var(--font-kode), monospace;
+  font-weight: 400;
+  color: #ccff00;
+  letter-spacing: 0.1em;
+  margin: 0;
+}
+
+/* Hover trigger — right region only (where the man is) */
+.hotzone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 45%;
+  right: 0;
+  z-index: 5;
+}
+
+/* ===== Torn-paper sticker (man cutout) ===== */
+.sticker {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  /* organic / torn paper edge — jagged inner edge faces the text */
+  clip-path: polygon(
+    48% 8%, 56% 6%, 64% 9%, 72% 5%, 80% 8%, 88% 6%, 95% 9%,
+    96% 30%, 94% 50%, 96% 70%, 94% 90%,
+    86% 94%, 76% 91%, 66% 95%, 56% 92%, 47% 95%,
+    50% 86%, 45% 78%, 50% 70%, 44% 62%, 50% 54%,
+    45% 46%, 50% 38%, 44% 30%, 50% 22%, 45% 14%
+  );
+  opacity: 0;
+  transform: translateX(6px) scale(0.99);
+  transition: opacity 0.28s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.35s ease;
+  filter: drop-shadow(-10px 12px 18px rgba(0, 0, 0, 0.55))
+    drop-shadow(0 0 0 rgba(204, 255, 0, 0));
+  pointer-events: none;
+}
+.card:has(.hotzone:hover) .sticker {
+  opacity: 1;
+  transform: translateX(0) scale(1.025);
+  filter: drop-shadow(-14px 16px 22px rgba(0, 0, 0, 0.6))
+    drop-shadow(0 0 10px rgba(204, 255, 0, 0.35));
+}
+
+/* sharp man photo inside the cutout */
+.stickerImg {
+  position: absolute;
+  inset: 0;
+  background-image: url("/hakkimda.png");
+  background-size: cover;
+  background-position: center top;
+}
+
+/* thin neon paper rim along the torn edge */
+.stickerRim {
+  position: absolute;
+  inset: 0;
+  background-image: url("/hakkimda.png");
+  background-size: cover;
+  background-position: center top;
+  filter: brightness(0) invert(1);
+  opacity: 0;
+  transform: scale(1.012) translateX(-2px);
+  mix-blend-mode: screen;
+}
+.card:has(.hotzone:hover) .stickerRim {
+  opacity: 0.12;
+}
+
+/* chromatic glitch copy — subtle, only flickers on hover */
+.stickerGlitch {
+  position: absolute;
+  inset: 0;
+  background-image: url("/hakkimda.png");
+  background-size: cover;
+  background-position: center top;
+  mix-blend-mode: screen;
+  filter: hue-rotate(75deg) saturate(2) contrast(1.1);
+  opacity: 0;
+}
+.card:has(.hotzone:hover) .stickerGlitch {
+  animation: glitchBands 0.55s steps(1) 1 both;
+}
+
+/* ===== Neon fracture / crack lines ===== */
+.cracks {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+}
+.cracks path,
+.cracks line,
+.cracks polyline {
+  stroke: #ccff00;
+  fill: none;
+  stroke-width: 1.4;
+  filter: drop-shadow(0 0 3px rgba(204, 255, 0, 0.8));
+  vector-effect: non-scaling-stroke;
+}
+.card:has(.hotzone:hover) .cracks {
+  animation: crackFlicker 0.4s ease-out 1 forwards;
+}
+
+/* ===== Keyframes ===== */
+@keyframes glitchBands {
+  0% {
+    opacity: 0.9;
+    transform: translateX(-6px);
+    clip-path: inset(8% 0 78% 0);
+  }
+  20% {
+    opacity: 0.7;
+    transform: translateX(7px);
+    clip-path: inset(38% 0 44% 0);
+  }
+  40% {
+    opacity: 0.85;
+    transform: translateX(-5px);
+    clip-path: inset(62% 0 22% 0);
+  }
+  60% {
+    opacity: 0.5;
+    transform: translateX(4px);
+    clip-path: inset(20% 0 66% 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(0);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes crackFlicker {
+  0% { opacity: 0; }
+  15% { opacity: 1; }
+  25% { opacity: 0.2; }
+  40% { opacity: 1; }
+  55% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card:has(.hotzone:hover) .stickerGlitch { animation: none; }
+  .card:has(.hotzone:hover) .cracks { animation: none; opacity: 1; }
+  .sticker { transition: opacity 0.2s ease; }
+}
