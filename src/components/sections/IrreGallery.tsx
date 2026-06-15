@@ -1,6 +1,8 @@
 "use client";
 
+import { useRef } from "react";
 import Image from "next/image";
+import { motion, useScroll, useTransform } from "framer-motion";
 
 // Sketch layout: left column = 3 stacked tiles, right column = 2 tiles
 // (a tall one on top, a wide rectangle below). Different sizes via grid spans.
@@ -13,10 +15,25 @@ const TILES = [
 ];
 
 export default function IrreGallery() {
+  const ref = useRef<HTMLElement>(null);
+
+  // Drive the section background off scroll: white as it enters from below,
+  // black while centered, white again as it leaves the top.
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+  const background = useTransform(
+    scrollYProgress,
+    [0, 0.3, 0.7, 1],
+    ["#ffffff", "#000000", "#000000", "#ffffff"]
+  );
+
   return (
-    <section
+    <motion.section
+      ref={ref}
       id="irre-gallery"
-      style={{ width: "100%", padding: "8px", background: "#ffffff" }}
+      style={{ width: "100%", padding: "8px", background }}
     >
       <div
         className="irre-grid"
@@ -64,6 +81,6 @@ export default function IrreGallery() {
           </div>
         ))}
       </div>
-    </section>
+    </motion.section>
   );
 }
