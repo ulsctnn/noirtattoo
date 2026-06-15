@@ -1,8 +1,7 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { motion, useScroll, useTransform } from "framer-motion";
 
 // Sketch layout: left column = 3 stacked tiles, right column = 2 tiles
 // (a tall one on top, a wide rectangle below). Different sizes via grid spans.
@@ -16,24 +15,31 @@ const TILES = [
 
 export default function IrreGallery() {
   const ref = useRef<HTMLElement>(null);
+  const [active, setActive] = useState(false);
 
-  // Drive the section background off scroll: white as it enters from below,
-  // black while centered, white again as it leaves the top.
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
-  const background = useTransform(
-    scrollYProgress,
-    [0, 0.3, 0.7, 1],
-    ["#ffffff", "#000000", "#000000", "#ffffff"]
-  );
+  // Fade the background to solid black while the section is in view, back to
+  // white when it leaves. Plain CSS transition — no scroll-tied gradient.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => setActive(entry.isIntersecting),
+      { rootMargin: "-30% 0px -30% 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   return (
-    <motion.section
+    <section
       ref={ref}
       id="irre-gallery"
-      style={{ width: "100%", padding: "8px", background }}
+      style={{
+        width: "100%",
+        padding: "8px",
+        background: active ? "#000000" : "#ffffff",
+        transition: "background-color 0.7s ease",
+      }}
     >
       <div
         className="irre-grid"
@@ -81,6 +87,6 @@ export default function IrreGallery() {
           </div>
         ))}
       </div>
-    </motion.section>
+    </section>
   );
 }
