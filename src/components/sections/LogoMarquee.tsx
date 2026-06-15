@@ -17,7 +17,7 @@ export default function LogoMarquee() {
   return (
     <section
       id="logos"
-      style={{ width: "100%", padding: "8px", background: "#ffffff" }}
+      style={{ width: "100%", padding: "8px", background: "transparent" }}
     >
       <div
         className="section-card"

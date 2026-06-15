@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
 // Sketch layout: left column = 3 stacked tiles, right column = 2 tiles
@@ -14,31 +13,15 @@ const TILES = [
 ];
 
 export default function IrreGallery() {
-  const ref = useRef<HTMLElement>(null);
-  const [active, setActive] = useState(false);
-
-  // Fade the background to solid black while the section is in view, back to
-  // white when it leaves. Plain CSS transition — no scroll-tied gradient.
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      ([entry]) => setActive(entry.isIntersecting),
-      { rootMargin: "-30% 0px -30% 0px" }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
   return (
     <section
-      ref={ref}
       id="irre-gallery"
       style={{
         width: "100%",
-        padding: "8px",
-        background: active ? "#000000" : "#ffffff",
-        transition: "background-color 0.7s ease",
+        padding: "60px 8px",
+        // Transparent — the page-level gradient behind this group paints the
+        // gutter, so the fade is continuous with the logo marquee and footer.
+        background: "transparent",
       }}
     >
       <div

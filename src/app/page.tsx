@@ -8,9 +8,22 @@ export default function Home() {
   return (
     <main style={{ background: "#ffffff" }}>
       <HeroSection />
-      <LogoMarquee />
-      <IrreGallery />
-      <FooterSection />
+
+      {/* One continuous backdrop behind logos → gallery → footer.
+          The sections themselves are transparent, so this single gradient
+          drives every gutter — white into black around the gallery and back
+          to white at the footer, with no per-section seams. */}
+      <div
+        style={{
+          background:
+            "linear-gradient(to bottom, #ffffff 0%, #000000 13%, #000000 78%, #ffffff 100%)",
+        }}
+      >
+        <LogoMarquee />
+        <IrreGallery />
+        <FooterSection />
+      </div>
+
       <FloatingNav />
     </main>
   );
