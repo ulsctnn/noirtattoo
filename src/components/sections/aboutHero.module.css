@@ -149,56 +149,67 @@
 }
 /* glitch runs CONTINUOUSLY while the right region stays hovered */
 .card:has(.hotzone:hover) .stickerGlitch {
-  animation: glitchBands 1.5s steps(1) infinite;
+  animation: glitchBands 0.8s steps(1) infinite;
+  filter: hue-rotate(95deg) saturate(2.6) contrast(1.25);
 }
 
 /* ===== Keyframes ===== */
-/* seamless loop (0% == 100%) so the glitch never stops while hovering */
+/* seamless loop (0% == 100%) — stronger, faster continuous glitch */
 @keyframes glitchBands {
   0% {
-    opacity: 0.55;
-    transform: translateX(-4px);
-    clip-path: inset(10% 0 80% 0);
+    opacity: 0.9;
+    transform: translateX(-11px) scaleX(1.015);
+    clip-path: inset(8% 0 78% 0);
   }
-  12% {
-    opacity: 0.4;
-    transform: translateX(5px);
-    clip-path: inset(40% 0 45% 0);
+  10% {
+    opacity: 0.75;
+    transform: translateX(13px);
+    clip-path: inset(36% 0 42% 0);
   }
-  24% {
-    opacity: 0.5;
-    transform: translateX(-3px);
-    clip-path: inset(65% 0 20% 0);
+  20% {
+    opacity: 0.95;
+    transform: translateX(-9px) scaleX(1.02);
+    clip-path: inset(60% 0 16% 0);
   }
-  36% {
-    opacity: 0.3;
-    transform: translateX(4px);
-    clip-path: inset(25% 0 60% 0);
+  30% {
+    opacity: 0.6;
+    transform: translateX(10px);
+    clip-path: inset(20% 0 58% 0);
   }
-  48% {
-    opacity: 0.5;
-    transform: translateX(-5px);
-    clip-path: inset(78% 0 8% 0);
+  40% {
+    opacity: 0.9;
+    transform: translateX(-14px);
+    clip-path: inset(74% 0 6% 0);
+  }
+  50% {
+    opacity: 0.7;
+    transform: translateX(8px) scaleX(1.025);
+    clip-path: inset(12% 0 70% 0);
   }
   60% {
-    opacity: 0.35;
-    transform: translateX(3px);
-    clip-path: inset(15% 0 72% 0);
+    opacity: 0.95;
+    transform: translateX(-10px);
+    clip-path: inset(46% 0 30% 0);
   }
-  72% {
-    opacity: 0.5;
-    transform: translateX(-4px);
-    clip-path: inset(50% 0 35% 0);
+  70% {
+    opacity: 0.65;
+    transform: translateX(12px);
+    clip-path: inset(4% 0 84% 0);
   }
-  84% {
-    opacity: 0.4;
-    transform: translateX(6px);
-    clip-path: inset(5% 0 88% 0);
+  80% {
+    opacity: 0.9;
+    transform: translateX(-12px) scaleX(1.02);
+    clip-path: inset(66% 0 12% 0);
+  }
+  90% {
+    opacity: 0.7;
+    transform: translateX(9px);
+    clip-path: inset(28% 0 52% 0);
   }
   100% {
-    opacity: 0.55;
-    transform: translateX(-4px);
-    clip-path: inset(10% 0 80% 0);
+    opacity: 0.9;
+    transform: translateX(-11px) scaleX(1.015);
+    clip-path: inset(8% 0 78% 0);
   }
 }
 
