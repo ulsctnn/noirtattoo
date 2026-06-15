@@ -16,7 +16,7 @@ export default function AboutPage() {
             background: "#f2f2f2",
           }}
         >
-          <Image src="/images/hero1.png" alt="Hakkında" fill priority
+          <Image src="/hakkimda.png" alt="Hakkında" fill priority
             style={{ objectFit: "cover", objectPosition: "center top" }} />
 
           <div style={{ position: "absolute", inset: 0, display: "grid", gridTemplateColumns: "1fr 1fr 1fr", zIndex: 1 }}>
