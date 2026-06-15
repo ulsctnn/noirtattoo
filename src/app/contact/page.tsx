@@ -16,20 +16,13 @@ export default function ContactPage() {
             background: "#f2f2f2",
           }}
         >
-          <Image src="/images/hero1.png" alt="İletişim" fill priority
+          <Image src="/images/contact.png" alt="İletişim" fill priority
             style={{ objectFit: "cover", objectPosition: "center top" }} />
 
-          <div style={{ position: "absolute", inset: 0, display: "grid", gridTemplateColumns: "1fr 1fr 1fr", zIndex: 1 }}>
-            <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", padding: "60px 32px 60px 56px" }}>
-              <h1 style={{ fontSize: "clamp(52px, 5.5vw, 88px)", fontFamily: "var(--font-kode), monospace", fontWeight: 500, color: "#ccff00", letterSpacing: "-0.04em", lineHeight: 1, margin: "0 0 20px 0" }}>
-                İLETİŞİM
-              </h1>
-              <p style={{ fontSize: "16px", fontFamily: "var(--font-kode), monospace", fontWeight: 400, color: "#ccff00", letterSpacing: "0.1em", margin: 0 }}>
-                Bize Ulaşın
-              </p>
-            </div>
-            <div />
-            <div />
+          <div style={{ position: "absolute", inset: 0, display: "flex", justifyContent: "flex-end", paddingTop: "10%", paddingRight: "56px", zIndex: 1 }}>
+            <h1 style={{ fontSize: "clamp(52px, 5.5vw, 88px)", fontFamily: "var(--font-kode), monospace", fontWeight: 500, color: "#ccff00", letterSpacing: "-0.04em", lineHeight: 1, margin: 0, textAlign: "right" }}>
+              İLETİŞİM
+            </h1>
           </div>
         </div>
       </section>
