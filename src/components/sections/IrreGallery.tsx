@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 
 // Sketch layout: left column = 3 stacked tiles, right column = 2 tiles
@@ -13,6 +14,8 @@ const TILES = [
 ];
 
 export default function IrreGallery() {
+  const [hovered, setHovered] = useState<number | null>(null);
+
   return (
     <section
       id="irre-gallery"
@@ -48,27 +51,41 @@ export default function IrreGallery() {
           `,
         }}
       >
-        {TILES.map(({ src, area }, i) => (
-          <div
-            key={src}
-            style={{
-              gridArea: area,
-              position: "relative",
-              overflow: "hidden",
-              borderRadius: 48,
-              background: "#161616",
-            }}
-          >
-            <Image
-              src={src}
-              alt={`Noir tattoo work ${i + 1}`}
-              fill
-              sizes="(max-width: 768px) 100vw, 50vw"
-              unoptimized
-              style={{ objectFit: "cover" }}
-            />
-          </div>
-        ))}
+        {TILES.map(({ src, area }, i) => {
+          const isHovered = hovered === i;
+          const dimmed = hovered !== null && !isHovered;
+          return (
+            <div
+              key={src}
+              onMouseEnter={() => setHovered(i)}
+              onMouseLeave={() => setHovered(null)}
+              style={{
+                gridArea: area,
+                position: "relative",
+                overflow: "hidden",
+                borderRadius: 48,
+                background: "#161616",
+                zIndex: isHovered ? 2 : 1,
+                transform: isHovered
+                  ? "scale(1.02)"
+                  : dimmed
+                  ? "scale(0.985)"
+                  : "scale(1)",
+                filter: dimmed ? "brightness(0.6)" : "none",
+                transition: "transform 0.45s ease, filter 0.45s ease",
+              }}
+            >
+              <Image
+                src={src}
+                alt={`Noir tattoo work ${i + 1}`}
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                unoptimized
+                style={{ objectFit: "cover" }}
+              />
+            </div>
+          );
+        })}
       </div>
     </section>
   );

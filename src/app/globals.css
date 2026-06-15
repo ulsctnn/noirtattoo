@@ -60,28 +60,6 @@ body {
   overflow: hidden;
 }
 
-/* Irregular homepage gallery — hover focus: blur the rest */
-.irre-grid > div {
-  transition: filter 0.45s ease, transform 0.45s ease;
-}
-.irre-grid:has(> div:hover) > div {
-  filter: blur(5px) brightness(0.6);
-  transform: scale(0.985);
-}
-.irre-grid > div:hover {
-  filter: none;
-  transform: scale(1.02);
-  z-index: 2;
-}
-
-@media (hover: none) {
-  .irre-grid:has(> div:hover) > div,
-  .irre-grid > div:hover {
-    filter: none;
-    transform: none;
-  }
-}
-
 /* Irregular homepage gallery — stack to one column on small screens */
 @media (max-width: 768px) {
   .irre-grid {
