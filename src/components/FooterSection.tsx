@@ -7,40 +7,35 @@ const navLinks = [
   { label: "İletişim", href: "/contact" },
 ];
 
-const socialIcons = [
-  {
-    name: "X",
-    href: "#",
-    svg: (
-      <svg viewBox="0 0 24 24" width={20} height={20} fill="currentColor">
-        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.742l7.736-8.848L1.254 2.25H8.08l4.259 5.631 5.905-5.631Zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-      </svg>
-    ),
-  },
+const contactButtons = [
   {
     name: "Instagram",
     href: "https://www.instagram.com/inkthevoid.tattoo/",
+    label: "@inkthevoid.tattoo",
     svg: (
-      <svg viewBox="0 0 26 26" width={20} height={20} fill="currentColor">
+      <svg viewBox="0 0 26 26" width={18} height={18} fill="currentColor">
         <path d="M 12.972 25.81 C 11.052 25.762 9.129 25.753 7.211 25.658 C 5.234 25.561 3.448 24.951 2.041 23.483 C 0.973 22.371 0.387 21.03 0.2 19.533 C 0.07 18.487 0.008 17.426 0.004 16.371 C -0.01 13.585 0.015 10.797 0.045 8.012 C 0.059 6.791 0.2 5.584 0.668 4.438 C 1.564 2.236 3.215 0.899 5.523 0.336 C 6.844 0.013 8.194 0.011 9.537 0.004 C 12.281 -0.009 15.022 0.013 17.766 0.043 C 18.988 0.056 20.202 0.171 21.358 0.605 C 23.657 1.469 25.057 3.117 25.646 5.466 C 25.881 6.409 25.947 7.372 25.949 8.338 C 25.956 11.293 25.961 14.245 25.949 17.2 C 25.945 18.493 25.869 19.787 25.422 21.021 C 24.54 23.461 22.779 24.914 20.247 25.466 C 18.831 25.776 17.385 25.733 15.948 25.762 C 14.958 25.783 13.966 25.767 12.977 25.767 Z M 13 6.5 C 9.41 6.5 6.5 9.41 6.5 13 C 6.5 16.59 9.41 19.5 13 19.5 C 16.59 19.5 19.5 16.59 19.5 13 C 19.5 9.41 16.59 6.5 13 6.5 Z M 20.5 5 C 19.67 5 19 5.67 19 6.5 C 19 7.33 19.67 8 20.5 8 C 21.33 8 22 7.33 22 6.5 C 22 5.67 21.33 5 20.5 5 Z" />
       </svg>
     ),
   },
   {
-    name: "LinkedIn",
-    href: "#",
+    name: "WhatsApp",
+    href: "https://wa.me/905517211270",
+    label: "0 551 721 12 70",
     svg: (
-      <svg viewBox="0 0 24 24" width={20} height={20} fill="currentColor">
-        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+      <svg viewBox="0 0 24 24" width={18} height={18} fill="currentColor">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
       </svg>
     ),
   },
   {
-    name: "YouTube",
-    href: "#",
+    name: "Email",
+    href: "mailto:thevoidink@gmail.com",
+    label: "thevoidink@gmail.com",
     svg: (
-      <svg viewBox="0 0 28 20" width={24} height={17} fill="currentColor">
-        <path d="M 13.924 0 C 16.793 0.115 19.664 0.212 22.533 0.353 C 23.321 0.39 24.117 0.495 24.883 0.68 C 26.197 0.995 27.044 1.87 27.41 3.193 C 27.734 4.367 27.813 5.585 27.892 6.795 C 28.029 8.907 28.046 11.025 27.884 13.135 C 27.793 14.315 27.676 15.502 27.454 16.663 C 27.14 18.31 25.973 19.373 24.318 19.53 C 22.442 19.71 20.558 19.875 18.674 19.913 C 15.557 19.975 12.438 19.975 9.318 19.913 C 7.462 19.875 5.605 19.71 3.755 19.527 C 1.889 19.343 0.749 18.168 0.43 16.213 C 0.042 13.815 -0.052 11.395 0.025 8.973 C 0.071 7.52 0.201 6.068 0.319 4.618 C 0.356 4.158 0.452 3.7 0.562 3.252 C 0.938 1.718 2.149 0.718 3.839 0.507 C 6.423 0.188 9.021 0.148 11.62 0.103 C 12.386 0.09 13.153 0.103 13.916 0.103 Z M 11.222 5.762 L 11.222 14.312 C 13.661 12.882 16.066 11.475 18.517 10.037 C 16.071 8.602 13.661 7.192 11.222 5.762 Z" />
+      <svg viewBox="0 0 24 24" width={18} height={18} fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+        <rect x="2" y="4" width="20" height="16" rx="2" />
+        <path d="m2 7 10 7 10-7" />
       </svg>
     ),
   },
@@ -106,22 +101,12 @@ export default function FooterSection() {
                 fontFamily: "var(--font-inter), Inter, sans-serif",
                 color: "rgba(255,255,255,0.5)",
                 lineHeight: 1.75,
-                margin: "0 0 24px",
+                margin: 0,
               }}
             >
               Sınırları aşarak öne çıkan ve sonuç odaklı tasarımlar yaratıyoruz.
               Yaratıcılığı stratejiyle harmanlayarak cesur fikirleri büyüleyici
               dijital deneyimlere dönüştürüyoruz.
-            </p>
-            <p
-              style={{
-                fontSize: "12px",
-                fontFamily: "var(--font-inter), Inter, sans-serif",
-                color: "rgba(255,255,255,0.3)",
-                margin: 0,
-              }}
-            >
-              Sevgiyle yapıldı ❤
             </p>
           </div>
 
@@ -150,7 +135,7 @@ export default function FooterSection() {
             ))}
           </div>
 
-          {/* Sağ: sosyal medya */}
+          {/* Sağ: iletişim butonları */}
           <div style={{ paddingTop: "48px" }}>
             <p
               style={{
@@ -162,26 +147,32 @@ export default function FooterSection() {
                 textTransform: "uppercase",
               }}
             >
-              Sosyal Medya
+              İletişim
             </p>
-            <div style={{ display: "flex", gap: "16px" }}>
-              {socialIcons.map((icon) => (
+            <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+              {contactButtons.map((btn) => (
                 <a
-                  key={icon.name}
-                  href={icon.href}
+                  key={btn.name}
+                  href={btn.href}
+                  target={btn.href.startsWith("http") ? "_blank" : undefined}
+                  rel={btn.href.startsWith("http") ? "noopener noreferrer" : undefined}
                   style={{
-                    color: "rgba(255,255,255,0.5)",
                     display: "flex",
                     alignItems: "center",
-                    justifyContent: "center",
-                    width: 40,
-                    height: 40,
-                    borderRadius: "50%",
+                    gap: "12px",
+                    padding: "12px 16px",
+                    borderRadius: "10px",
                     background: "rgba(255,255,255,0.06)",
-                    transition: "color 0.2s, background 0.2s",
+                    border: "1px solid rgba(255,255,255,0.08)",
+                    color: "rgba(255,255,255,0.75)",
+                    textDecoration: "none",
+                    fontSize: "13px",
+                    fontFamily: "var(--font-inter), Inter, sans-serif",
+                    transition: "background 0.2s, color 0.2s",
                   }}
                 >
-                  {icon.svg}
+                  <span style={{ flexShrink: 0 }}>{btn.svg}</span>
+                  <span>{btn.label}</span>
                 </a>
               ))}
             </div>
