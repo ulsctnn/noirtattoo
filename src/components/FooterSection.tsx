@@ -2,7 +2,7 @@
 
 const navLinks = [
   { label: "Anasayfa", href: "/" },
-  { label: "Hakkında", href: "/about" },
+  { label: "Hakkımda", href: "/about" },
   { label: "Projeler", href: "/projects" },
   { label: "İletişim", href: "/contact" },
 ];
