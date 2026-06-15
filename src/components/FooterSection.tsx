@@ -105,7 +105,7 @@ export default function FooterSection() {
               }}
             >
               Deri üzerine kalıcı izler bırakıyoruz. Her çizgi bir his,
-              her gölge bir hikaye. Özgün ve sınırları zorlayan —
+              her gölge bir hikaye. Özgün ve sınırları zorlayan,
               zamana meydan okuyan dövmeler için buradayız.
             </p>
           </div>
