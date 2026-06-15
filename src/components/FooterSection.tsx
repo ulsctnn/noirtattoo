@@ -190,7 +190,7 @@ export default function FooterSection() {
               textAlign: "center",
             }}
           >
-            @2025 NOIR Tattoo. Tüm hakları saklıdır.
+            © 2026 Noir Tattoo. Tüm hakları saklıdır.
           </p>
         </div>
       </div>
