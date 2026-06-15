@@ -1,0 +1,63 @@
+"use client";
+
+import Image from "next/image";
+
+// Sketch layout: left column = 3 stacked tiles, right column = 2 tiles
+// (a tall one on top, a wide rectangle below). Different sizes via grid spans.
+const TILES = [
+  { src: "/images/mainirre/irre1.jpeg", area: "a" },
+  { src: "/images/mainirre/irre2.jpeg", area: "b" },
+  { src: "/images/mainirre/irre3.jpeg", area: "c" },
+  { src: "/images/mainirre/irre4.jpeg", area: "d" },
+  { src: "/images/mainirre/irre5.jpeg", area: "e" },
+];
+
+export default function IrreGallery() {
+  return (
+    <section
+      id="irre-gallery"
+      style={{ width: "100%", padding: "8px", background: "#ffffff" }}
+    >
+      <div
+        className="irre-grid"
+        style={{
+          display: "grid",
+          gap: 8,
+          gridTemplateColumns: "5fr 7fr",
+          gridTemplateRows: "repeat(6, minmax(0, 1fr))",
+          height: "min(120vh, 1100px)",
+          gridTemplateAreas: `
+            "a d"
+            "a d"
+            "b d"
+            "b d"
+            "c e"
+            "c e"
+          `,
+        }}
+      >
+        {TILES.map(({ src, area }, i) => (
+          <div
+            key={src}
+            style={{
+              gridArea: area,
+              position: "relative",
+              overflow: "hidden",
+              borderRadius: 28,
+              background: "#161616",
+            }}
+          >
+            <Image
+              src={src}
+              alt={`Noir tattoo work ${i + 1}`}
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
+              unoptimized
+              style={{ objectFit: "cover" }}
+            />
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
