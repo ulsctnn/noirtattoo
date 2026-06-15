@@ -88,13 +88,13 @@
      near-rectangular but with broken, organic ripped edges (not a silhouette) */
   clip-path: polygon(
     /* top edge (left → right), jagged */
-    60% 12%, 64% 10%, 68% 13.5%, 73% 10%, 78% 13.5%, 83% 11%, 90% 13%,
+    60% 32%, 64% 30%, 68% 33.5%, 73% 30%, 78% 33.5%, 83% 31%, 90% 33%,
     /* right edge (top → bottom), torn */
-    90% 18%, 87% 28%, 90% 38%, 87% 48%, 90% 58%, 87.5% 67%,
+    90% 40%, 87% 50%, 90% 60%, 87% 70%, 90% 80%, 87.5% 90%,
     /* bottom edge (right → left), ripped */
-    88% 70%, 80% 67.5%, 72% 70%, 64% 67.5%, 60% 70%,
+    88% 95%, 80% 92.5%, 72% 95%, 64% 92.5%, 60% 95%,
     /* left edge (bottom → top), torn */
-    62% 60%, 59.5% 50%, 62.5% 40%, 59.5% 30%, 62.5% 20%, 60% 13%
+    62% 85%, 59.5% 73%, 62.5% 61%, 59.5% 49%, 62.5% 38%, 60% 33%
   );
   opacity: 0;
   transform: translateX(6px) scale(0.99);
