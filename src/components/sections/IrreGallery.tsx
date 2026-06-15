@@ -6,10 +6,10 @@ import Image from "next/image";
 // (a tall one on top, a wide rectangle below). Different sizes via grid spans.
 const TILES = [
   { src: "/images/mainirre/irre1.jpeg", area: "a" },
-  { src: "/images/mainirre/irre2.jpeg", area: "b" },
-  { src: "/images/mainirre/irre3.jpeg", area: "c" },
-  { src: "/images/mainirre/irre4.jpeg", area: "d" },
-  { src: "/images/mainirre/irre5.jpeg", area: "e" },
+  { src: "/images/mainirre/irre4.jpeg", area: "b" },
+  { src: "/images/mainirre/irre5.jpeg", area: "c" },
+  { src: "/images/mainirre/irre2.jpeg", area: "d" },
+  { src: "/images/mainirre/irre3.jpeg", area: "e" },
 ];
 
 export default function IrreGallery() {
@@ -24,13 +24,19 @@ export default function IrreGallery() {
           display: "grid",
           gap: 8,
           gridTemplateColumns: "5fr 7fr",
-          gridTemplateRows: "repeat(6, minmax(0, 1fr))",
-          height: "min(120vh, 1100px)",
+          gridTemplateRows: "repeat(12, minmax(0, 1fr))",
+          height: "min(130vh, 1200px)",
           gridTemplateAreas: `
             "a d"
             "a d"
+            "a d"
+            "a d"
+            "a d"
             "b d"
             "b d"
+            "b e"
+            "c e"
+            "c e"
             "c e"
             "c e"
           `,
@@ -43,7 +49,7 @@ export default function IrreGallery() {
               gridArea: area,
               position: "relative",
               overflow: "hidden",
-              borderRadius: 28,
+              borderRadius: 48,
               background: "#161616",
             }}
           >
