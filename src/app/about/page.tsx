@@ -19,7 +19,9 @@ export default function AboutPage() {
           <Image src="/hakkimda.png" alt="Hakkında" fill priority
             style={{ objectFit: "cover", objectPosition: "center top" }} />
 
-          <div style={{ position: "absolute", inset: 0, display: "grid", gridTemplateColumns: "1fr 1fr 1fr", zIndex: 1 }}>
+          <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 70%)", zIndex: 1 }} />
+
+          <div style={{ position: "absolute", inset: 0, display: "grid", gridTemplateColumns: "1fr 1fr 1fr", zIndex: 2 }}>
             <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", padding: "60px 32px 60px 56px" }}>
               <h1 style={{ fontSize: "clamp(52px, 5.5vw, 88px)", fontFamily: "var(--font-kode), monospace", fontWeight: 500, color: "#ccff00", letterSpacing: "-0.04em", lineHeight: 1, margin: "0 0 20px 0" }}>
                 HAKKINDA
