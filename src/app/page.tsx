@@ -4,6 +4,7 @@ import LogoMarquee from "@/components/sections/LogoMarquee";
 import IrreGallery from "@/components/sections/IrreGallery";
 import FooterSection from "@/components/FooterSection";
 import { GooeyText } from "@/components/ui/gooey-text-morphing";
+import ContactGlassCard from "@/components/sections/ContactGlassCard";
 
 export default function Home() {
   return (
@@ -17,7 +18,7 @@ export default function Home() {
       <div
         style={{
           background:
-            "linear-gradient(to bottom, #ffffff 0%, #000000 25%, #000000 50%, #ffffff 78%, #ffffff 100%)",
+            "linear-gradient(to bottom, #ffffff 0%, #000000 25%, #000000 40%, #ffffff 68%, #ffffff 100%)",
         }}
       >
         <LogoMarquee />
@@ -148,6 +149,9 @@ export default function Home() {
             textClassName="text-[#0a0a0a] font-mono uppercase tracking-[-0.04em]"
           />
         </div>
+
+        {/* İletişim kartı — getintouch.png + Liquid Glass form */}
+        <ContactGlassCard />
 
         <FooterSection />
       </div>
