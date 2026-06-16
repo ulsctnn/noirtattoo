@@ -98,7 +98,6 @@ export default function ProjectsGallery() {
           {DOUBLED.map((src, i) => {
             const origIdx = i % IMAGES.length;
             const isHov = hoveredIdx?.row === row && hoveredIdx?.i === i;
-            const dim = hoveredIdx !== null && !isHov;
             return (
               <div
                 key={`r${row}-${i}`}
@@ -114,8 +113,7 @@ export default function ProjectsGallery() {
                   borderRadius: 32,
                   background: "#161616",
                   cursor: "pointer",
-                  transform: isHov ? "scale(1.04)" : dim ? "scale(0.97)" : "scale(1)",
-                  filter: dim ? "brightness(0.45)" : "none",
+                  transform: isHov ? "scale(1.04)" : "scale(1)",
                   transition: "transform 0.45s ease, filter 0.45s ease",
                 }}
               >
