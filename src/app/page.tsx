@@ -56,13 +56,14 @@ export default function Home() {
               {/* Sol — coverflow galeri */}
               <div style={{ flex: "1 1 320px", position: "relative" }}>
                 <CoverflowGallery
+                  interval={2000}
                   items={[
-                    { src: "/images/projeler/IMG_0031.JPG.jpeg", title: "İnce Çizgi", description: "Fine line çalışma" },
-                    { src: "/images/projeler/IMG_0594.JPG.jpeg", title: "Gerçekçi Gölge", description: "Realistik gölgelendirme" },
-                    { src: "/images/projeler/IMG_0606.JPG.jpeg", title: "Özgün Tasarım", description: "Kişiye özel desen" },
-                    { src: "/images/projeler/IMG_1957.JPG.jpeg", title: "Karakalem", description: "Black & grey" },
-                    { src: "/images/projeler/IMG_2019.JPG.jpeg", title: "Kapatma", description: "Cover-up işi" },
-                    { src: "/images/projeler/IMG_2025.JPG.jpeg", title: "Atölye", description: "Seçili çalışma" },
+                    { src: "/images/projeler/IMG_0031.JPG.jpeg" },
+                    { src: "/images/projeler/IMG_0060.JPG.jpeg" },
+                    { src: "/images/projeler/IMG_0606.JPG.jpeg" },
+                    { src: "/images/projeler/IMG_1957.JPG.jpeg" },
+                    { src: "/images/projeler/IMG_1958.JPG.jpeg" },
+                    { src: "/images/projeler/IMG_1959.JPG.jpeg" },
                   ]}
                 />
               </div>
