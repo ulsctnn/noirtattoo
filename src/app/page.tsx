@@ -3,6 +3,7 @@ import HeroSection from "@/components/sections/HeroSection";
 import LogoMarquee from "@/components/sections/LogoMarquee";
 import IrreGallery from "@/components/sections/IrreGallery";
 import FooterSection from "@/components/FooterSection";
+import { GooeyText } from "@/components/ui/gooey-text-morphing";
 
 export default function Home() {
   return (
@@ -16,7 +17,7 @@ export default function Home() {
       <div
         style={{
           background:
-            "linear-gradient(to bottom, #ffffff 0%, #000000 25%, #000000 50%, #ffffff 100%)",
+            "linear-gradient(to bottom, #ffffff 0%, #000000 25%, #000000 50%, #ffffff 78%, #ffffff 100%)",
         }}
       >
         <LogoMarquee />
@@ -127,6 +128,25 @@ export default function Home() {
               </div>
             </div>
           </div>
+        </div>
+
+        {/* Gooey morphing yazı — galeri kartı ile footer arası */}
+        <div
+          style={{
+            width: "100%",
+            padding: "clamp(80px, 12vw, 160px) 16px",
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+          }}
+        >
+          <GooeyText
+            texts={["Skin", "Soul", "Story"]}
+            morphTime={1}
+            cooldownTime={0.25}
+            className="font-bold"
+            textClassName="text-[#0a0a0a] font-mono uppercase tracking-[-0.04em]"
+          />
         </div>
 
         <FooterSection />
