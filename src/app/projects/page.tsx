@@ -11,24 +11,78 @@ export default function ProjectsPage() {
           style={{
             position: "relative",
             overflow: "hidden",
-            height: "calc(100vh - 100px)",
-            minHeight: 560,
-            background: "#f2f2f2",
+            minHeight: "calc(100vh - 100px)",
+            background: "#1a1a1a",
           }}
         >
-          <Image src="/images/hero1.png" alt="Projeler" fill priority
-            style={{ objectFit: "cover", objectPosition: "center top" }} />
+          <Image
+            src="/images/projeler.png"
+            alt="Projeler"
+            fill
+            priority
+            style={{ objectFit: "cover", objectPosition: "center center" }}
+          />
 
-          <div style={{ position: "absolute", inset: 0, display: "grid", gridTemplateColumns: "1fr 1fr 1fr", zIndex: 1 }}>
-            <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", padding: "60px 32px 60px 56px" }}>
-              <h1 style={{ fontSize: "clamp(52px, 5.5vw, 88px)", fontFamily: "var(--font-kode), monospace", fontWeight: 500, color: "#ccff00", letterSpacing: "-0.04em", lineHeight: 1, margin: "0 0 20px 0" }}>
+          {/* Sol tarafı açan yumuşak fade — içerik bu zemin üzerinde durur */}
+          <div
+            style={{
+              position: "absolute",
+              top: 0,
+              bottom: 0,
+              left: 0,
+              width: "55%",
+              background: "linear-gradient(to left, rgba(26,26,26,0) 0%, rgba(26,26,26,0.85) 55%)",
+              pointerEvents: "none",
+            }}
+          />
+
+          {/* İçerik: sol kolonda başlık */}
+          <div
+            style={{
+              position: "relative",
+              zIndex: 1,
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
+              minHeight: "calc(100vh - 100px)",
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "center",
+                gap: "16px",
+                padding: "clamp(32px, 4vw, 64px) clamp(24px, 3vw, 48px) clamp(32px, 4vw, 64px) clamp(40px, 5vw, 80px)",
+              }}
+            >
+              <h1
+                style={{
+                  fontSize: "clamp(52px, 5.5vw, 88px)",
+                  fontFamily: "var(--font-kode), monospace",
+                  fontWeight: 500,
+                  color: "#ccff00",
+                  letterSpacing: "-0.04em",
+                  lineHeight: 1,
+                  margin: 0,
+                  textShadow: "0 2px 16px rgba(0,0,0,0.4)",
+                }}
+              >
                 PROJELER
               </h1>
-              <p style={{ fontSize: "16px", fontFamily: "var(--font-kode), monospace", fontWeight: 400, color: "#ccff00", letterSpacing: "0.1em", margin: 0 }}>
+              <p
+                style={{
+                  fontSize: "14px",
+                  fontFamily: "var(--font-kode), monospace",
+                  fontWeight: 400,
+                  color: "rgba(204,255,0,0.7)",
+                  letterSpacing: "0.18em",
+                  margin: 0,
+                  textTransform: "uppercase",
+                }}
+              >
                 Seçilmiş Çalışmalar
               </p>
             </div>
-            <div />
             <div />
           </div>
         </div>
