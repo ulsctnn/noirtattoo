@@ -1,5 +1,6 @@
 import FloatingNav from "@/components/FloatingNav";
 import FooterSection from "@/components/FooterSection";
+import ProjectsGallery from "@/components/sections/ProjectsGallery";
 import Image from "next/image";
 
 export default function ProjectsPage() {
@@ -87,7 +88,18 @@ export default function ProjectsPage() {
           </div>
         </div>
       </section>
-      <FooterSection />
+
+      {/* Galeri — IrreGallery ile aynı siyah gradyan zemin */}
+      <div
+        style={{
+          background:
+            "linear-gradient(to bottom, #ffffff 0%, #000000 18%, #000000 80%, #ffffff 100%)",
+        }}
+      >
+        <ProjectsGallery />
+        <FooterSection />
+      </div>
+
       <FloatingNav />
     </main>
   );
