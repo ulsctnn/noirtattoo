@@ -122,7 +122,7 @@ export default function AboutSection() {
                   maxWidth: 480,
                 }}
               >
-                At Magnetto, we craft designs that don&apos;t just look
+                At Noir Tattoo, we craft designs that don&apos;t just look
                 stunning—they create impact. Blending creativity with strategy,
                 we transform ideas into immersive digital experiences that
                 captivate, engage, and convert.

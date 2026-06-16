@@ -176,7 +176,7 @@ export default function ClientsSection() {
               textAlign: "right",
             }}
           >
-            At Magnetto, we collaborate with forward-thinking brands, startups,
+            At Noir Tattoo, we collaborate with forward-thinking brands, startups,
             and industry leaders who dare to challenge the norm.
           </p>
         </div>

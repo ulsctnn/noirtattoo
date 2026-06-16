@@ -23,8 +23,8 @@ const pixelify = Pixelify_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Magnetto — Stylish Portfolio",
-  description: "At Magnetto, we break boundaries to craft designs that stand out and deliver results.",
+  title: "Noir Tattoo",
+  description: "At Noir Tattoo, we break boundaries to craft designs that stand out and deliver results.",
 };
 
 export default function RootLayout({
