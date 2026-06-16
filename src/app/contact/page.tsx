@@ -38,7 +38,7 @@ export default function ContactPage() {
               position: "relative",
               zIndex: 1,
               display: "grid",
-              gridTemplateColumns: "1fr 1fr",
+              gridTemplateColumns: "40% 60%",
               minHeight: "calc(100vh - 100px)",
             }}
           >
@@ -49,7 +49,7 @@ export default function ContactPage() {
                 flexDirection: "column",
                 justifyContent: "center",
                 gap: "24px",
-                padding: "clamp(32px, 4vw, 64px) clamp(40px, 5vw, 80px) clamp(32px, 4vw, 64px) clamp(24px, 3vw, 48px)",
+                padding: "clamp(32px, 4vw, 64px) clamp(40px, 5vw, 80px) clamp(32px, 4vw, 64px) clamp(16px, 2vw, 32px)",
               }}
             >
               <h1

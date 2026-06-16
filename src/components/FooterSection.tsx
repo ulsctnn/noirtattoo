@@ -110,8 +110,8 @@ export default function FooterSection() {
             </p>
           </div>
 
-          {/* Orta: navigasyon — ilk link sol kolondaki mail adresi ile hizali */}
-          <div style={{ paddingTop: "15px" }}>
+          {/* Orta: navigasyon */}
+          <div style={{ paddingTop: "15px", paddingLeft: "80px" }}>
             {navLinks.map((link) => (
               <a
                 key={link.label}
@@ -134,7 +134,7 @@ export default function FooterSection() {
           </div>
 
           {/* Sağ: iletişim butonları */}
-          <div style={{ paddingTop: "48px" }}>
+          <div style={{ paddingTop: "15px" }}>
             <p
               style={{
                 fontSize: "10px",

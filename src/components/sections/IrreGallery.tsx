@@ -53,7 +53,6 @@ export default function IrreGallery() {
       >
         {TILES.map(({ src, area }, i) => {
           const isHovered = hovered === i;
-          const dimmed = hovered !== null && !isHovered;
           return (
             <div
               key={src}
@@ -66,13 +65,8 @@ export default function IrreGallery() {
                 borderRadius: 48,
                 background: "#161616",
                 zIndex: isHovered ? 2 : 1,
-                transform: isHovered
-                  ? "scale(1.02)"
-                  : dimmed
-                  ? "scale(0.985)"
-                  : "scale(1)",
-                filter: dimmed ? "brightness(0.6)" : "none",
-                transition: "transform 0.45s ease, filter 0.45s ease",
+                transform: isHovered ? "scale(1.02)" : "scale(1)",
+                transition: "transform 0.45s ease",
               }}
             >
               <Image
