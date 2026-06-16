@@ -6,7 +6,7 @@ import Image from "next/image";
 export default function ContactPage() {
   return (
     <main style={{ background: "#ffffff" }}>
-      <section style={{ width: "100%", padding: "84px 8px 8px", background: "#ffffff" }}>
+      <section style={{ width: "100%", padding: "84px 8px 32px", background: "#ffffff" }}>
         <div
           className="section-card"
           style={{
@@ -61,7 +61,7 @@ export default function ContactPage() {
                   letterSpacing: "-0.04em",
                   lineHeight: 1,
                   margin: 0,
-                  textShadow: "0 2px 12px rgba(0,0,0,0.18)",
+                  textShadow: "0 0 40px rgba(0,0,0,0.45), 0 0 80px rgba(0,0,0,0.25), 0 2px 12px rgba(0,0,0,0.35)",
                 }}
               >
                 İLETİŞİM
