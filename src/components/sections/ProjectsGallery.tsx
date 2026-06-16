@@ -60,33 +60,14 @@ const IMAGES = [
   "/images/projeler/IMG_9628.JPG.jpeg",
 ];
 
+// Duplicate for seamless infinite loop
+const DOUBLED = [...IMAGES, ...IMAGES];
+
 export default function ProjectsGallery() {
-  const [hovered, setHovered] = useState<number | null>(null);
+  const [hoveredRow, setHoveredRow] = useState<1 | 2 | null>(null);
+  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
   const [lightbox, setLightbox] = useState<number | null>(null);
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const isDragging = useRef(false);
-  const dragStart = useRef(0);
-  const scrollStart = useRef(0);
   const touchStartX = useRef(0);
-
-  // Arrow buttons — scroll by ~600px
-  const scrollBy = (dir: "left" | "right") => {
-    scrollRef.current?.scrollBy({ left: dir === "right" ? 600 : -600, behavior: "smooth" });
-  };
-
-  // Mouse wheel → horizontal scroll
-  useEffect(() => {
-    const el = scrollRef.current;
-    if (!el) return;
-    const onWheel = (e: WheelEvent) => {
-      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-        e.preventDefault();
-        el.scrollLeft += e.deltaY;
-      }
-    };
-    el.addEventListener("wheel", onWheel, { passive: false });
-    return () => el.removeEventListener("wheel", onWheel);
-  }, []);
 
   // Keyboard navigation in lightbox
   useEffect(() => {
@@ -100,163 +81,92 @@ export default function ProjectsGallery() {
     return () => window.removeEventListener("keydown", onKey);
   }, [lightbox]);
 
-  // Drag-to-scroll
-  const onMouseDown = (e: React.MouseEvent) => {
-    isDragging.current = true;
-    dragStart.current = e.clientX;
-    scrollStart.current = scrollRef.current!.scrollLeft;
-    e.preventDefault();
-  };
-  const onMouseMove = (e: React.MouseEvent) => {
-    if (!isDragging.current) return;
-    scrollRef.current!.scrollLeft = scrollStart.current + (dragStart.current - e.clientX);
-  };
-  const onMouseUp = () => { isDragging.current = false; };
+  const renderRow = (row: 1 | 2) => {
+    const animation = row === 1
+      ? "marqueeRight 90s linear infinite"
+      : "marqueeLeft 90s linear infinite";
+    const paused = hoveredRow === row;
 
-  // Touch swipe in lightbox
-  const onLightboxTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.touches[0].clientX;
-  };
-  const onLightboxTouchEnd = (e: React.TouchEvent) => {
-    const delta = touchStartX.current - e.changedTouches[0].clientX;
-    if (Math.abs(delta) < 40) return;
-    if (delta > 0) setLightbox(i => i !== null ? Math.min(i + 1, IMAGES.length - 1) : null);
-    else setLightbox(i => i !== null ? Math.max(i - 1, 0) : null);
+    return (
+      <div style={{ overflow: "hidden", marginBottom: row === 1 ? 8 : 0 }}>
+        <div
+          style={{
+            display: "flex",
+            gap: 8,
+            width: "max-content",
+            animation,
+            animationPlayState: paused ? "paused" : "running",
+          }}
+        >
+          {DOUBLED.map((src, i) => {
+            const origIdx = i % IMAGES.length;
+            const isHov = hoveredRow === row && hoveredIdx === i;
+            const dim = hoveredRow !== null && !isHov;
+            return (
+              <div
+                key={`r${row}-${i}`}
+                onMouseEnter={() => { setHoveredRow(row); setHoveredIdx(i); }}
+                onMouseLeave={() => { setHoveredRow(null); setHoveredIdx(null); }}
+                onClick={() => setLightbox(origIdx)}
+                style={{
+                  position: "relative",
+                  flexShrink: 0,
+                  width: 270,
+                  height: 360,
+                  overflow: "hidden",
+                  borderRadius: 32,
+                  background: "#161616",
+                  cursor: "pointer",
+                  transform: isHov ? "scale(1.04)" : dim ? "scale(0.97)" : "scale(1)",
+                  filter: dim ? "brightness(0.45)" : "none",
+                  transition: "transform 0.45s ease, filter 0.45s ease",
+                }}
+              >
+                <Image
+                  src={src}
+                  alt={`Proje ${origIdx + 1}`}
+                  fill
+                  unoptimized
+                  sizes="270px"
+                  style={{ objectFit: "cover" }}
+                />
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    );
   };
 
   return (
     <>
-      <section
-        style={{
-          background: "transparent",
-          padding: "60px 0 80px",
-        }}
-      >
-        {/* Header row */}
-        <div
-          style={{
-            padding: "0 clamp(16px, 6vw, 96px) 28px",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-          }}
-        >
-          <p
-            style={{
-              fontSize: "13px",
-              fontFamily: "var(--font-kode), monospace",
-              fontWeight: 400,
-              color: "rgba(255,255,255,0.45)",
-              letterSpacing: "0.18em",
-              textTransform: "uppercase",
-              margin: 0,
-            }}
-          >
-            {IMAGES.length} Çalışma
-          </p>
-          <div style={{ display: "flex", gap: 8 }}>
-            {(["left", "right"] as const).map(dir => (
-              <button
-                key={dir}
-                onClick={() => scrollBy(dir)}
-                style={{
-                  width: 44,
-                  height: 44,
-                  borderRadius: "50%",
-                  border: "1.5px solid rgba(255,255,255,0.18)",
-                  background: "rgba(255,255,255,0.06)",
-                  color: "#ffffff",
-                  fontSize: 18,
-                  cursor: "pointer",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  transition: "background 0.2s, border-color 0.2s",
-                }}
-                onMouseEnter={e => {
-                  (e.currentTarget as HTMLButtonElement).style.background = "#ccff00";
-                  (e.currentTarget as HTMLButtonElement).style.color = "#000";
-                  (e.currentTarget as HTMLButtonElement).style.borderColor = "#ccff00";
-                }}
-                onMouseLeave={e => {
-                  (e.currentTarget as HTMLButtonElement).style.background = "rgba(255,255,255,0.06)";
-                  (e.currentTarget as HTMLButtonElement).style.color = "#ffffff";
-                  (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(255,255,255,0.18)";
-                }}
-              >
-                {dir === "left" ? "←" : "→"}
-              </button>
-            ))}
-          </div>
-        </div>
+      <style>{`
+        @keyframes marqueeRight {
+          from { transform: translateX(-50%); }
+          to   { transform: translateX(0%); }
+        }
+        @keyframes marqueeLeft {
+          from { transform: translateX(0%); }
+          to   { transform: translateX(-50%); }
+        }
+      `}</style>
 
-        {/* Scrollable 2-row grid */}
-        <div
-          ref={scrollRef}
-          onMouseDown={onMouseDown}
-          onMouseMove={onMouseMove}
-          onMouseUp={onMouseUp}
-          onMouseLeave={onMouseUp}
-          style={{
-            padding: "0 clamp(16px, 6vw, 96px)",
-            overflowX: "auto",
-            overflowY: "hidden",
-            scrollbarWidth: "none",
-            cursor: isDragging.current ? "grabbing" : "grab",
-            userSelect: "none",
-          }}
-        >
-          <div
-            style={{
-              display: "grid",
-              gridTemplateRows: "360px 360px",
-              gridAutoFlow: "column",
-              gridAutoColumns: "270px",
-              gap: 8,
-              width: "max-content",
-            }}
-          >
-            {IMAGES.map((src, i) => {
-              const isHov = hovered === i;
-              const dim = hovered !== null && !isHov;
-              return (
-                <div
-                  key={src}
-                  onMouseEnter={() => setHovered(i)}
-                  onMouseLeave={() => setHovered(null)}
-                  onClick={() => !isDragging.current && setLightbox(i)}
-                  style={{
-                    position: "relative",
-                    overflow: "hidden",
-                    borderRadius: 32,
-                    background: "#161616",
-                    cursor: "pointer",
-                    transform: isHov ? "scale(1.02)" : dim ? "scale(0.985)" : "scale(1)",
-                    filter: dim ? "brightness(0.5)" : "none",
-                    transition: "transform 0.45s ease, filter 0.45s ease",
-                  }}
-                >
-                  <Image
-                    src={src}
-                    alt={`Proje ${i + 1}`}
-                    fill
-                    unoptimized
-                    sizes="270px"
-                    style={{ objectFit: "cover" }}
-                  />
-                </div>
-              );
-            })}
-          </div>
-        </div>
+      <section style={{ background: "transparent", padding: "60px 0 80px", overflow: "hidden" }}>
+        {renderRow(1)}
+        {renderRow(2)}
       </section>
 
       {/* Lightbox */}
       {lightbox !== null && (
         <div
           onClick={() => setLightbox(null)}
-          onTouchStart={onLightboxTouchStart}
-          onTouchEnd={onLightboxTouchEnd}
+          onTouchStart={e => { touchStartX.current = e.touches[0].clientX; }}
+          onTouchEnd={e => {
+            const delta = touchStartX.current - e.changedTouches[0].clientX;
+            if (Math.abs(delta) < 40) return;
+            if (delta > 0) setLightbox(l => l !== null ? Math.min(l + 1, IMAGES.length - 1) : null);
+            else setLightbox(l => l !== null ? Math.max(l - 1, 0) : null);
+          }}
           style={{
             position: "fixed",
             inset: 0,
@@ -267,7 +177,6 @@ export default function ProjectsGallery() {
             justifyContent: "center",
           }}
         >
-          {/* Image */}
           <div onClick={e => e.stopPropagation()}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -284,7 +193,6 @@ export default function ProjectsGallery() {
             />
           </div>
 
-          {/* Counter */}
           <span
             style={{
               position: "fixed",
@@ -301,27 +209,19 @@ export default function ProjectsGallery() {
             {lightbox + 1} / {IMAGES.length}
           </span>
 
-          {/* Prev */}
           {lightbox > 0 && (
             <button
               onClick={e => { e.stopPropagation(); setLightbox(l => l! - 1); }}
               style={navBtnStyle("left")}
-            >
-              ←
-            </button>
+            >←</button>
           )}
-
-          {/* Next */}
           {lightbox < IMAGES.length - 1 && (
             <button
               onClick={e => { e.stopPropagation(); setLightbox(l => l! + 1); }}
               style={navBtnStyle("right")}
-            >
-              →
-            </button>
+            >→</button>
           )}
 
-          {/* Close */}
           <button
             onClick={() => setLightbox(null)}
             style={{
@@ -340,9 +240,7 @@ export default function ProjectsGallery() {
               alignItems: "center",
               justifyContent: "center",
             }}
-          >
-            ×
-          </button>
+          >×</button>
         </div>
       )}
     </>
