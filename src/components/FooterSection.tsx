@@ -137,40 +137,89 @@ export default function FooterSection() {
           <div style={{ paddingTop: "48px" }}>
             <p
               style={{
-                fontSize: "11px",
+                fontSize: "10px",
                 fontFamily: "var(--font-kode), monospace",
-                color: "rgba(255,255,255,0.4)",
-                letterSpacing: "0.1em",
-                margin: "0 0 20px",
+                color: "rgba(255,255,255,0.35)",
+                letterSpacing: "0.2em",
+                margin: "0 0 24px",
                 textTransform: "uppercase",
               }}
             >
-              İletişim
+              — İletişim
             </p>
-            <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+            <div style={{ display: "inline-flex", flexDirection: "column", gap: "8px" }}>
               {contactButtons.map((btn) => (
                 <a
                   key={btn.name}
                   href={btn.href}
                   target={btn.href.startsWith("http") ? "_blank" : undefined}
                   rel={btn.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                  className="footer-contact-btn"
+                  data-platform={btn.name.toLowerCase()}
                   style={{
                     display: "flex",
                     alignItems: "center",
-                    gap: "12px",
-                    padding: "12px 16px",
-                    borderRadius: "10px",
-                    background: "rgba(255,255,255,0.06)",
-                    border: "1px solid rgba(255,255,255,0.08)",
-                    color: "rgba(255,255,255,0.75)",
+                    gap: "14px",
+                    padding: "12px 16px 12px 18px",
+                    borderRadius: "14px",
+                    background: "rgba(255,255,255,0.04)",
+                    border: "1px solid rgba(255,255,255,0.07)",
+                    color: "rgba(255,255,255,0.65)",
                     textDecoration: "none",
                     fontSize: "13px",
                     fontFamily: "var(--font-inter), Inter, sans-serif",
-                    transition: "background 0.2s, color 0.2s",
+                    letterSpacing: "0.01em",
+                    transition: "background 0.25s, border-color 0.25s, color 0.25s, transform 0.2s",
+                    position: "relative",
+                    overflow: "hidden",
                   }}
                 >
-                  <span style={{ flexShrink: 0 }}>{btn.svg}</span>
-                  <span>{btn.label}</span>
+                  {/* sol accent çizgisi */}
+                  <span
+                    style={{
+                      position: "absolute",
+                      left: 0,
+                      top: "20%",
+                      bottom: "20%",
+                      width: "2px",
+                      borderRadius: "2px",
+                      background:
+                        btn.name === "Instagram"
+                          ? "linear-gradient(180deg,#f58529,#dd2a7b,#8134af)"
+                          : btn.name === "WhatsApp"
+                          ? "#25d366"
+                          : "rgba(255,255,255,0.4)",
+                      opacity: 0.7,
+                    }}
+                  />
+                  <span
+                    style={{
+                      flexShrink: 0,
+                      width: 36,
+                      height: 36,
+                      borderRadius: "10px",
+                      background: "rgba(255,255,255,0.06)",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
+                    {btn.svg}
+                  </span>
+                  <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
+                    <span
+                      style={{
+                        fontSize: "10px",
+                        color: "rgba(255,255,255,0.3)",
+                        fontFamily: "var(--font-kode), monospace",
+                        letterSpacing: "0.12em",
+                        textTransform: "uppercase",
+                      }}
+                    >
+                      {btn.name}
+                    </span>
+                    <span style={{ fontSize: "13px" }}>{btn.label}</span>
+                  </span>
                 </a>
               ))}
             </div>
