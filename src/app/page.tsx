@@ -16,7 +16,7 @@ export default function Home() {
       <div
         style={{
           background:
-            "linear-gradient(to bottom, #ffffff 0%, #000000 25%, #000000 70%, #ffffff 100%)",
+            "linear-gradient(to bottom, #ffffff 0%, #000000 25%, #000000 50%, #ffffff 100%)",
         }}
       >
         <LogoMarquee />
@@ -49,7 +49,7 @@ export default function Home() {
             </h2>
 
             {/* Sol şerit + sağ metin */}
-            <div style={{ display: "flex", gap: "clamp(32px, 4vw, 64px)", alignItems: "center", flexWrap: "wrap" }}>
+            <div style={{ display: "flex", gap: "clamp(32px, 4vw, 64px)", alignItems: "flex-start", flexWrap: "wrap" }}>
               {/* Sol — yatay kayan fotoğraf şeridi */}
               <div style={{ flex: "1 1 320px", overflow: "hidden", position: "relative", borderRadius: 20 }}>
                 <div style={{ position: "absolute", top: 0, bottom: 0, left: 0, width: 48, background: "linear-gradient(to right, #0a0a0a, transparent)", zIndex: 2, pointerEvents: "none" }} />
@@ -93,7 +93,7 @@ export default function Home() {
               </div>
 
               {/* Sağ — kısa açıklama metni */}
-              <div style={{ flex: "1 1 320px", color: "#ffffff" }}>
+              <div style={{ flex: "1 1 320px", color: "#ffffff", marginTop: "-16px" }}>
                 <p
                   style={{
                     fontSize: "clamp(18px, 1.8vw, 24px)",
@@ -118,6 +118,12 @@ export default function Home() {
                   işlerine kadar atölyenin çalışma aralığını yansıtır.
                   Tüm koleksiyonu görmek için Projeler'e göz atın.
                 </p>
+                <a href="/projects" className="artwork-cta">
+                  <span>Projeler</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                  </svg>
+                </a>
               </div>
             </div>
           </div>
