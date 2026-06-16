@@ -93,7 +93,7 @@ export default function ProjectsPage() {
       <div
         style={{
           background:
-            "linear-gradient(to bottom, #ffffff 0%, #000000 18%, #000000 80%, #ffffff 100%)",
+            "linear-gradient(to bottom, #ffffff 0%, #000000 18%, #000000 60%, #ffffff 100%)",
         }}
       >
         <ProjectsGallery />
