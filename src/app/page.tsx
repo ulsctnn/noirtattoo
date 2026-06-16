@@ -30,7 +30,7 @@ export default function Home() {
           <div
             className="section-card"
             style={{
-              background: "#0a0a0a",
+              background: "#161616",
               overflow: "hidden",
               padding: "clamp(40px, 5vw, 64px) clamp(32px, 5vw, 72px) clamp(40px, 5vw, 64px)",
             }}
