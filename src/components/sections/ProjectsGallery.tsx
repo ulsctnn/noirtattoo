@@ -82,8 +82,8 @@ export default function ProjectsGallery() {
 
   const renderRow = (row: 1 | 2) => {
     const animation = row === 1
-      ? "marqueeRight 160s linear infinite"
-      : "marqueeLeft 160s linear infinite";
+      ? "marqueeRight 250s linear infinite"
+      : "marqueeLeft 250s linear infinite";
 
     return (
       <div style={{ overflow: "hidden", marginBottom: row === 1 ? 8 : 0 }}>
