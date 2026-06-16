@@ -9,7 +9,7 @@ export default function AboutHero() {
       <div className={`section-card ${styles.card}`}>
         {/* Base photo */}
         <Image
-          src="/hakkimda.png"
+          src="/images/hakkimda.png"
           alt="Hakkında"
           fill
           priority

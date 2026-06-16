@@ -115,7 +115,7 @@
 .stickerImg {
   position: absolute;
   inset: 0;
-  background-image: url("/hakkimda.png");
+  background-image: url("/images/hakkimda.png");
   background-size: cover;
   background-position: center top;
 }
@@ -124,7 +124,7 @@
 .stickerRim {
   position: absolute;
   inset: 0;
-  background-image: url("/hakkimda.png");
+  background-image: url("/images/hakkimda.png");
   background-size: cover;
   background-position: center top;
   filter: brightness(0) invert(1);
@@ -140,7 +140,7 @@
 .stickerGlitch {
   position: absolute;
   inset: 0;
-  background-image: url("/hakkimda.png");
+  background-image: url("/images/hakkimda.png");
   background-size: cover;
   background-position: center top;
   mix-blend-mode: screen;
