@@ -19,7 +19,7 @@ export default function Home() {
       <div
         style={{
           background:
-            "linear-gradient(to bottom, #ffffff 0%, #000000 25%, #000000 40%, #ffffff 68%, #ffffff 100%)",
+            "linear-gradient(to bottom, #ffffff 0%, #000000 25%, #000000 35%, #ffffff 68%, #ffffff 100%)",
         }}
       >
         <LogoMarquee />
@@ -52,7 +52,7 @@ export default function Home() {
             </h2>
 
             {/* Sol şerit + sağ metin */}
-            <div style={{ display: "flex", gap: "clamp(32px, 4vw, 64px)", alignItems: "flex-start", flexWrap: "wrap" }}>
+            <div style={{ display: "flex", gap: "clamp(32px, 4vw, 64px)", alignItems: "stretch", flexWrap: "wrap" }}>
               {/* Sol — coverflow galeri */}
               <div style={{ flex: "1 1 320px", position: "relative" }}>
                 <CoverflowGallery
@@ -69,13 +69,13 @@ export default function Home() {
               </div>
 
               {/* Sağ — kısa açıklama metni */}
-              <div style={{ flex: "1 1 320px", color: "#ffffff", marginTop: "-16px" }}>
+              <div style={{ flex: "1 1 320px", color: "#ffffff", marginTop: "16px", display: "flex", flexDirection: "column", paddingBottom: "16px" }}>
                 <p
                   style={{
                     fontSize: "clamp(18px, 1.8vw, 24px)",
                     fontWeight: 500,
                     lineHeight: 1.5,
-                    margin: "0 0 16px",
+                    margin: "-20px 0 24px",
                     letterSpacing: "-0.01em",
                   }}
                 >
