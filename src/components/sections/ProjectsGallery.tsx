@@ -64,8 +64,7 @@ const IMAGES = [
 const DOUBLED = [...IMAGES, ...IMAGES];
 
 export default function ProjectsGallery() {
-  const [hoveredRow, setHoveredRow] = useState<1 | 2 | null>(null);
-  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const [hoveredIdx, setHoveredIdx] = useState<{ row: 1 | 2; i: number } | null>(null);
   const [lightbox, setLightbox] = useState<number | null>(null);
   const touchStartX = useRef(0);
 
@@ -83,9 +82,8 @@ export default function ProjectsGallery() {
 
   const renderRow = (row: 1 | 2) => {
     const animation = row === 1
-      ? "marqueeRight 90s linear infinite"
-      : "marqueeLeft 90s linear infinite";
-    const paused = hoveredRow === row;
+      ? "marqueeRight 160s linear infinite"
+      : "marqueeLeft 160s linear infinite";
 
     return (
       <div style={{ overflow: "hidden", marginBottom: row === 1 ? 8 : 0 }}>
@@ -95,18 +93,17 @@ export default function ProjectsGallery() {
             gap: 8,
             width: "max-content",
             animation,
-            animationPlayState: paused ? "paused" : "running",
           }}
         >
           {DOUBLED.map((src, i) => {
             const origIdx = i % IMAGES.length;
-            const isHov = hoveredRow === row && hoveredIdx === i;
-            const dim = hoveredRow !== null && !isHov;
+            const isHov = hoveredIdx?.row === row && hoveredIdx?.i === i;
+            const dim = hoveredIdx !== null && !isHov;
             return (
               <div
                 key={`r${row}-${i}`}
-                onMouseEnter={() => { setHoveredRow(row); setHoveredIdx(i); }}
-                onMouseLeave={() => { setHoveredRow(null); setHoveredIdx(null); }}
+                onMouseEnter={() => setHoveredIdx({ row, i })}
+                onMouseLeave={() => setHoveredIdx(null)}
                 onClick={() => setLightbox(origIdx)}
                 style={{
                   position: "relative",
