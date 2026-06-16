@@ -212,3 +212,80 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .logo-marquee-track { animation: none; }
 }
+
+/* Artwork Gallery horizontal marquee */
+@keyframes artworkMarqueeX {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.artwork-marquee-track {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  width: max-content;
+  animation: artworkMarqueeX 70s linear infinite;
+}
+
+.artwork-marquee-strip {
+  overflow: hidden;
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .artwork-marquee-track { animation: none; }
+}
+
+/* Artwork strip hover overlay */
+.artwork-strip-link {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: rgba(0,0,0,0);
+  backdrop-filter: blur(0px);
+  transition: background 0.35s ease, backdrop-filter 0.35s ease;
+  cursor: pointer;
+  text-decoration: none;
+}
+.artwork-strip-link:hover {
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(4px);
+}
+.artwork-strip-label {
+  font-size: 22px;
+  font-family: var(--font-kode), monospace;
+  font-weight: 500;
+  color: #ffffff;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.artwork-strip-arrow {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255,255,255,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.3s ease 0.05s, transform 0.3s ease 0.05s, border-color 0.2s ease;
+}
+.artwork-strip-link:hover .artwork-strip-label,
+.artwork-strip-link:hover .artwork-strip-arrow {
+  opacity: 1;
+  transform: translateY(0);
+}
+.artwork-strip-link:hover .artwork-strip-arrow {
+  border-color: #ccff00;
+  color: #ccff00;
+}
