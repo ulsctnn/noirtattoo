@@ -62,10 +62,13 @@ export default function AboutBio() {
             <br />
             <span style={{ color: "rgba(120,160,0,0.95)" }}>
               <Typewriter
-                text="sanatsal ifade."
+                text={["sanatsal ifade.", "özgün tasarım.", "zamansız izler."]}
                 speed={75}
                 cursor="|"
-                loop={false}
+                loop={true}
+                deleteSpeed={45}
+                blinkCount={3}
+                blinkInterval={350}
               />
             </span>
           </h2>

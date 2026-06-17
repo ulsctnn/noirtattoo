@@ -1,7 +1,9 @@
 "use client";
 
-import * as React from "react"
+import * as React from "react";
 import { useEffect, useState } from "react";
+
+type Phase = "typing" | "blinking" | "deleting";
 
 export interface TypewriterProps {
   text: string | string[];
@@ -9,7 +11,8 @@ export interface TypewriterProps {
   cursor?: string;
   loop?: boolean;
   deleteSpeed?: number;
-  delay?: number;
+  blinkCount?: number;
+  blinkInterval?: number;
   className?: string;
 }
 
@@ -19,59 +22,74 @@ export function Typewriter({
   cursor = "|",
   loop = false,
   deleteSpeed = 50,
-  delay = 1500,
+  blinkCount = 3,
+  blinkInterval = 350,
   className,
 }: TypewriterProps) {
-  const [displayText, setDisplayText] = useState("");
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [textArrayIndex, setTextArrayIndex] = useState(0);
-
   const textArray = Array.isArray(text) ? text : [text];
-  const currentText = textArray[textArrayIndex] || "";
 
+  const [displayText, setDisplayText] = useState("");
+  const [charIndex, setCharIndex] = useState(0);
+  const [phase, setPhase] = useState<Phase>("typing");
+  const [arrayIndex, setArrayIndex] = useState(0);
+  const [cursorVisible, setCursorVisible] = useState(true);
+
+  const currentText = textArray[arrayIndex] || "";
+
+  // Typing phase
   useEffect(() => {
-    if (!currentText) return;
+    if (phase !== "typing") return;
+    if (charIndex < currentText.length) {
+      const t = setTimeout(() => {
+        setDisplayText((p) => p + currentText[charIndex]);
+        setCharIndex((p) => p + 1);
+      }, speed);
+      return () => clearTimeout(t);
+    }
+    if (loop) setPhase("blinking");
+  }, [phase, charIndex, currentText, speed, loop]);
 
-    const timeout = setTimeout(
-      () => {
-        if (!isDeleting) {
-          if (currentIndex < currentText.length) {
-            setDisplayText((prev) => prev + currentText[currentIndex]);
-            setCurrentIndex((prev) => prev + 1);
-          } else if (loop) {
-            setTimeout(() => setIsDeleting(true), delay);
-          }
-        } else {
-          if (displayText.length > 0) {
-            setDisplayText((prev) => prev.slice(0, -1));
-          } else {
-            setIsDeleting(false);
-            setCurrentIndex(0);
-            setTextArrayIndex((prev) => (prev + 1) % textArray.length);
-          }
-        }
-      },
-      isDeleting ? deleteSpeed : speed,
-    );
+  // Blinking phase — sadece cursor 3 kez yanıp söner, metin sabit kalır
+  useEffect(() => {
+    if (phase !== "blinking") return;
+    let count = 0;
+    const total = blinkCount * 2;
+    const id = setInterval(() => {
+      setCursorVisible((v) => !v);
+      count++;
+      if (count >= total) {
+        clearInterval(id);
+        setCursorVisible(true);
+        setPhase("deleting");
+      }
+    }, blinkInterval);
+    return () => clearInterval(id);
+  }, [phase, blinkCount, blinkInterval]);
 
-    return () => clearTimeout(timeout);
-  }, [
-    currentIndex,
-    isDeleting,
-    currentText,
-    loop,
-    speed,
-    deleteSpeed,
-    delay,
-    displayText,
-    text,
-  ]);
+  // Deleting phase
+  useEffect(() => {
+    if (phase !== "deleting") return;
+    if (displayText.length > 0) {
+      const t = setTimeout(() => {
+        setDisplayText((p) => p.slice(0, -1));
+      }, deleteSpeed);
+      return () => clearTimeout(t);
+    }
+    setCharIndex(0);
+    setArrayIndex((p) => (p + 1) % textArray.length);
+    setPhase("typing");
+  }, [phase, displayText, deleteSpeed, textArray.length]);
+
+  // Typing/deleting: animate-pulse ile normal cursor; blinking: manuel toggle
+  const cursorClass = phase === "blinking" ? "" : "animate-pulse";
+  const cursorStyle = phase === "blinking"
+    ? { opacity: cursorVisible ? 1 : 0, transition: `opacity ${blinkInterval * 0.3}ms` }
+    : undefined;
 
   return (
     <span className={className}>
       {displayText}
-      <span className="animate-pulse">{cursor}</span>
+      <span className={cursorClass} style={cursorStyle}>{cursor}</span>
     </span>
   );
 }
