@@ -37,9 +37,9 @@ void main() {
   vec2  q = vec2(fbm(p + vec2(0.0, t)), fbm(p + vec2(3.7, -t * 0.8)));
   float f = fbm(p + q * 1.5 + vec2(t * 0.4, t * 0.25));
 
-  // neon yellow base — sparse wisps, mostly dark
+  // neon yellow base — sparse wisps over footer-dark base
   vec3 neon  = vec3(0.80, 1.0, 0.0);  // #ccff00
-  vec3 dark  = vec3(0.02, 0.03, 0.0);
+  vec3 dark  = vec3(0.086, 0.086, 0.086);  // #161616
   vec3 col   = mix(dark, neon, pow(f, 3.0));
 
   // vignette

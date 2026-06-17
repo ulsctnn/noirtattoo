@@ -17,15 +17,15 @@ export default function LogoMarquee() {
   return (
     <section
       id="logos"
-      style={{ width: "100%", padding: "8px", background: "transparent" }}
+      style={{ width: "100%", padding: "60px 8px 8px", background: "transparent" }}
     >
       <div
         className="section-card"
         style={{
           position: "relative",
           overflow: "hidden",
-          background: "#000000",
-          padding: "50px 0",
+          background: "#161616",
+          padding: "10px 0",
           borderRadius: 100,
         }}
       >

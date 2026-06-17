@@ -88,7 +88,7 @@ export default function HeroSection() {
                 textShadow: "0 0 20px rgba(204,255,0,0.4)",
               }}
             >
-              Tattoo Studio • Antalya
+              Tattoo Artist • Antalya
             </p>
           </div>
 

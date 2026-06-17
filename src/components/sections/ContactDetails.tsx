@@ -35,7 +35,13 @@ const inputBase: CSSProperties = {
   transition: "border 0.25s ease, background 0.25s ease",
 };
 
-export default function ContactDetails() {
+export default function ContactDetails({
+  showMap = true,
+  showContactItems = true,
+}: {
+  showMap?: boolean;
+  showContactItems?: boolean;
+} = {}) {
   const [sent, setSent] = useState(false);
   const [focused, setFocused] = useState<string | null>(null);
   const [hoverBtn, setHoverBtn] = useState(false);
@@ -52,6 +58,7 @@ export default function ContactDetails() {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
       {/* Iletisim bilgileri */}
+      {showContactItems && (
       <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
         {contactItems.map((item) => (
           <a
@@ -96,9 +103,10 @@ export default function ContactDetails() {
           </a>
         ))}
       </div>
+      )}
 
       {/* Form + Harita yan yana */}
-      <div className="contact-form-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", alignItems: "stretch" }}>
+      <div className="contact-form-grid" style={{ display: "grid", gridTemplateColumns: showMap ? "1fr 1fr" : "1fr", gap: "12px", alignItems: "stretch" }}>
         {/* Liquid glass form */}
         <div
           style={{
@@ -248,6 +256,7 @@ export default function ContactDetails() {
         </div>
 
         {/* Harita */}
+        {showMap && (
         <div
           style={{
             position: "relative",
@@ -268,6 +277,7 @@ export default function ContactDetails() {
             referrerPolicy="no-referrer-when-downgrade"
           />
         </div>
+        )}
       </div>
     </div>
   );
