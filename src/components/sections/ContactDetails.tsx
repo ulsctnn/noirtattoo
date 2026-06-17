@@ -98,7 +98,7 @@ export default function ContactDetails() {
       </div>
 
       {/* Form + Harita yan yana */}
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", alignItems: "stretch" }}>
+      <div className="contact-form-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", alignItems: "stretch" }}>
         {/* Liquid glass form */}
         <div
           style={{

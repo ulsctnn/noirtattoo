@@ -44,6 +44,16 @@
 
 html {
   background: #ffffff;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Media never overflows its container on small screens */
+img,
+svg,
+video,
+iframe {
+  max-width: 100%;
 }
 
 body {
@@ -320,4 +330,95 @@ body {
 }
 .artwork-cta:hover svg {
   transform: translateX(4px);
+}
+
+/* ============================================================
+   MOBILE OPTIMIZATION
+   Inline styles set desktop multi-column layouts; these rules
+   use !important to override them on small screens. Media
+   queries beat inline styles only with !important.
+   ============================================================ */
+@media (max-width: 768px) {
+  /* Tighter section corners on phones */
+  :root {
+    --section-radius: 32px;
+  }
+
+  /* Prevent iOS Safari from auto-zooming when a form field is focused */
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+
+  /* Home hero — single column, title anchored bottom-left */
+  .hero-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .hero-text-col {
+    justify-content: flex-end !important;
+    padding: 0 24px 48px 24px !important;
+  }
+  .hero-title {
+    font-size: clamp(64px, 22vw, 112px) !important;
+  }
+
+  /* Footer — stack the three columns */
+  .footer-card {
+    padding: 32px 22px !important;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr !important;
+    gap: 32px !important;
+  }
+  .footer-info-col {
+    padding-left: 0 !important;
+  }
+  .footer-nav-col {
+    padding-left: 0 !important;
+    padding-top: 0 !important;
+  }
+
+  /* Contact page — image full-bleed, content stacks below */
+  .contact-page-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .contact-page-img {
+    object-position: center 22% !important;
+    transform: none !important;
+  }
+  .contact-page-fade {
+    width: 100% !important;
+    background: linear-gradient(
+      to bottom,
+      rgba(237, 237, 237, 0.15) 0%,
+      rgba(237, 237, 237, 0.85) 50%,
+      #ededed 100%
+    ) !important;
+  }
+
+  /* Projects page — single column */
+  .projects-page-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .projects-page-fade {
+    width: 100% !important;
+    background: linear-gradient(
+      to top,
+      rgba(26, 26, 26, 0.2) 0%,
+      rgba(26, 26, 26, 0.85) 55%
+    ) !important;
+  }
+
+  /* Contact details — form and map stack vertically */
+  .contact-form-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Very small phones — give the gallery tiles softer corners */
+@media (max-width: 480px) {
+  .irre-grid > div {
+    border-radius: 24px !important;
+  }
 }

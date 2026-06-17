@@ -1,7 +1,21 @@
+import type { Metadata } from "next";
 import FloatingNav from "@/components/FloatingNav";
 import FooterSection from "@/components/FooterSection";
 import ProjectsGallery from "@/components/sections/ProjectsGallery";
 import Image from "next/image";
+
+export const metadata: Metadata = {
+  title: "Projeler",
+  description:
+    "Noir Tattoo seçilmiş çalışmalar — ince çizgilerden gerçekçi gölgelendirmeye, özgün tasarımlardan kapatma işlerine kadar Antalya atölyesinin dövme galerisi.",
+  alternates: { canonical: "/projects" },
+  openGraph: {
+    title: "Projeler | Noir Tattoo",
+    description:
+      "Noir Tattoo seçilmiş dövme çalışmaları — Antalya atölyesinin galerisi.",
+    url: "/projects",
+  },
+};
 
 export default function ProjectsPage() {
   return (
@@ -18,7 +32,7 @@ export default function ProjectsPage() {
         >
           <Image
             src="/images/projeler.png"
-            alt="Projeler"
+            alt="Noir Tattoo projeler — Antalya dövme çalışmaları"
             fill
             priority
             style={{ objectFit: "cover", objectPosition: "center center" }}
@@ -26,6 +40,7 @@ export default function ProjectsPage() {
 
           {/* Sol tarafı açan yumuşak fade — içerik bu zemin üzerinde durur */}
           <div
+            className="projects-page-fade"
             style={{
               position: "absolute",
               top: 0,
@@ -39,6 +54,7 @@ export default function ProjectsPage() {
 
           {/* İçerik: sol kolonda başlık */}
           <div
+            className="projects-page-grid"
             style={{
               position: "relative",
               zIndex: 1,

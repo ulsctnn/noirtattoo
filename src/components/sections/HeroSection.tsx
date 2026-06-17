@@ -42,6 +42,7 @@ export default function HeroSection() {
 
         {/* Text overlay */}
         <div
+          className="hero-grid"
           style={{
             position: "absolute",
             inset: 0,
@@ -52,6 +53,7 @@ export default function HeroSection() {
         >
           {/* Left: title */}
           <div
+            className="hero-text-col"
             style={{
               display: "flex",
               flexDirection: "column",
@@ -60,6 +62,7 @@ export default function HeroSection() {
             }}
           >
             <h1
+              className="hero-title"
               style={{
                 fontSize: "clamp(80px, 10vw, 160px)",
                 fontFamily: "var(--font-kode), monospace",

@@ -1,7 +1,20 @@
+import type { Metadata } from "next";
 import FloatingNav from "@/components/FloatingNav";
 import FooterSection from "@/components/FooterSection";
 import ContactDetails from "@/components/sections/ContactDetails";
 import Image from "next/image";
+
+export const metadata: Metadata = {
+  title: "İletişim",
+  description:
+    "Noir Tattoo ile iletişime geçin — Antalya dövme stüdyosu. Telefon, e-posta, Instagram ve randevu formu. Aklınızdaki dövme fikrini bizimle paylaşın.",
+  alternates: { canonical: "/contact" },
+  openGraph: {
+    title: "İletişim | Noir Tattoo",
+    description: "Antalya dövme stüdyosu Noir Tattoo ile iletişime geçin ve randevu alın.",
+    url: "/contact",
+  },
+};
 
 export default function ContactPage() {
   return (
@@ -16,11 +29,13 @@ export default function ContactPage() {
             background: "#ededed",
           }}
         >
-          <Image src="/images/contact.png" alt="İletişim" fill priority
+          <Image src="/images/contact.png" alt="Noir Tattoo iletişim — Antalya dövme stüdyosu" fill priority
+            className="contact-page-img"
             style={{ objectFit: "cover", objectPosition: "center 30%", transform: "translateX(-5%)" }} />
 
           {/* Sag tarafi acan yumusak fade — panel bu acik zeminin uzerinde durur */}
           <div
+            className="contact-page-fade"
             style={{
               position: "absolute",
               top: 0,
@@ -34,6 +49,7 @@ export default function ContactPage() {
 
           {/* Icerik: sag kolonda baslik + iletisim + form + harita */}
           <div
+            className="contact-page-grid"
             style={{
               position: "relative",
               zIndex: 1,

@@ -51,7 +51,7 @@ export default function FooterSection() {
       }}
     >
       <div
-        className="section-card"
+        className="section-card footer-card"
         style={{
           padding: "40px 60px",
           minHeight: 400,
@@ -62,6 +62,7 @@ export default function FooterSection() {
       >
         {/* Üst alan */}
         <div
+          className="footer-grid"
           style={{
             display: "grid",
             gridTemplateColumns: "1fr 1fr 1fr",
@@ -69,7 +70,7 @@ export default function FooterSection() {
           }}
         >
           {/* Sol: bilgi */}
-          <div style={{ paddingLeft: "32px" }}>
+          <div className="footer-info-col" style={{ paddingLeft: "32px" }}>
             <p
               style={{
                 fontSize: "11px",
@@ -111,7 +112,7 @@ export default function FooterSection() {
           </div>
 
           {/* Orta: navigasyon */}
-          <div style={{ paddingTop: "15px", paddingLeft: "80px" }}>
+          <div className="footer-nav-col" style={{ paddingTop: "15px", paddingLeft: "80px" }}>
             {navLinks.map((link) => (
               <a
                 key={link.label}
