@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { CSSProperties } from "react";
+import { Typewriter } from "@/components/ui/typewriter-text";
 
 const paragraphs = [
   "10 yılı aşkın süredir kariyerimi, teknik hassasiyeti sanatsal ifadeyle birleştiren kişiye özel dövme çalışmaları üretmeye adadım.",
@@ -59,7 +60,14 @@ export default function AboutBio() {
             <br />
             hassasiyet,
             <br />
-            <span style={{ color: "rgba(120,160,0,0.95)" }}>sanatsal ifade.</span>
+            <span style={{ color: "rgba(120,160,0,0.95)" }}>
+              <Typewriter
+                text="sanatsal ifade."
+                speed={75}
+                cursor="|"
+                loop={false}
+              />
+            </span>
           </h2>
         </motion.div>
 
