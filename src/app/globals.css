@@ -313,3 +313,16 @@ body {
 .artwork-cta:hover svg {
   transform: translateX(4px);
 }
+
+/* Navbar — masaüstü tasarımı korunur, sadece mobilde (sabit viewport
+   nedeniyle layout genişliği 768'in altında) yazılar büyütülür. */
+@media (max-width: 768px) {
+  .nav-item {
+    font-size: 16px !important;
+    padding: 11px 18px !important;
+  }
+  .nav-contact {
+    font-size: 16px !important;
+    padding: 11px 22px !important;
+  }
+}

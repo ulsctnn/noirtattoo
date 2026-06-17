@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Kode_Mono, Pixelify_Sans } from "next/font/google";
+import { Inter, Kode_Mono, Pixelify_Sans, Geist } from "next/font/google";
 import "./globals.css";
 import LenisProvider from "@/components/LenisProvider";
 import PageTransition from "@/components/PageTransition";
@@ -22,6 +22,12 @@ const pixelify = Pixelify_Sans({
   variable: "--font-pixel",
   subsets: ["latin", "latin-ext"],
   weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+const geist = Geist({
+  variable: "--font-geist",
+  subsets: ["latin"],
   display: "swap",
 });
 
@@ -155,7 +161,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="tr" className={`${inter.variable} ${kodeMono.variable} ${pixelify.variable}`}>
+    <html lang="tr" className={`${inter.variable} ${kodeMono.variable} ${pixelify.variable} ${geist.variable}`}>
       <body className="min-h-screen antialiased">
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
         <LenisProvider>

@@ -125,6 +125,7 @@ function NavItem({ href, label }: { href: string; label: string }) {
   return (
     <Link
       href={href}
+      className="nav-item"
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
       onFocus={() => setHover(true)}
@@ -132,13 +133,13 @@ function NavItem({ href, label }: { href: string; label: string }) {
       style={{
         position: "relative",
         zIndex: 1,
-        fontSize: "clamp(13px, 2.4vw, 16px)",
+        fontSize: "clamp(9px, 2.4vw, 11px)",
         fontFamily: "var(--font-kode), monospace",
         fontWeight: 500,
         color: hover ? "#000000" : "#111111",
         textDecoration: "none",
         letterSpacing: hover ? "0.12em" : "0.07em",
-        padding: "11px clamp(12px, 3vw, 20px)",
+        padding: "10px clamp(9px, 3vw, 18px)",
         borderRadius: "100px",
         whiteSpace: "nowrap",
         background: hover ? "rgba(0,0,0,0.07)" : "transparent",
@@ -158,6 +159,7 @@ function ContactButton() {
   return (
     <Link
       href="/contact"
+      className="nav-contact"
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
       onFocus={() => setHover(true)}
@@ -168,8 +170,8 @@ function ContactButton() {
         display: "flex",
         alignItems: "center",
         borderRadius: "100px",
-        padding: "11px clamp(14px, 3.2vw, 24px)",
-        fontSize: "clamp(13px, 2.4vw, 16px)",
+        padding: "10px clamp(12px, 3.2vw, 22px)",
+        fontSize: "clamp(9px, 2.4vw, 11px)",
         fontFamily: "var(--font-kode), monospace",
         fontWeight: 500,
         letterSpacing: hover ? "0.12em" : "0.07em",

@@ -116,11 +116,11 @@ export default function Home() {
           }}
         >
           <GooeyText
-            texts={["Skin", "Soul", "Story"]}
+            texts={["SKIN", "SOUL", "STORY"]}
             morphTime={1}
             cooldownTime={0.25}
             className="font-bold"
-            textClassName="text-[#0a0a0a] font-mono uppercase tracking-[-0.04em]"
+            textClassName="text-[#0a0a0a] font-[family-name:var(--font-geist)] uppercase tracking-[-0.04em]"
           />
         </div>
 
