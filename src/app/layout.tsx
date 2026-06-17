@@ -105,9 +105,11 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
-  maximumScale: 5,
+  // Mobilde masaüstü düzenini birebir korumak için viewport sabit genişliğe
+  // kilitlendi: telefon, bu px'lik tasarımı olduğu gibi ekrana sığacak şekilde
+  // ölçekler. Kartlar/galeri yeniden dizilmez (stack olmaz). Genişlik ne kadar
+  // küçükse her şey o kadar büyük görünür — 720 okunabilir bir denge.
+  width: 720,
   viewportFit: "cover",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
