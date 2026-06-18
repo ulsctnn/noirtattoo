@@ -1,8 +1,8 @@
+import Image from "next/image";
 import FloatingNav from "@/components/FloatingNav";
 import HeroSection from "@/components/sections/HeroSection";
 import LogoMarquee from "@/components/sections/LogoMarquee";
 import IrreGallery from "@/components/sections/IrreGallery";
-import CoverflowGallery from "@/components/sections/CoverflowGallery";
 import FooterSection from "@/components/FooterSection";
 import { GooeyText } from "@/components/ui/gooey-text-morphing";
 import ContactGlassCard from "@/components/sections/ContactGlassCard";
@@ -25,14 +25,17 @@ export default function Home() {
         <LogoMarquee />
         <IrreGallery />
 
-        {/* Artwork Gallery kartı — tilted marquee */}
+        {/* Hakkımda kartı — about sayfasına gider */}
         <div style={{ width: "100%", padding: "0 8px 8px" }}>
-          <div
+          <a
+            href="/about"
             className="section-card"
             style={{
+              display: "block",
               background: "#161616",
               overflow: "hidden",
               padding: "clamp(40px, 5vw, 64px) clamp(32px, 5vw, 72px) clamp(40px, 5vw, 64px)",
+              textDecoration: "none",
             }}
           >
             {/* Başlık — sol üst */}
@@ -48,23 +51,19 @@ export default function Home() {
                 textTransform: "uppercase",
               }}
             >
-              Artwork Gallery
+              Hakkımda
             </h2>
 
-            {/* Sol şerit + sağ metin */}
+            {/* Sol foto + sağ metin */}
             <div style={{ display: "flex", gap: "clamp(32px, 4vw, 64px)", alignItems: "stretch", flexWrap: "wrap" }}>
-              {/* Sol — coverflow galeri */}
-              <div style={{ flex: "1 1 320px", position: "relative" }}>
-                <CoverflowGallery
-                  interval={2000}
-                  items={[
-                    { src: "/images/projeler/IMG_0031.JPG.jpeg" },
-                    { src: "/images/projeler/IMG_0060.JPG.jpeg" },
-                    { src: "/images/projeler/IMG_0606.JPG.jpeg" },
-                    { src: "/images/projeler/IMG_1957.JPG.jpeg" },
-                    { src: "/images/projeler/IMG_1958.JPG.jpeg" },
-                    { src: "/images/projeler/IMG_1959.JPG.jpeg" },
-                  ]}
+              {/* Sol — hakkımda foto */}
+              <div style={{ flex: "1 1 320px", position: "relative", minHeight: "clamp(280px, 32vw, 420px)", borderRadius: "16px", overflow: "hidden" }}>
+                <Image
+                  src="/images/hakkimda.png"
+                  alt="Eren Can Kaya — Dövme Sanatçısı"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  style={{ objectFit: "cover" }}
                 />
               </div>
 
@@ -79,7 +78,7 @@ export default function Home() {
                     letterSpacing: "-0.01em",
                   }}
                 >
-                  Her dövme, deriye işlenen kişisel bir hikâye.
+                  Eren Can Kaya — deriye hikâye işleyen sanatçı.
                 </p>
                 <p
                   style={{
@@ -89,20 +88,20 @@ export default function Home() {
                     color: "rgba(255,255,255,0.6)",
                   }}
                 >
-                  Seçili çalışmalardan oluşan bu galeri; ince çizgilerden
-                  gerçekçi gölgelendirmeye, özgün tasarımlardan kapatma
-                  işlerine kadar atölyenin çalışma aralığını yansıtır.
-                  Tüm koleksiyonu görmek için Projeler'e göz atın.
+                  10 yılı aşkın deneyimle Japon dövme sanatı, Black &amp; Grey
+                  realizm ve özel tasarım dövmeler. Antalya&apos;daki atölyede
+                  kişiye özel, zamansız işler üretiyorum. Hikâyemi ve çalışma
+                  yaklaşımımı keşfetmek için Hakkımda sayfasına göz atın.
                 </p>
-                <a href="/projects" className="artwork-cta">
-                  <span>Projeler</span>
+                <span className="artwork-cta">
+                  <span>Hakkımda</span>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M5 12h14M12 5l7 7-7 7"/>
                   </svg>
-                </a>
+                </span>
               </div>
             </div>
-          </div>
+          </a>
         </div>
 
         {/* Gooey morphing yazı — galeri kartı ile footer arası */}
