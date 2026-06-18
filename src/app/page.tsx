@@ -32,60 +32,69 @@ export default function Home() {
             className="section-card"
             style={{
               display: "block",
+              position: "relative",
               background: "#161616",
               overflow: "hidden",
               padding: "clamp(40px, 5vw, 64px) clamp(32px, 5vw, 72px) clamp(40px, 5vw, 64px)",
               textDecoration: "none",
             }}
           >
-            {/* Başlık — sol üst */}
-            <h2
+            {/* Background — getintouch.png */}
+            <Image
+              src="/images/home_hakkimda.png"
+              alt=""
+              fill
+              priority
+              sizes="100vw"
+              style={{ objectFit: "cover", objectPosition: "center 25%", zIndex: 0 }}
+            />
+            {/* Okunabilirlik için karartma */}
+            <div
               style={{
-                fontSize: "clamp(36px, 5vw, 80px)",
-                fontFamily: "var(--font-kode), monospace",
-                fontWeight: 500,
-                color: "#ffffff",
-                letterSpacing: "-0.04em",
-                lineHeight: 1,
-                margin: "0 0 40px",
-                textTransform: "uppercase",
+                position: "absolute",
+                inset: 0,
+                zIndex: 1,
+                background:
+                  "linear-gradient(to left, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.45) 50%, rgba(0,0,0,0.2) 100%)",
               }}
-            >
-              Hakkımda
-            </h2>
+            />
 
-            {/* Sol foto + sağ metin */}
-            <div style={{ display: "flex", gap: "clamp(32px, 4vw, 64px)", alignItems: "stretch", flexWrap: "wrap" }}>
-              {/* Sol — hakkımda foto */}
-              <div style={{ flex: "1 1 320px", position: "relative", minHeight: "clamp(280px, 32vw, 420px)", borderRadius: "16px", overflow: "hidden" }}>
-                <Image
-                  src="/images/hakkimda.png"
-                  alt="Eren Can Kaya — Dövme Sanatçısı"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  style={{ objectFit: "cover" }}
-                />
-              </div>
-
-              {/* Sağ — kısa açıklama metni */}
-              <div style={{ flex: "1 1 320px", color: "#ffffff", marginTop: "16px", display: "flex", flexDirection: "column", paddingBottom: "16px" }}>
+            {/* İçerik — sağ bölgede, serbest hizalı */}
+            <div style={{ position: "relative", zIndex: 2, display: "flex", flexDirection: "column", alignItems: "flex-start", maxWidth: "560px", marginLeft: "auto" }}>
+              {/* Açıklama metni — liquid glass panel */}
+              <div
+                style={{
+                  color: "#ffffff",
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "flex-start",
+                  padding: "clamp(20px, 2.5vw, 32px)",
+                  borderRadius: "20px",
+                  background: "rgba(255,255,255,0.08)",
+                  backdropFilter: "blur(16px) saturate(140%)",
+                  WebkitBackdropFilter: "blur(16px) saturate(140%)",
+                  border: "1px solid rgba(255,255,255,0.18)",
+                  boxShadow:
+                    "0 8px 32px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.25)",
+                }}
+              >
                 <p
                   style={{
                     fontSize: "clamp(18px, 1.8vw, 24px)",
                     fontWeight: 500,
                     lineHeight: 1.5,
-                    margin: "-20px 0 24px",
+                    margin: "0 0 24px",
                     letterSpacing: "-0.01em",
                   }}
                 >
-                  Eren Can Kaya — deriye hikâye işleyen sanatçı.
+                  Eren Can Kaya, deriye hikâye işleyen sanatçı.
                 </p>
                 <p
                   style={{
                     fontSize: "clamp(14px, 1.1vw, 16px)",
                     lineHeight: 1.7,
                     margin: 0,
-                    color: "rgba(255,255,255,0.6)",
+                    color: "rgba(255,255,255,0.8)",
                   }}
                 >
                   10 yılı aşkın deneyimle Japon dövme sanatı, Black &amp; Grey
@@ -93,7 +102,7 @@ export default function Home() {
                   kişiye özel, zamansız işler üretiyorum. Hikâyemi ve çalışma
                   yaklaşımımı keşfetmek için Hakkımda sayfasına göz atın.
                 </p>
-                <span className="artwork-cta">
+                <span className="artwork-cta" style={{ alignSelf: "center", margin: "32px 0 0", transform: "none" }}>
                   <span>Hakkımda</span>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M5 12h14M12 5l7 7-7 7"/>
