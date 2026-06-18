@@ -326,3 +326,18 @@ body {
     padding: 11px 22px !important;
   }
 }
+
+/* Sayfa geçiş fade — saf CSS, JS'e bağlı değil. İçerik animasyon başarısız olsa
+   bile opacity:1'de kalır (keyframe son durumu), yani asla beyaz/boş kalmaz. */
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.page-fade {
+  animation: pageFadeIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-fade { animation: none; }
+}

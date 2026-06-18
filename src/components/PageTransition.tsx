@@ -1,19 +1,16 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { motion } from "framer-motion";
 
+// Geçiş animasyonu CSS ile yapılır (framer-motion değil): içerik opacity:0 ile
+// SSR edilmez, yani JS hydrate olmasa/patlasa bile sayfa her zaman görünür.
+// key={pathname} → route değişince div remount olur ve fade yeniden tetiklenir.
 export default function PageTransition({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
 
   return (
-    <motion.div
-      key={pathname}
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-    >
+    <div key={pathname} className="page-fade">
       {children}
-    </motion.div>
+    </div>
   );
 }
