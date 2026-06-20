@@ -3,6 +3,7 @@ import { Inter, Kode_Mono, Pixelify_Sans, Geist } from "next/font/google";
 import "./globals.css";
 import LenisProvider from "@/components/LenisProvider";
 import PageTransition from "@/components/PageTransition";
+import FloatingNav from "@/components/FloatingNav";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -164,6 +165,7 @@ export default function RootLayout({
     <html lang="tr" className={`${inter.variable} ${kodeMono.variable} ${pixelify.variable} ${geist.variable}`}>
       <body className="min-h-screen antialiased">
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+        <FloatingNav />
         <LenisProvider>
           <PageTransition>{children}</PageTransition>
         </LenisProvider>

@@ -54,7 +54,7 @@ export default function FloatingNav() {
       <GlassFilter />
       <nav
         style={{
-          position: "absolute",
+          position: "fixed",
           top: "20px",
           left: "50%",
           transform: "translateX(-50%)",

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import FloatingNav from "@/components/FloatingNav";
 import FooterSection from "@/components/FooterSection";
 import ContactDetails from "@/components/sections/ContactDetails";
 import Image from "next/image";
@@ -88,7 +87,6 @@ export default function ContactPage() {
         </div>
       </section>
       <FooterSection />
-      <FloatingNav />
     </main>
   );
 }

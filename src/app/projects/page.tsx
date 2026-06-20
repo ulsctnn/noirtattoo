@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import FloatingNav from "@/components/FloatingNav";
 import FooterSection from "@/components/FooterSection";
 import ProjectsGallery from "@/components/sections/ProjectsGallery";
 import Image from "next/image";
@@ -116,7 +115,6 @@ export default function ProjectsPage() {
         <FooterSection />
       </div>
 
-      <FloatingNav />
     </main>
   );
 }
