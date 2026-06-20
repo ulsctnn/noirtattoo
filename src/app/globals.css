@@ -43,7 +43,7 @@
 }
 
 html {
-  background: #ffffff;
+  background: #000000;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -57,7 +57,7 @@ iframe {
 }
 
 body {
-  background: #ffffff;
+  background: #000000;
   color: #ffffff;
   font-family: var(--font-body);
   overflow-x: hidden;
@@ -119,6 +119,15 @@ body {
 /* Utility: section wrapper spacing */
 .section-wrap {
   padding: var(--section-padding);
+}
+
+/* Typewriter cursor blink */
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.typewriter-cursor {
+  animation: cursorBlink 0.8s step-end infinite;
 }
 
 /* Counter animation */
@@ -314,16 +323,24 @@ body {
   transform: translateX(4px);
 }
 
-/* Navbar — masaüstü tasarımı korunur, sadece mobilde (sabit viewport
-   nedeniyle layout genişliği 768'in altında) yazılar büyütülür. */
+/* Navbar — masaüstü tasarımı korunur (max-width:768px sadece mobil).
+   Gerçek device-width'e geçtikten sonra navbar'ın 4 öğesi (3 link + İLETİŞİM)
+   ekrana sığsın diye yazı/padding küçültüldü. Eski 16px değerleri ~500px
+   genişlik yapıp İLETİŞİM butonunu ekran dışına taşırıyordu. */
 @media (max-width: 768px) {
+  .floating-nav {
+    gap: 1px !important;
+    padding: 4px !important;
+  }
   .nav-item {
-    font-size: 16px !important;
-    padding: 11px 18px !important;
+    font-size: 11px !important;
+    padding: 8px 6px !important;
+    letter-spacing: 0.02em !important;
   }
   .nav-contact {
-    font-size: 16px !important;
-    padding: 11px 22px !important;
+    font-size: 11px !important;
+    padding: 8px 8px !important;
+    letter-spacing: 0.02em !important;
   }
 }
 
@@ -346,6 +363,137 @@ body {
 @media (max-width: 860px) {
   .mood-panel { flex-direction: column; }
   .mood-text { flex: 1 1 auto !important; }
+  /* Masaüstünde 8/5 (geniş) mozaik mobilde stack olunca tile'lar mikroskobik
+     kalıyordu. Dikey orana çekip boşlukları daraltarak tile'ları büyütüyoruz. */
+  .mood-grid { aspect-ratio: 4 / 5 !important; gap: 8px !important; }
+}
+
+/* ============================================================
+   MOBİL OVERRIDE'LAR (max-width: 768px) — SADECE mobil, masaüstü değişmez.
+   Kartlar masaüstü için 100vh + çok sütunlu grid kuruldu; device-width'e
+   geçince mobilde uzuyor/kayıyor ve görsellerdeki özne (adam) kırpılıyordu.
+   Burada tek sütun, kısa yükseklik, ortalı metin, özne görünür konum.
+   ============================================================ */
+@media (max-width: 768px) {
+  /* ---------- Hero ---------- */
+  .hero-card { height: auto !important; min-height: 0 !important; aspect-ratio: 3 / 4; }
+  .hero-grid { grid-template-columns: 1fr !important; }
+  .hero-text-col {
+    padding: 0 20px !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+  }
+  .hero-title { font-size: clamp(58px, 18vw, 110px) !important; margin-bottom: 12px !important; }
+  .hero-text-col p {
+    font-size: clamp(13px, 4vw, 18px) !important;
+    letter-spacing: 0.08em !important;
+    white-space: normal !important;
+  }
+
+  /* ---------- IrreGallery / Dövme Sanatı ---------- */
+  /* Metin + başlık + buton mobilde ortalı */
+  .mood-text { align-items: center !important; text-align: center !important; }
+  .mood-text > div:first-child { width: 100%; }
+  .mood-text > div:first-child p:first-child { justify-content: center !important; }
+  /* "Sanatı." masaüstünde 1.15em sağa itiliyor; mobilde kaymasın */
+  .mood-text h2 span { margin-left: 0 !important; }
+  .mood-text > div:last-child {
+    margin-top: 28px !important;
+    gap: 28px !important;
+    align-items: center !important;
+    width: 100%;
+  }
+  .mood-text > div:last-child p { max-width: 100% !important; }
+  /* Mozaik kartın dışına taşmasın — panel kendi yuvarlak köşesine kırpsın */
+  .mood-panel { overflow: hidden !important; padding-bottom: 80px !important; }
+  .mood-grid {
+    flex: none !important;
+    width: 100% !important;
+    aspect-ratio: 3 / 4 !important;
+  }
+
+  /* ---------- Anasayfa About kartı — sol adam suratı üstte, metin altta ---------- */
+  .home-about-card {
+    padding: 0 !important;
+    min-height: 850px !important;
+    display: flex !important;
+    align-items: flex-end !important;
+  }
+  /* Y artınca fotoğraf yukarı kayar → yüz card üstüne yaklaşır, boşluk kapanır */
+  .home-about-img { object-position: 18% 40% !important; }
+  .home-about-inner { max-width: 100% !important; margin-left: 0 !important; width: 100%; }
+  .home-about-panel {
+    background: rgba(0,0,0,0.5) !important;
+    border-radius: 0 !important;
+    border: none !important;
+    padding: 26px 22px !important;
+    width: 100%;
+  }
+
+  /* ---------- İletişime Geç (homepage) + İletişim sayfası ortak ---------- */
+  .home-contact-card { min-height: 580px !important; }
+  .contact-page-card { min-height: 0 !important; }
+  .contact-page-grid {
+    grid-template-columns: 1fr !important;
+    min-height: 0 !important;
+  }
+  .contact-page-grid > div:first-child { display: none !important; }
+  .contact-page-grid > div:last-child {
+    padding: 48px 18px 80px !important;
+    gap: 16px !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+  .contact-page-grid h1,
+  .contact-page-grid h2 {
+    font-size: clamp(34px, 9vw, 56px) !important;
+    line-height: 1.05 !important;
+    text-align: center !important;
+  }
+  /* Üstte foto görünsün, altta form için açık zemin: dikey alt fade */
+  .contact-page-fade {
+    width: 100% !important;
+    top: auto !important;
+    height: 72% !important;
+    background: linear-gradient(to bottom, rgba(237,237,237,0) 0%, #ededed 42%) !important;
+  }
+  /* Fotoğraf mobilde — sol taraftaki telefon karta ortalı */
+  .contact-page-img {
+    object-position: 25% center !important;
+    transform: none !important;
+  }
+  /* Form + harita alt alta; form content tam genişlik */
+  .contact-form-grid { grid-template-columns: 1fr !important; }
+  .contact-page-grid > div:last-child > div { width: 100% !important; }
+
+  /* ---------- Footer ---------- */
+  /* Wrapper alt padding sıfır — kart viewport dibine yapışır */
+  .footer-wrapper { padding-bottom: 0 !important; }
+  /* Alt köşe radius kaldır — kart ekran kenarına kadar uzasın */
+  .footer-card {
+    padding: 32px 20px !important;
+    min-height: 0 !important;
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+  }
+  .footer-grid { grid-template-columns: 1fr !important; gap: 28px !important; }
+  .footer-info-col {
+    padding-left: 0 !important;
+    text-align: center !important;
+  }
+  .footer-nav-col { padding-left: 0 !important; padding-top: 0 !important; }
+  /* Sağ sütun (iletişim butonları) — inline-flex mobilde ortalı */
+  .footer-grid > div:last-child {
+    text-align: center !important;
+  }
+
+  /* ---------- Hakkımda sayfası — bio yazıları animasyondan bağımsız görünür ---------- */
+  /* Framer Motion whileInView bazen mobile'da tetiklenmiyor; CSS ile override */
+  .about-bio-grid > div {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 /* IrreGallery — Tüm Projeler butonu */

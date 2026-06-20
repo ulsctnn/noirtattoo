@@ -112,11 +112,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  // Mobilde masaüstü düzenini birebir korumak için viewport sabit genişliğe
-  // kilitlendi: telefon, bu px'lik tasarımı olduğu gibi ekrana sığacak şekilde
-  // ölçekler. Kartlar/galeri yeniden dizilmez (stack olmaz). Genişlik ne kadar
-  // küçükse her şey o kadar büyük görünür — 720 okunabilir bir denge.
-  width: 720,
+  // Gerçek responsive: mobil cihaz kendi genişliğinde açılır. Sabit 720 ölçekleme
+  // hile'si kaldırıldı — açılışta zoom flash yapıyordu ve UI küçük kalıyordu.
+  // Bölümler clamp()/vw/% ile akışkan; mobil özel ayar gerekenler max-md: ile
+  // hedeflenir (masaüstüne dokunulmadan). initialScale=1 ile açılış net.
+  width: "device-width",
+  initialScale: 1,
   viewportFit: "cover",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },

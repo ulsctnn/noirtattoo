@@ -8,7 +8,7 @@ import ContactGlassCard from "@/components/sections/ContactGlassCard";
 
 export default function Home() {
   return (
-    <main style={{ background: "#ffffff" }}>
+    <main style={{ background: "#000000" }}>
       <HeroSection />
 
       {/* One continuous backdrop behind logos → gallery → footer.
@@ -18,7 +18,7 @@ export default function Home() {
       <div
         style={{
           background:
-            "linear-gradient(to bottom, #ffffff 0%, #000000 25%, #000000 35%, #ffffff 68%, #ffffff 100%)",
+            "linear-gradient(to bottom, #ffffff 0%, #000000 25%, #000000 100%)",
         }}
       >
         <LogoMarquee />
@@ -28,7 +28,7 @@ export default function Home() {
         <div style={{ width: "100%", padding: "0 8px 8px" }}>
           <a
             href="/about"
-            className="section-card"
+            className="section-card home-about-card"
             style={{
               display: "block",
               position: "relative",
@@ -45,6 +45,7 @@ export default function Home() {
               fill
               priority
               sizes="100vw"
+              className="home-about-img"
               style={{ objectFit: "cover", objectPosition: "center 25%", zIndex: 0 }}
             />
             {/* Okunabilirlik için karartma */}
@@ -59,9 +60,10 @@ export default function Home() {
             />
 
             {/* İçerik — sağ bölgede, serbest hizalı */}
-            <div style={{ position: "relative", zIndex: 2, display: "flex", flexDirection: "column", alignItems: "flex-start", maxWidth: "560px", marginLeft: "auto" }}>
+            <div className="home-about-inner" style={{ position: "relative", zIndex: 2, display: "flex", flexDirection: "column", alignItems: "flex-start", maxWidth: "560px", marginLeft: "auto" }}>
               {/* Açıklama metni — liquid glass panel */}
               <div
+                className="home-about-panel"
                 style={{
                   color: "#ffffff",
                   display: "flex",

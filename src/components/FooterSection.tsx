@@ -44,10 +44,11 @@ const contactButtons = [
 export default function FooterSection() {
   return (
     <footer
+      className="footer-wrapper"
       style={{
         width: "100%",
         padding: "0 8px 8px",
-        background: "transparent",
+        background: "#000000",
       }}
     >
       <div

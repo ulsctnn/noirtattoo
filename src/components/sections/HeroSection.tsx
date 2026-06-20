@@ -1,15 +1,44 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { LiquidStarButton } from "@/components/ui/liquid-star-button";
 
 export default function HeroSection() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+
+    // iOS için her ikisi de gerekli
+    v.muted = true;
+    (v as HTMLVideoElement & { defaultMuted: boolean }).defaultMuted = true;
+
+    const play = () => v.play().catch(() => {});
+
+    // Video hazırsa hemen oyna, değilse canplay bekle
+    if (v.readyState >= 2) {
+      play();
+    } else {
+      v.addEventListener("canplay", play, { once: true });
+    }
+
+    // Low Power Mode / ilk dokunuş sonrası tekrar dene
+    document.addEventListener("touchstart", play, { once: true, passive: true });
+
+    return () => {
+      v.removeEventListener("canplay", play);
+      document.removeEventListener("touchstart", play);
+    };
+  }, []);
+
   return (
     <section
       id="hero"
       style={{ width: "100%", padding: "84px 8px 8px", background: "#ffffff" }}
     >
       <div
-        className="section-card"
+        className="section-card hero-card"
         style={{
           position: "relative",
           overflow: "hidden",
@@ -20,12 +49,13 @@ export default function HeroSection() {
       >
         {/* Full-bleed video — otomatik oynar, sessiz, döngü */}
         <video
+          ref={videoRef}
           src="/images/sample4.mp4"
           autoPlay
           muted
           loop
           playsInline
-          poster="/images/hero1.png"
+          preload="auto"
           style={{
             position: "absolute",
             inset: 0,

@@ -20,7 +20,7 @@ export default function ContactPage() {
     <main style={{ background: "#ffffff" }}>
       <section style={{ width: "100%", padding: "84px 8px 32px", background: "#ffffff" }}>
         <div
-          className="section-card"
+          className="section-card contact-page-card"
           style={{
             position: "relative",
             overflow: "hidden",

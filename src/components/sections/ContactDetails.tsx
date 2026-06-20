@@ -57,54 +57,6 @@ export default function ContactDetails({
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
-      {/* Iletisim bilgileri */}
-      {showContactItems && (
-      <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
-        {contactItems.map((item) => (
-          <a
-            key={item.label}
-            href={item.href}
-            target={item.href.startsWith("http") ? "_blank" : undefined}
-            rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
-            style={{
-              textDecoration: "none",
-              padding: "12px 18px",
-              borderRadius: "14px",
-              background: "rgba(255,255,255,0.45)",
-              backdropFilter: "blur(16px) saturate(160%)",
-              WebkitBackdropFilter: "blur(16px) saturate(160%)",
-              border: "1px solid rgba(255,255,255,0.7)",
-              boxShadow: "inset 1px 1px 1px -0.5px rgba(255,255,255,0.9), 0 4px 16px rgba(0,0,0,0.08)",
-              display: "flex",
-              flexDirection: "column",
-              gap: "4px",
-              transition: "box-shadow 0.2s ease, transform 0.2s ease",
-            }}
-            onMouseEnter={e => {
-              (e.currentTarget as HTMLAnchorElement).style.transform = "translateY(-2px)";
-              (e.currentTarget as HTMLAnchorElement).style.boxShadow = "inset 1px 1px 1px -0.5px rgba(255,255,255,0.9), 0 8px 24px rgba(0,0,0,0.13)";
-            }}
-            onMouseLeave={e => {
-              (e.currentTarget as HTMLAnchorElement).style.transform = "translateY(0)";
-              (e.currentTarget as HTMLAnchorElement).style.boxShadow = "inset 1px 1px 1px -0.5px rgba(255,255,255,0.9), 0 4px 16px rgba(0,0,0,0.08)";
-            }}
-          >
-            <p style={labelStyle}>{item.label}</p>
-            <p
-              style={{
-                fontSize: "14px",
-                fontFamily: "var(--font-inter), Inter, sans-serif",
-                color: "#111111",
-                margin: 0,
-              }}
-            >
-              {item.value}
-            </p>
-          </a>
-        ))}
-      </div>
-      )}
-
       {/* Form + Harita yan yana */}
       <div className="contact-form-grid" style={{ display: "grid", gridTemplateColumns: showMap ? "1fr 1fr" : "1fr", gap: "12px", alignItems: "stretch" }}>
         {/* Liquid glass form */}
@@ -279,6 +231,47 @@ export default function ContactDetails({
         </div>
         )}
       </div>
+
+      {/* İletişim butonları — haritanın altında, ortalı */}
+      {showContactItems && (
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", justifyContent: "center" }}>
+          {contactItems.map((item) => (
+            <a
+              key={item.label}
+              href={item.href}
+              target={item.href.startsWith("http") ? "_blank" : undefined}
+              rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
+              style={{
+                textDecoration: "none",
+                padding: "12px 18px",
+                borderRadius: "14px",
+                background: "rgba(255,255,255,0.45)",
+                backdropFilter: "blur(16px) saturate(160%)",
+                WebkitBackdropFilter: "blur(16px) saturate(160%)",
+                border: "1px solid rgba(255,255,255,0.7)",
+                boxShadow: "inset 1px 1px 1px -0.5px rgba(255,255,255,0.9), 0 4px 16px rgba(0,0,0,0.08)",
+                display: "flex",
+                flexDirection: "column",
+                gap: "4px",
+                transition: "box-shadow 0.2s ease, transform 0.2s ease",
+              }}
+              onMouseEnter={e => {
+                (e.currentTarget as HTMLAnchorElement).style.transform = "translateY(-2px)";
+                (e.currentTarget as HTMLAnchorElement).style.boxShadow = "inset 1px 1px 1px -0.5px rgba(255,255,255,0.9), 0 8px 24px rgba(0,0,0,0.13)";
+              }}
+              onMouseLeave={e => {
+                (e.currentTarget as HTMLAnchorElement).style.transform = "translateY(0)";
+                (e.currentTarget as HTMLAnchorElement).style.boxShadow = "inset 1px 1px 1px -0.5px rgba(255,255,255,0.9), 0 4px 16px rgba(0,0,0,0.08)";
+              }}
+            >
+              <p style={labelStyle}>{item.label}</p>
+              <p style={{ fontSize: "14px", fontFamily: "var(--font-inter), Inter, sans-serif", color: "#111111", margin: 0 }}>
+                {item.value}
+              </p>
+            </a>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

@@ -53,6 +53,7 @@ export default function FloatingNav() {
     <>
       <GlassFilter />
       <nav
+        className="floating-nav"
         style={{
           position: "fixed",
           top: "20px",
@@ -61,10 +62,10 @@ export default function FloatingNav() {
           zIndex: 100,
           display: "flex",
           alignItems: "center",
-          gap: "clamp(2px, 1vw, 4px)",
+          gap: "clamp(1px, 0.5vw, 4px)",
           borderRadius: "100px",
           padding: "6px",
-          maxWidth: "calc(100vw - 20px)",
+          maxWidth: "calc(100vw - 12px)",
           /* Liquid glass base */
           background: "rgba(255,255,255,0.18)",
           backdropFilter: "blur(24px) saturate(180%)",
@@ -139,7 +140,7 @@ function NavItem({ href, label }: { href: string; label: string }) {
         color: hover ? "#000000" : "#111111",
         textDecoration: "none",
         letterSpacing: hover ? "0.12em" : "0.07em",
-        padding: "10px clamp(9px, 3vw, 18px)",
+        padding: "10px clamp(5px, 2vw, 18px)",
         borderRadius: "100px",
         whiteSpace: "nowrap",
         background: hover ? "rgba(0,0,0,0.07)" : "transparent",
@@ -170,7 +171,7 @@ function ContactButton() {
         display: "flex",
         alignItems: "center",
         borderRadius: "100px",
-        padding: "10px clamp(12px, 3.2vw, 22px)",
+        padding: "10px clamp(7px, 2.2vw, 22px)",
         fontSize: "clamp(9px, 2.4vw, 11px)",
         fontFamily: "var(--font-kode), monospace",
         fontWeight: 500,

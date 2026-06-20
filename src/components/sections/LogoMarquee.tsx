@@ -24,7 +24,10 @@ export default function LogoMarquee() {
         style={{
           position: "relative",
           overflow: "hidden",
-          background: "#161616",
+          // WebGL shader çizemezse görünen neon fallback (iOS Safari vb.).
+          // Çalışan cihazda canvas üstüne opak boyar, bu görünmez.
+          background:
+            "radial-gradient(120% 100% at 50% 50%, rgba(204,255,0,0.18) 0%, rgba(204,255,0,0.06) 35%, #161616 70%), #161616",
           padding: "10px 0",
           borderRadius: 100,
         }}

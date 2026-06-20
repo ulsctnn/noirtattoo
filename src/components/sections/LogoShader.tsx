@@ -61,7 +61,9 @@ export default function LogoShader() {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const gl = canvas.getContext("webgl", { antialias: true, alpha: false });
+    // alpha:true → WebGL çizemezse (iOS kaprisi vb.) buffer şeffaf kalır ve
+    // altındaki CSS neon fallback görünür. Çalışınca shader opak (alpha 1) boyar.
+    const gl = canvas.getContext("webgl", { antialias: true, alpha: true });
     if (!gl) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -85,6 +87,12 @@ export default function LogoShader() {
     const uRes  = gl.getUniformLocation(prog, "u_res");
     const uTime = gl.getUniformLocation(prog, "u_time");
 
+    const start = performance.now();
+    const draw = (now: number) => {
+      gl.uniform1f(uTime, (now - start) / 1000);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       const w = Math.floor(canvas.clientWidth  * dpr);
@@ -94,15 +102,16 @@ export default function LogoShader() {
         gl.viewport(0, 0, w, h);
       }
       gl.uniform2f(uRes, w, h);
+      // reduce-motion'da rAF döngüsü yok; canvas boyutlandıktan sonra en az bir
+      // doğru kare çizmezsek shader boş kalır. Her resize'da statik kare çiz.
+      if (reduce) draw(performance.now());
     };
     const ro = new ResizeObserver(resize);
     ro.observe(canvas); resize();
 
     let raf = 0;
-    const start = performance.now();
     const render = (now: number) => {
-      gl.uniform1f(uTime, (now - start) / 1000);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      draw(now);
       if (!reduce) raf = requestAnimationFrame(render);
     };
     render(start);

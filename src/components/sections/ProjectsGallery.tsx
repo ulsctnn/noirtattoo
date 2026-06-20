@@ -67,6 +67,7 @@ export default function ProjectsGallery() {
   const [hoveredIdx, setHoveredIdx] = useState<{ row: 1 | 2; i: number } | null>(null);
   const [lightbox, setLightbox] = useState<number | null>(null);
   const touchStartX = useRef(0);
+  const cardTouchStart = useRef({ x: 0, y: 0 });
 
   // Keyboard navigation in lightbox
   useEffect(() => {
@@ -104,6 +105,14 @@ export default function ProjectsGallery() {
                 onMouseEnter={() => setHoveredIdx({ row, i })}
                 onMouseLeave={() => setHoveredIdx(null)}
                 onClick={() => setLightbox(origIdx)}
+                onTouchStart={(e) => {
+                  cardTouchStart.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+                }}
+                onTouchEnd={(e) => {
+                  const dx = Math.abs(cardTouchStart.current.x - e.changedTouches[0].clientX);
+                  const dy = Math.abs(cardTouchStart.current.y - e.changedTouches[0].clientY);
+                  if (dx < 12 && dy < 12) setLightbox(origIdx);
+                }}
                 style={{
                   position: "relative",
                   flexShrink: 0,
@@ -121,7 +130,6 @@ export default function ProjectsGallery() {
                   src={src}
                   alt={`Proje ${origIdx + 1}`}
                   fill
-                  unoptimized
                   sizes="270px"
                   style={{ objectFit: "cover" }}
                 />

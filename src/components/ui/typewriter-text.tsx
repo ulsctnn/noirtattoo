@@ -28,11 +28,11 @@ export function Typewriter({
 }: TypewriterProps) {
   const textArray = Array.isArray(text) ? text : [text];
 
-  const [displayText, setDisplayText] = useState("");
-  const [charIndex, setCharIndex] = useState(0);
-  const [phase, setPhase] = useState<Phase>("typing");
+  // İlk metin hemen görünsün — boş başlayıp 1s bekletme yok
+  const [displayText, setDisplayText] = useState(textArray[0] ?? "");
+  const [charIndex, setCharIndex] = useState(textArray[0]?.length ?? 0);
+  const [phase, setPhase] = useState<Phase>("blinking");
   const [arrayIndex, setArrayIndex] = useState(0);
-  const [cursorVisible, setCursorVisible] = useState(true);
 
   const currentText = textArray[arrayIndex] || "";
 
@@ -49,21 +49,11 @@ export function Typewriter({
     if (loop) setPhase("blinking");
   }, [phase, charIndex, currentText, speed, loop]);
 
-  // Blinking phase — sadece cursor 3 kez yanıp söner, metin sabit kalır
+  // Blinking phase — belirtilen süre bekle, sonra sil
   useEffect(() => {
     if (phase !== "blinking") return;
-    let count = 0;
-    const total = blinkCount * 2;
-    const id = setInterval(() => {
-      setCursorVisible((v) => !v);
-      count++;
-      if (count >= total) {
-        clearInterval(id);
-        setCursorVisible(true);
-        setPhase("deleting");
-      }
-    }, blinkInterval);
-    return () => clearInterval(id);
+    const id = setTimeout(() => setPhase("deleting"), blinkCount * blinkInterval * 2);
+    return () => clearTimeout(id);
   }, [phase, blinkCount, blinkInterval]);
 
   // Deleting phase
@@ -80,16 +70,10 @@ export function Typewriter({
     setPhase("typing");
   }, [phase, displayText, deleteSpeed, textArray.length]);
 
-  // Typing/deleting: animate-pulse ile normal cursor; blinking: manuel toggle
-  const cursorClass = phase === "blinking" ? "" : "animate-pulse";
-  const cursorStyle = phase === "blinking"
-    ? { opacity: cursorVisible ? 1 : 0, transition: `opacity ${blinkInterval * 0.3}ms` }
-    : undefined;
-
   return (
     <span className={className}>
       {displayText}
-      <span className={cursorClass} style={cursorStyle}>{cursor}</span>
+      <span className="typewriter-cursor">{cursor}</span>
     </span>
   );
 }

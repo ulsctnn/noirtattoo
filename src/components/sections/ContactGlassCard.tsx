@@ -12,7 +12,7 @@ export default function ContactGlassCard() {
   return (
     <div style={{ width: "100%", padding: "0 8px 8px", marginBottom: "clamp(24px, 4vw, 56px)" }}>
       <div
-        className="section-card"
+        className="section-card home-contact-card"
         style={{
           position: "relative",
           overflow: "hidden",
