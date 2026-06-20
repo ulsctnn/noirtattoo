@@ -4,14 +4,19 @@ import ProjectsGallery from "@/components/sections/ProjectsGallery";
 import Image from "next/image";
 
 export const metadata: Metadata = {
-  title: "Projeler",
+  title: "Dövme Galerisi — Seçilmiş Çalışmalar | Noir Tattoo Konyaaltı",
   description:
-    "Noir Tattoo seçilmiş çalışmalar — ince çizgilerden gerçekçi gölgelendirmeye, özgün tasarımlardan kapatma işlerine kadar Antalya atölyesinin dövme galerisi.",
+    "Noir Tattoo dövme galerisi — Antalya Konyaaltı atölyesinden Japon dövme, Black & Grey realizm, fine line ve özel tasarım çalışmaları. Eren Can Kaya'nın seçilmiş işleri.",
   alternates: { canonical: "/projects" },
+  keywords: [
+    "dövme galerisi Antalya", "Konyaaltı dövme örnekleri", "Noir Tattoo çalışmaları",
+    "Japon dövme örnekleri", "black and grey dövme örnekleri", "dövme portfolio Antalya",
+    "fine line dövme örnekleri", "Eren Can Kaya çalışmaları",
+  ],
   openGraph: {
-    title: "Projeler | Noir Tattoo",
+    title: "Dövme Galerisi | Noir Tattoo Konyaaltı Antalya",
     description:
-      "Noir Tattoo seçilmiş dövme çalışmaları — Antalya atölyesinin galerisi.",
+      "Antalya Konyaaltı dövme atölyesi Noir Tattoo'nun seçilmiş çalışmaları — Japon dövme, Black & Grey realizm, fine line.",
     url: "/projects",
   },
 };

@@ -4,14 +4,19 @@ import AboutHero from "@/components/sections/AboutHero";
 import AboutBio from "@/components/sections/AboutBio";
 
 export const metadata: Metadata = {
-  title: "Hakkımda",
+  title: "Hakkımda — Eren Can Kaya | Konyaaltı Antalya Dövmeci",
   description:
-    "Eren Can Kaya — 10 yılı aşkın deneyimle Japon dövme sanatı, Black & Grey realizm ve özel tasarım dövmeler. Antalya'da kişiye özel, zamansız dövmeler.",
+    "Eren Can Kaya — Antalya Konyaaltı'nın deneyimli dövme sanatçısı. 10 yılı aşkın sürede Japon dövme, Black & Grey realizm ve özel tasarım. Hikâyemi, yaklaşımımı ve çalışmalarımı keşfedin.",
   alternates: { canonical: "/about" },
+  keywords: [
+    "Eren Can Kaya", "Antalya dövmeci", "Konyaaltı dövmeci",
+    "dövme sanatçısı Antalya", "Japon dövme ustası Antalya",
+    "Noir Tattoo sanatçı", "inkthevoid",
+  ],
   openGraph: {
-    title: "Hakkımda | Noir Tattoo",
+    title: "Hakkımda — Eren Can Kaya | Noir Tattoo Konyaaltı",
     description:
-      "Eren Can Kaya — Japon dövme sanatı, Black & Grey realizm ve özel tasarım dövmeler.",
+      "Eren Can Kaya — Antalya Konyaaltı'nda 10 yılı aşkın deneyimle Japon dövme, Black & Grey realizm ve özel tasarım.",
     url: "/about",
   },
 };

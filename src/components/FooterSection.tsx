@@ -2,6 +2,7 @@
 
 const navLinks = [
   { label: "Anasayfa", href: "/" },
+  { label: "Hizmetler", href: "/hizmetler" },
   { label: "Hakkımda", href: "/about" },
   { label: "Projeler", href: "/projects" },
   { label: "İletişim", href: "/contact" },
@@ -103,13 +104,27 @@ export default function FooterSection() {
                 fontFamily: "var(--font-inter), Inter, sans-serif",
                 color: "rgba(255,255,255,0.5)",
                 lineHeight: 1.75,
-                margin: 0,
+                margin: "0 0 16px",
               }}
             >
               Deri üzerine kalıcı izler bırakıyoruz. Her çizgi bir his,
               her gölge bir hikaye. Özgün ve sınırları zorlayan,
               zamana meydan okuyan dövmeler için buradayız.
             </p>
+            <address
+              style={{
+                fontStyle: "normal",
+                fontSize: "12px",
+                fontFamily: "var(--font-kode), monospace",
+                color: "rgba(255,255,255,0.28)",
+                lineHeight: 1.8,
+              }}
+            >
+              Noir Tattoo<br />
+              Konyaaltı, Antalya<br />
+              <a href="tel:+905517211270" style={{ color: "inherit", textDecoration: "none" }}>+90 551 721 12 70</a><br />
+              <a href="mailto:thevoidink@gmail.com" style={{ color: "inherit", textDecoration: "none" }}>thevoidink@gmail.com</a>
+            </address>
           </div>
 
           {/* Orta: navigasyon */}

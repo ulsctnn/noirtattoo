@@ -4,13 +4,17 @@ import ContactDetails from "@/components/sections/ContactDetails";
 import Image from "next/image";
 
 export const metadata: Metadata = {
-  title: "İletişim",
+  title: "Randevu & İletişim | Noir Tattoo Konyaaltı Antalya",
   description:
-    "Noir Tattoo ile iletişime geçin — Antalya dövme stüdyosu. Telefon, e-posta, Instagram ve randevu formu. Aklınızdaki dövme fikrini bizimle paylaşın.",
+    "Noir Tattoo Konyaaltı Antalya ile iletişime geçin. WhatsApp, Instagram, e-posta ile dövme randevusu alın. Telefon: 0551 721 12 70. Aklınızdaki tasarımı gerçeğe dönüştürelim.",
   alternates: { canonical: "/contact" },
+  keywords: [
+    "Noir Tattoo iletişim", "Antalya dövme randevu", "Konyaaltı dövme randevu",
+    "dövme randevusu Antalya", "Noir Tattoo telefon", "dövme stüdyosu Konyaaltı",
+  ],
   openGraph: {
-    title: "İletişim | Noir Tattoo",
-    description: "Antalya dövme stüdyosu Noir Tattoo ile iletişime geçin ve randevu alın.",
+    title: "Randevu & İletişim | Noir Tattoo Konyaaltı Antalya",
+    description: "Antalya Konyaaltı dövme stüdyosu Noir Tattoo ile iletişime geçin. WhatsApp, Instagram veya e-posta ile randevu alın.",
     url: "/contact",
   },
 };
