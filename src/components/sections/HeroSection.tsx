@@ -20,7 +20,7 @@ export default function HeroSection() {
       >
         {/* Full-bleed video — otomatik oynar, sessiz, döngü */}
         <video
-          src="/images/deneme.mp4"
+          src="/images/sample4.mp4"
           autoPlay
           muted
           loop
