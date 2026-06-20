@@ -13,16 +13,16 @@ const DEPTH = 42; // prizma kalınlığı (px)
 const TILES = [
   // Üst sıra — 3 kare (sol geniş)
   { front: "/images/mainirre/irre1.jpeg", back: "/images/projeler/IMG_0060.JPG.jpeg", col: "1 / 6", row: "1 / 4", axis: "y", dir: 1 },
-  { front: "/images/mainirre/irre2.jpeg", back: "/images/projeler/IMG_0066.JPG.jpeg", col: "6 / 9", row: "1 / 4", axis: "x", dir: -1 },
+  { front: "/images/mainirre/irre2.jpeg", back: "/images/projeler/IMG_0066.JPG.jpeg", col: "6 / 9", row: "1 / 4", axis: "x", dir: -1, badge: "experience" },
   { front: "/images/mainirre/irre3.jpeg", back: "/images/projeler/IMG_0069.JPG.jpeg", col: "9 / 13", row: "1 / 4", axis: "y", dir: -1 },
   // 2. bant — sol dar dikey + merkez dikey + sağ büyük dikey
-  { front: "/images/mainirre/irre4.jpeg", back: "/images/projeler/IMG_0594.JPG.jpeg", col: "1 / 4", row: "4 / 7", axis: "x", dir: 1 },
+  { front: "/images/mainirre/irre4.jpeg", back: "/images/projeler/IMG_0594.JPG.jpeg", col: "1 / 4", row: "4 / 7", axis: "x", dir: 1, badge: "guest" },
   { front: "/images/mainirre/irre5.jpeg", back: "/images/projeler/IMG_0595.JPG.jpeg", col: "4 / 8", row: "4 / 9", axis: "y", dir: 1 },
   { front: "/images/projeler/IMG_0031.JPG.jpeg", back: "/images/projeler/IMG_0891.JPG.jpeg", col: "8 / 13", row: "4 / 9", axis: "y", dir: -1 },
   // sol alt uzun dikey
   { front: "/images/projeler/IMG_0606.JPG.jpeg", back: "/images/projeler/IMG_1958.JPG.jpeg", col: "1 / 4", row: "7 / 12", axis: "x", dir: -1 },
   // orta-alt geniş + sağ küçük
-  { front: "/images/projeler/IMG_1957.JPG.jpeg", back: "/images/projeler/IMG_1960.JPG.jpeg", col: "4 / 9", row: "9 / 12", axis: "y", dir: 1 },
+  { front: "/images/projeler/IMG_1957.JPG.jpeg", back: "/images/projeler/IMG_1960.JPG.jpeg", col: "4 / 9", row: "9 / 12", axis: "y", dir: 1, badge: "hygiene" },
   { front: "/images/projeler/IMG_1959.JPG.jpeg", back: "/images/projeler/IMG_1961.JPG.jpeg", col: "9 / 13", row: "9 / 12", axis: "x", dir: 1 },
   // Alt sıra — 3 kare (sol + orta dar + sağ geniş)
   { front: "/images/projeler/IMG_2019.JPG.jpeg", back: "/images/projeler/IMG_2029.JPG.jpeg", col: "1 / 5", row: "12 / 16", axis: "y", dir: -1 },
@@ -183,6 +183,97 @@ function FlipTile({ tile, index, flipped }: { tile: Tile; index: number; flipped
   );
 }
 
+// Badge kartları — foto yerine sertifika/özellik kartı. Aynı grid boyutu.
+const BADGES = {
+  experience: { title: "10+ YEARS OF\nEXPERIENCE", icon: "laurel" },
+  guest: { title: "GUEST ARTIST\nACROSS EUROPE", icon: "globe" },
+  hygiene: { title: "HIGH HYGIENE\nSTANDARDS", icon: "shield" },
+} as const;
+
+function BadgeIcon({ icon }: { icon: "laurel" | "globe" | "shield" }) {
+  const common = {
+    width: 64,
+    height: 64,
+    viewBox: "0 0 48 48",
+    fill: "none",
+    stroke: "#111",
+    strokeWidth: 1.6,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+  };
+  if (icon === "globe") {
+    return (
+      <svg {...common}>
+        <circle cx="24" cy="24" r="16" />
+        <ellipse cx="24" cy="24" rx="7" ry="16" />
+        <line x1="8" y1="24" x2="40" y2="24" />
+        <path d="M11 15 Q24 21 37 15" />
+        <path d="M11 33 Q24 27 37 33" />
+      </svg>
+    );
+  }
+  if (icon === "shield") {
+    return (
+      <svg {...common}>
+        <path d="M24 6 L38 11 V24 C38 33 31 39 24 42 C17 39 10 33 10 24 V11 Z" />
+        <path d="M18 24 l4 4 l8 -9" />
+      </svg>
+    );
+  }
+  // laurel — iki defne dalı + ortada 10+
+  return (
+    <svg {...common}>
+      <path d="M19 9 C12 13 9 20 11 30 C12 35 15 39 19 41" />
+      <path d="M29 9 C36 13 39 20 37 30 C36 35 33 39 29 41" />
+      <path d="M13 16 q-3 1 -4 4 M12 22 q-3 1 -4 4 M12 28 q-3 1 -4 4 M13 34 q-3 0 -4 3" />
+      <path d="M35 16 q3 1 4 4 M36 22 q3 1 4 4 M36 28 q3 1 4 4 M35 34 q3 0 4 3" />
+      <text x="24" y="27" textAnchor="middle" fontSize="11" fontWeight="600" fill="#111" stroke="none">10+</text>
+    </svg>
+  );
+}
+
+function BadgeTile({ tile }: { tile: Tile }) {
+  const key = (tile as { badge?: keyof typeof BADGES }).badge!;
+  const badge = BADGES[key];
+  const [hovered, setHovered] = useState(false);
+  return (
+    <div
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      style={{
+        gridColumn: tile.col,
+        gridRow: tile.row,
+        borderRadius: 12,
+        background: "#f4f1ec",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: 18,
+        padding: 16,
+        textAlign: "center",
+        boxShadow: hovered ? "0 14px 40px rgba(0,0,0,0.35)" : "0 6px 20px rgba(0,0,0,0.25)",
+        transform: hovered ? "scale(1.03)" : "scale(1)",
+        transition: "transform 0.4s ease, box-shadow 0.4s ease",
+      }}
+    >
+      <BadgeIcon icon={badge.icon} />
+      <span
+        style={{
+          whiteSpace: "pre-line",
+          color: "#111",
+          fontSize: "clamp(12px, 1.1vw, 16px)",
+          fontWeight: 600,
+          letterSpacing: "0.08em",
+          lineHeight: 1.4,
+        }}
+      >
+        {badge.title}
+      </span>
+    </div>
+  );
+}
+
 // Fisher–Yates karıştırma
 function shuffle<T>(arr: T[]): T[] {
   const a = [...arr];
@@ -252,9 +343,13 @@ export default function IrreGallery() {
           height: "min(150vh, 1400px)",
         }}
       >
-        {TILES.map((tile, i) => (
-          <FlipTile key={tile.front} tile={tile} index={i} flipped={flipped[i]} />
-        ))}
+        {TILES.map((tile, i) =>
+          "badge" in tile && tile.badge ? (
+            <BadgeTile key={tile.front} tile={tile} />
+          ) : (
+            <FlipTile key={tile.front} tile={tile} index={i} flipped={flipped[i]} />
+          )
+        )}
       </div>
     </section>
   );
