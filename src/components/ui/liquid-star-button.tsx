@@ -9,6 +9,8 @@ interface LiquidStarButtonProps {
   /** Border ring thickness in px */
   ringWidth?: number;
   lightColor?: string;
+  /** Dark glass fill — for use on light backgrounds so neon text stays readable */
+  dark?: boolean;
 }
 
 export function LiquidStarButton({
@@ -17,6 +19,7 @@ export function LiquidStarButton({
   duration = 3,
   ringWidth = 2,
   lightColor = "#ffffff",
+  dark = false,
 }: LiquidStarButtonProps) {
   const [hover, setHover] = useState(false);
 
@@ -36,14 +39,24 @@ export function LiquidStarButton({
           borderRadius: "100px",
           padding: "clamp(12px, 2vw, 18px) clamp(24px, 4vw, 44px)",
           /* glass */
-          background: hover ? "rgba(204,255,0,0.18)" : "rgba(255,255,255,0.12)",
+          background: dark
+            ? hover
+              ? "rgba(18,18,18,0.94)"
+              : "rgba(17,17,17,0.88)"
+            : hover
+            ? "rgba(204,255,0,0.18)"
+            : "rgba(255,255,255,0.12)",
           backdropFilter: "blur(24px) saturate(180%)",
           WebkitBackdropFilter: "blur(24px) saturate(180%)",
           border: hover
-            ? "1px solid rgba(204,255,0,0.45)"
+            ? "1px solid rgba(204,255,0,0.55)"
+            : dark
+            ? "1px solid rgba(204,255,0,0.3)"
             : "1px solid rgba(255,255,255,0.25)",
           boxShadow: hover
-            ? "inset 1px 1px 1px -0.5px rgba(255,255,255,0.7), inset -1px -1px 1px -0.5px rgba(255,255,255,0.35), 0 6px 30px rgba(204,255,0,0.35)"
+            ? "inset 1px 1px 1px -0.5px rgba(255,255,255,0.5), inset -1px -1px 1px -0.5px rgba(255,255,255,0.2), 0 6px 30px rgba(204,255,0,0.45)"
+            : dark
+            ? "0 6px 26px rgba(204,255,0,0.22)"
             : "inset 1px 1px 1px -0.5px rgba(255,255,255,0.6), inset -1px -1px 1px -0.5px rgba(255,255,255,0.3), 0 4px 24px rgba(0,0,0,0.2)",
           /* text */
           fontSize: "clamp(11px, 1.2vw, 14px)",

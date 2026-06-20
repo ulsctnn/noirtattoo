@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import { LiquidStarButton } from "@/components/ui/liquid-star-button";
 
 // "Photography Mood" board: solda metin, sağda mozaik. Düz (prizmasız) flip
 // kartları — iki yüz (ön/arka), yan duvar/derinlik yok. 6 sütun × 12 satır.
@@ -141,13 +142,13 @@ export default function IrreGallery() {
   return (
     <section
       id="irre-gallery"
-      style={{ width: "100%", padding: "60px clamp(16px, 6vw, 96px)", background: "transparent" }}
+      style={{ width: "100%", padding: "60px 8px", background: "transparent" }}
     >
       <div
         className="mood-panel"
         style={{
           background: "#ffffff",
-          borderRadius: 24,
+          borderRadius: "var(--section-radius)",
           padding: "clamp(28px, 4vw, 56px)",
           display: "flex",
           gap: "clamp(24px, 4vw, 64px)",
@@ -161,48 +162,66 @@ export default function IrreGallery() {
             flex: "0 0 26%",
             display: "flex",
             flexDirection: "column",
-            justifyContent: "space-between",
+            justifyContent: "flex-start",
           }}
         >
           <div>
             <p
               style={{
-                margin: "0 0 14px",
-                fontSize: 13,
-                letterSpacing: "0.14em",
+                margin: "0 0 20px",
+                display: "flex",
+                alignItems: "center",
+                gap: 12,
+                fontSize: 12,
+                letterSpacing: "0.18em",
                 textTransform: "uppercase",
+                fontWeight: 600,
                 color: "#9a9a9a",
               }}
             >
+              <span
+                aria-hidden
+                style={{ width: 28, height: 2, background: "#ccff00", display: "inline-block" }}
+              />
               Seçilmiş İşler
             </p>
             <h2
               style={{
                 margin: 0,
-                fontSize: "clamp(32px, 3.4vw, 52px)",
+                fontSize: "clamp(40px, 4vw, 64px)",
                 fontWeight: 700,
-                lineHeight: 1.05,
-                letterSpacing: "-0.02em",
+                lineHeight: 0.95,
+                letterSpacing: "-0.04em",
                 color: "#111",
               }}
             >
               Dövme
               <br />
-              <span style={{ color: "#c4c4c4" }}>Sanatı</span>
+              <span style={{ color: "#cfcfcf", display: "inline-block", marginLeft: "1.15em" }}>
+                Sanatı.
+              </span>
             </h2>
           </div>
 
-          <div style={{ marginTop: 32, display: "flex", flexDirection: "column", gap: 18 }}>
-            <p style={{ margin: 0, fontSize: 14, lineHeight: 1.7, color: "#666" }}>
-              Her dövme kişiye özel tasarlanır ve özenle uygulanır. Minimalist
-              çizgilerden detaylı gölgelendirmelere kadar her işte estetik ve
-              kalıcılık ön plandadır.
+          <div
+            style={{
+              marginTop: 70,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "flex-start",
+              gap: 60,
+            }}
+          >
+            <p style={{ margin: 0, fontSize: 15, lineHeight: 1.75, color: "#555", maxWidth: "40ch" }}>
+              Her dövme, fikrini dinleyip sana özel tasarlanır ve özenle tene
+              işlenir. Minimalist çizgilerden detaylı gölgelendirmelere kadar her
+              tarzda, estetik ve kalıcılığı önceleyerek çalışıyorum. Antalya'daki
+              stüdyomda yüksek hijyen standartları, premium ekipman ve on yılı
+              aşkın deneyimle güvenle bırakabileceğin bir süreç sunuyorum.
             </p>
-            <p style={{ margin: 0, fontSize: 14, lineHeight: 1.7, color: "#666" }}>
-              Antalya'daki stüdyomda yüksek hijyen standartları, premium ekipman ve
-              on yılı aşkın deneyimle çalışıyorum. Fikrini getir, birlikte tene
-              işleyelim.
-            </p>
+            <LiquidStarButton href="/projects" dark duration={3} ringWidth={2} lightColor="#ccff00">
+              TÜM PROJELER
+            </LiquidStarButton>
           </div>
         </div>
 
@@ -215,7 +234,7 @@ export default function IrreGallery() {
             gap: 14,
             gridTemplateColumns: "repeat(6, minmax(0, 1fr))",
             gridTemplateRows: "repeat(12, minmax(0, 1fr))",
-            aspectRatio: "7 / 5",
+            aspectRatio: "8 / 5",
           }}
         >
           {TILES.map((tile, i) => (
