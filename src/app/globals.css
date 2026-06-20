@@ -341,3 +341,9 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .page-fade { animation: none; }
 }
+
+/* IrreGallery — Photography Mood board */
+@media (max-width: 860px) {
+  .mood-panel { flex-direction: column; }
+  .mood-text { flex: 1 1 auto !important; }
+}
