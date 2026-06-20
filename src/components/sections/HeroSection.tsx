@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { LiquidStarButton } from "@/components/ui/liquid-star-button";
 
 export default function HeroSection() {
@@ -19,13 +18,22 @@ export default function HeroSection() {
           background: "#f2f2f2",
         }}
       >
-        {/* Full-bleed image */}
-        <Image
-          src="/images/hero1.png"
-          alt="Hero portrait"
-          fill
-          priority
-          style={{ objectFit: "cover", objectPosition: "center 50%" }}
+        {/* Full-bleed video — otomatik oynar, sessiz, döngü */}
+        <video
+          src="/images/deneme.mp4"
+          autoPlay
+          muted
+          loop
+          playsInline
+          poster="/images/hero1.png"
+          style={{
+            position: "absolute",
+            inset: 0,
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            objectPosition: "center 50%",
+          }}
         />
 
         {/* Left → right black gradient (same as About hero) */}
