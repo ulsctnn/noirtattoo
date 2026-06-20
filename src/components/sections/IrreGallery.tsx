@@ -174,7 +174,7 @@ export default function IrreGallery() {
                 color: "#9a9a9a",
               }}
             >
-              Art Direction
+              Seçilmiş İşler
             </p>
             <h2
               style={{
@@ -186,24 +186,22 @@ export default function IrreGallery() {
                 color: "#111",
               }}
             >
-              Photography
+              Dövme
               <br />
-              <span style={{ color: "#c4c4c4" }}>Mood</span>
+              <span style={{ color: "#c4c4c4" }}>Sanatı</span>
             </h2>
           </div>
 
           <div style={{ marginTop: 32, display: "flex", flexDirection: "column", gap: 18 }}>
             <p style={{ margin: 0, fontSize: 14, lineHeight: 1.7, color: "#666" }}>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-              tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim
-              veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea
-              commodo consequat.
+              Her dövme kişiye özel tasarlanır ve özenle uygulanır. Minimalist
+              çizgilerden detaylı gölgelendirmelere kadar her işte estetik ve
+              kalıcılık ön plandadır.
             </p>
             <p style={{ margin: 0, fontSize: 14, lineHeight: 1.7, color: "#666" }}>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-              tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim
-              veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea
-              commodo consequat.
+              Antalya'daki stüdyomda yüksek hijyen standartları, premium ekipman ve
+              on yılı aşkın deneyimle çalışıyorum. Fikrini getir, birlikte tene
+              işleyelim.
             </p>
           </div>
         </div>
