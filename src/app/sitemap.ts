@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://noirtattoo.com";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://noirtattoostudio.com";
 const locales = ["tr", "en", "de"] as const;
 const localePrefix = { tr: "", en: "/en", de: "/de" };
 

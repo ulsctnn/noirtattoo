@@ -35,7 +35,7 @@ const geist = Geist({
   display: "swap",
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://noirtattoo.com";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://noirtattoostudio.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

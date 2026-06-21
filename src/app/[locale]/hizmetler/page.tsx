@@ -5,7 +5,7 @@ import FooterSection from "@/components/FooterSection";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
-  const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://noirtattoo.com";
+  const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://noirtattoostudio.com";
   const prefix = locale === "tr" ? "" : `/${locale}`;
 
   const titles: Record<string, string> = {
