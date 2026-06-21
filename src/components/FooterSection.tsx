@@ -42,7 +42,6 @@ export default function FooterSection() {
 
   const navLinks = [
     { label: t("navHome"), href: "/" as const },
-    { label: t("navServices"), href: "/hizmetler" as const },
     { label: t("navAbout"), href: "/about" as const },
     { label: t("navProjects"), href: "/projects" as const },
     { label: t("navContact"), href: "/contact" as const },

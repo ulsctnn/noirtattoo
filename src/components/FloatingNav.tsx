@@ -56,7 +56,6 @@ export default function FloatingNav() {
 
   const navLinks = [
     { label: t("home"), href: "/" as const },
-    { label: t("services"), href: "/hizmetler" as const },
     { label: t("about"), href: "/about" as const },
     { label: t("projects"), href: "/projects" as const },
   ];

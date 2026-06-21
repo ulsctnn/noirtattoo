@@ -45,10 +45,13 @@ export default function ContactDetails({
 } = {}) {
   const t = useTranslations("contact");
   const [sent, setSent] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [focused, setFocused] = useState<string | null>(null);
   const [hoverBtn, setHoverBtn] = useState(false);
   const [files, setFiles] = useState<File[]>([]);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
 
   const fieldStyle = (name: string): CSSProperties => ({
     ...inputBase,
@@ -96,30 +99,43 @@ export default function ContactDetails({
             </div>
           ) : (
             <form
-              onSubmit={(e) => {
+              ref={formRef}
+              onSubmit={async (e) => {
                 e.preventDefault();
-                setSent(true);
+                setLoading(true);
+                setError(null);
+                const data = new FormData(e.currentTarget);
+                try {
+                  const res = await fetch("/api/contact", { method: "POST", body: data });
+                  const json = await res.json();
+                  if (!res.ok) throw new Error(json.error || "Hata oluştu.");
+                  setSent(true);
+                } catch (err) {
+                  setError(err instanceof Error ? err.message : "Bir hata oluştu.");
+                } finally {
+                  setLoading(false);
+                }
               }}
               style={{ display: "flex", flexDirection: "column", gap: "10px" }}
             >
               <div>
                 <p style={labelStyle}>{t("nameLabel")}</p>
-                <input type="text" required placeholder={t("namePlaceholder")} style={fieldStyle("name")} onFocus={() => setFocused("name")} onBlur={() => setFocused(null)} />
+                <input name="name" type="text" required placeholder={t("namePlaceholder")} style={fieldStyle("name")} onFocus={() => setFocused("name")} onBlur={() => setFocused(null)} />
               </div>
 
               <div>
                 <p style={labelStyle}>{t("emailLabel")}</p>
-                <input type="email" required placeholder={t("emailPlaceholder")} style={fieldStyle("email")} onFocus={() => setFocused("email")} onBlur={() => setFocused(null)} />
+                <input name="email" type="email" required placeholder={t("emailPlaceholder")} style={fieldStyle("email")} onFocus={() => setFocused("email")} onBlur={() => setFocused(null)} />
               </div>
 
               <div>
                 <p style={labelStyle}>{t("phoneLabel")}</p>
-                <input type="tel" placeholder={t("phonePlaceholder")} style={fieldStyle("phone")} onFocus={() => setFocused("phone")} onBlur={() => setFocused(null)} />
+                <input name="phone" type="tel" placeholder={t("phonePlaceholder")} style={fieldStyle("phone")} onFocus={() => setFocused("phone")} onBlur={() => setFocused(null)} />
               </div>
 
               <div>
                 <p style={labelStyle}>{t("messageLabel")}</p>
-                <textarea required rows={3} placeholder={t("messagePlaceholder")} style={{ ...fieldStyle("message"), resize: "none" }} onFocus={() => setFocused("message")} onBlur={() => setFocused(null)} />
+                <textarea name="message" required rows={3} placeholder={t("messagePlaceholder")} style={{ ...fieldStyle("message"), resize: "none" }} onFocus={() => setFocused("message")} onBlur={() => setFocused(null)} />
               </div>
 
               <div>
@@ -181,8 +197,15 @@ export default function ContactDetails({
                 )}
               </div>
 
+              {error && (
+                <p style={{ fontSize: "12px", color: "#ff4444", fontFamily: "var(--font-inter), Inter, sans-serif", margin: "2px 0 0" }}>
+                  {error}
+                </p>
+              )}
+
               <button
                 type="submit"
+                disabled={loading}
                 onMouseEnter={() => setHoverBtn(true)}
                 onMouseLeave={() => setHoverBtn(false)}
                 style={{
@@ -190,20 +213,20 @@ export default function ContactDetails({
                   padding: "12px 16px",
                   borderRadius: "12px",
                   border: "none",
-                  background: "#ccff00",
+                  background: loading ? "rgba(204,255,0,0.5)" : "#ccff00",
                   color: "#0a0a0a",
                   fontSize: "12px",
                   fontFamily: "var(--font-kode), monospace",
                   fontWeight: 700,
                   letterSpacing: hoverBtn ? "0.22em" : "0.15em",
                   textTransform: "uppercase",
-                  cursor: "pointer",
-                  boxShadow: hoverBtn ? "0 6px 28px rgba(204,255,0,0.5)" : "0 4px 18px rgba(0,0,0,0.15)",
-                  transform: hoverBtn ? "translateY(-2px)" : "translateY(0)",
+                  cursor: loading ? "not-allowed" : "pointer",
+                  boxShadow: hoverBtn && !loading ? "0 6px 28px rgba(204,255,0,0.5)" : "0 4px 18px rgba(0,0,0,0.15)",
+                  transform: hoverBtn && !loading ? "translateY(-2px)" : "translateY(0)",
                   transition: "transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s ease, letter-spacing 0.3s ease",
                 }}
               >
-                {t("submit")}
+                {loading ? "..." : t("submit")}
               </button>
             </form>
           )}

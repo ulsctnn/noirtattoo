@@ -1,0 +1,87 @@
+import { Resend } from "resend";
+import { NextRequest, NextResponse } from "next/server";
+
+const resend = new Resend(process.env.RESEND_API_KEY);
+const TO_EMAIL = process.env.CONTACT_EMAIL_TO || "thevoidink@gmail.com";
+
+// basit rate limit: IP başına 60 saniyede 1 istek
+const rateMap = new Map<string, number>();
+
+export async function POST(req: NextRequest) {
+  // rate limit
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0] ?? "unknown";
+  const now = Date.now();
+  const last = rateMap.get(ip) ?? 0;
+  if (now - last < 60_000) {
+    return NextResponse.json({ error: "Çok fazla istek. 1 dakika bekleyin." }, { status: 429 });
+  }
+  rateMap.set(ip, now);
+
+  let body: FormData;
+  try {
+    body = await req.formData();
+  } catch {
+    return NextResponse.json({ error: "Geçersiz istek." }, { status: 400 });
+  }
+
+  const name    = (body.get("name") as string | null)?.trim() ?? "";
+  const email   = (body.get("email") as string | null)?.trim() ?? "";
+  const phone   = (body.get("phone") as string | null)?.trim() ?? "";
+  const message = (body.get("message") as string | null)?.trim() ?? "";
+
+  // zorunlu alan kontrolü
+  if (!name || !email || !message) {
+    return NextResponse.json({ error: "Ad, e-posta ve mesaj zorunludur." }, { status: 400 });
+  }
+
+  // e-posta format kontrolü
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return NextResponse.json({ error: "Geçersiz e-posta adresi." }, { status: 400 });
+  }
+
+  // uzunluk limitleri
+  if (name.length > 100 || email.length > 200 || phone.length > 30 || message.length > 2000) {
+    return NextResponse.json({ error: "Alan çok uzun." }, { status: 400 });
+  }
+
+  try {
+    await resend.emails.send({
+      from: "Noir Tattoo İletişim <onboarding@resend.dev>",
+      to: TO_EMAIL,
+      replyTo: email,
+      subject: `Yeni Dövme Talebi — ${name}`,
+      html: `
+        <div style="font-family: monospace; max-width: 600px; margin: 0 auto; background: #0a0a0a; color: #ffffff; padding: 32px; border-radius: 12px;">
+          <h2 style="color: #ccff00; letter-spacing: 0.1em; margin: 0 0 24px;">YENİ RANDEVU TALEBİ</h2>
+          <table style="width: 100%; border-collapse: collapse;">
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+              <td style="padding: 12px 0; color: rgba(255,255,255,0.5); width: 120px;">Ad Soyad</td>
+              <td style="padding: 12px 0;">${name}</td>
+            </tr>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+              <td style="padding: 12px 0; color: rgba(255,255,255,0.5);">E-posta</td>
+              <td style="padding: 12px 0;"><a href="mailto:${email}" style="color: #ccff00;">${email}</a></td>
+            </tr>
+            ${phone ? `
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+              <td style="padding: 12px 0; color: rgba(255,255,255,0.5);">Telefon</td>
+              <td style="padding: 12px 0;"><a href="tel:${phone}" style="color: #ccff00;">${phone}</a></td>
+            </tr>` : ""}
+            <tr>
+              <td style="padding: 12px 0; color: rgba(255,255,255,0.5); vertical-align: top;">Mesaj</td>
+              <td style="padding: 12px 0; line-height: 1.6;">${message.replace(/\n/g, "<br>")}</td>
+            </tr>
+          </table>
+          <p style="margin: 24px 0 0; color: rgba(255,255,255,0.3); font-size: 12px;">
+            Noir Tattoo İletişim Formu — ${new Date().toLocaleString("tr-TR")}
+          </p>
+        </div>
+      `,
+    });
+
+    return NextResponse.json({ success: true });
+  } catch (err) {
+    console.error("Resend error:", err);
+    return NextResponse.json({ error: "E-posta gönderilemedi." }, { status: 500 });
+  }
+}
