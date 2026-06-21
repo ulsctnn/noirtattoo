@@ -1,6 +1,7 @@
 "use client";
 
 import { CSSProperties, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 
 const MAP_SRC =
   "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d797.9437552203173!2d30.631565540517833!3d36.87180361013517!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14c3915fe20701c3%3A0x390381da06825746!2sVeys%20Art%20Tattoo%20Studio!5e0!3m2!1str!2str!4v1781516501129!5m2!1str!2str";
@@ -42,6 +43,7 @@ export default function ContactDetails({
   showMap?: boolean;
   showContactItems?: boolean;
 } = {}) {
+  const t = useTranslations("contact");
   const [sent, setSent] = useState(false);
   const [focused, setFocused] = useState<string | null>(null);
   const [hoverBtn, setHoverBtn] = useState(false);
@@ -86,10 +88,10 @@ export default function ContactDetails({
                   textTransform: "uppercase",
                 }}
               >
-                Mesajınız Gönderildi.
+                {t("successTitle")}
               </p>
               <p style={{ fontSize: "13px", fontFamily: "var(--font-inter), Inter, sans-serif", color: "rgba(0,0,0,0.55)", margin: 0 }}>
-                En kısa sürede size geri döneceğiz.
+                {t("successText")}
               </p>
             </div>
           ) : (
@@ -101,27 +103,27 @@ export default function ContactDetails({
               style={{ display: "flex", flexDirection: "column", gap: "10px" }}
             >
               <div>
-                <p style={labelStyle}>Ad Soyad</p>
-                <input type="text" required placeholder="İsminiz" style={fieldStyle("name")} onFocus={() => setFocused("name")} onBlur={() => setFocused(null)} />
+                <p style={labelStyle}>{t("nameLabel")}</p>
+                <input type="text" required placeholder={t("namePlaceholder")} style={fieldStyle("name")} onFocus={() => setFocused("name")} onBlur={() => setFocused(null)} />
               </div>
 
               <div>
-                <p style={labelStyle}>E-posta</p>
-                <input type="email" required placeholder="ornek@mail.com" style={fieldStyle("email")} onFocus={() => setFocused("email")} onBlur={() => setFocused(null)} />
+                <p style={labelStyle}>{t("emailLabel")}</p>
+                <input type="email" required placeholder={t("emailPlaceholder")} style={fieldStyle("email")} onFocus={() => setFocused("email")} onBlur={() => setFocused(null)} />
               </div>
 
               <div>
-                <p style={labelStyle}>Telefon</p>
-                <input type="tel" placeholder="0 5__ ___ __ __" style={fieldStyle("phone")} onFocus={() => setFocused("phone")} onBlur={() => setFocused(null)} />
+                <p style={labelStyle}>{t("phoneLabel")}</p>
+                <input type="tel" placeholder={t("phonePlaceholder")} style={fieldStyle("phone")} onFocus={() => setFocused("phone")} onBlur={() => setFocused(null)} />
               </div>
 
               <div>
-                <p style={labelStyle}>Mesajınız</p>
-                <textarea required rows={3} placeholder="Aklınızdaki dövme fikrini anlatın..." style={{ ...fieldStyle("message"), resize: "none" }} onFocus={() => setFocused("message")} onBlur={() => setFocused(null)} />
+                <p style={labelStyle}>{t("messageLabel")}</p>
+                <textarea required rows={3} placeholder={t("messagePlaceholder")} style={{ ...fieldStyle("message"), resize: "none" }} onFocus={() => setFocused("message")} onBlur={() => setFocused(null)} />
               </div>
 
               <div>
-                <p style={labelStyle}>Referans Fotoğraf</p>
+                <p style={labelStyle}>{t("photoLabel")}</p>
                 <input
                   ref={fileInputRef}
                   type="file"
@@ -152,7 +154,7 @@ export default function ContactDetails({
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, opacity: 0.6 }}>
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" y1="3" x2="12" y2="15" />
                   </svg>
-                  {files.length > 0 ? `${files.length} fotoğraf seçildi` : "Fotoğraf seç (isteğe bağlı)"}
+                  {files.length > 0 ? t("photosSelected", { count: files.length }) : t("photoSelect")}
                 </button>
                 {files.length > 0 && (
                   <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", marginTop: "8px" }}>
@@ -201,7 +203,7 @@ export default function ContactDetails({
                   transition: "transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s ease, letter-spacing 0.3s ease",
                 }}
               >
-                Gönder
+                {t("submit")}
               </button>
             </form>
           )}

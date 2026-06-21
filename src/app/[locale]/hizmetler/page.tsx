@@ -1,82 +1,58 @@
 import type { Metadata } from "next";
+import { getTranslations, getLocale } from "next-intl/server";
 import Link from "next/link";
 import FooterSection from "@/components/FooterSection";
 
-export const metadata: Metadata = {
-  title: "Dövme Hizmetleri — Japon, Black & Grey, Fine Line | Noir Tattoo Konyaaltı",
-  description:
-    "Antalya Konyaaltı Noir Tattoo dövme hizmetleri: Japon dövme (irezumi), Black & Grey realizm, fine line, dövme kapatma (cover up) ve özel tasarım. Eren Can Kaya ile randevu: 0551 721 12 70.",
-  alternates: { canonical: "/hizmetler" },
-  keywords: [
-    "Antalya dövme hizmetleri", "Konyaaltı dövme hizmetleri",
-    "Japon dövme Antalya", "irezumi Antalya",
-    "black and grey realizm Antalya", "black grey dövme Konyaaltı",
-    "fine line dövme Antalya", "ince çizgi dövme",
-    "dövme kapatma Antalya", "cover up dövme Antalya", "eski dövme kapatma",
-    "özel tasarım dövme Antalya", "custom tattoo Konyaaltı",
-    "tribal dövme Antalya", "geometrik dövme Antalya",
-    "dövme fiyatları Antalya", "dövme randevu Konyaaltı",
-  ],
-  openGraph: {
-    title: "Dövme Hizmetleri | Noir Tattoo Konyaaltı Antalya",
-    description:
-      "Japon dövme, Black & Grey realizm, fine line, cover up ve özel tasarım. Antalya Konyaaltı dövme stüdyosu Noir Tattoo.",
-    url: "/hizmetler",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://noirtattoo.com";
+  const prefix = locale === "tr" ? "" : `/${locale}`;
 
-const services = [
-  {
-    slug: "japon-dovme",
-    title: "Japon Dövme (Irezumi)",
-    tag: "Japon dövme Antalya • irezumi • geleneksel Japon tattoo",
-    icon: "鯉",
-    description:
-      "Geleneksel Japon dövme sanatının modern yorumu. Koi balıkları, ejderhalar, Hannya maskeleri, kiraz çiçekleri ve çarpıcı Hokusai dalgaları. Her tasarım, Japon ikonografisinin derinliğini Konyaaltı atölyemizde hayata geçiriyor. Büyük format kompozisyonlar, tam kol (sleeve) ve sırt çalışmalarında uzmanız.",
-  },
-  {
-    slug: "black-grey-realizm",
-    title: "Black & Grey Realizm",
-    tag: "black and grey dövme Antalya • realistik dövme • gerçekçi tattoo",
-    icon: "◐",
-    description:
-      "Siyah ve gri tonlarının büyüsüyle yaratılan yüksek detaylı gerçekçi çalışmalar. Portreler, doğa motifleri, hayvan tasarımları ve 3D etkili kompozisyonlar. Deriye işlenmiş fotoğraf estetiği. Her gölge katmanı, her ton geçişi titizlikle hesaplanır.",
-  },
-  {
-    slug: "fine-line",
-    title: "Fine Line Dövme",
-    tag: "fine line dövme Antalya • ince çizgi dövme • minimalist tattoo",
-    icon: "—",
-    description:
-      "Hassas, zarif ve zamansız. İnce çizgilerle oluşturulan minimalist tasarımlar, botanik motifler, geometrik formlar ve tipografi. İlk dövmeniz için ideal — küçük ama anlamlı, sade ama güçlü çalışmalar. Bilek, boyun, köprücük kemiği ve kaburgada özellikle etkili.",
-  },
-  {
-    slug: "dovme-kapatma",
-    title: "Dövme Kapatma (Cover Up)",
-    tag: "dövme kapatma Antalya • cover up tattoo • eski dövme kapatma",
-    icon: "↺",
-    description:
-      "Eski, soluk veya pişmanlık duyduğunuz dövmeleri yeni bir sanat eserine dönüştürüyoruz. Her cover up, başlı başına özgün bir tasarım sürecidir; sadece üstünü kapatmıyoruz, yeni bir hikâye yazıyoruz. Konyaaltı atölyemizde ücretsiz danışma randevusu alın.",
-  },
-  {
-    slug: "ozel-tasarim",
-    title: "Özel Tasarım Dövme",
-    tag: "özel tasarım dövme Antalya • custom tattoo • kişisel dövme",
-    icon: "✦",
-    description:
-      "Tamamen size özel, dünyada tek. Hikâyenizi, anınızı veya hayal ettiğiniz görseli birlikte tasarlıyoruz. Ön görüşmeden eskize, eskizden deriye — sürecin her adımında yanınızdayız. Tasarım süreci kapsamlı ve katılımcı; nihai sonuç %100 özgün.",
-  },
-  {
-    slug: "tribal-geometrik",
-    title: "Tribal & Geometrik Dövme",
-    tag: "tribal dövme Antalya • geometrik dövme • Polinezya tattoo",
-    icon: "△",
-    description:
-      "Polinezya, Maori ve çağdaş geometrik motifler. Güçlü kompozisyonlar ve ritimsel desenler, vücudun anatomisine uyumlu akışkan çalışmalar. Siyah mürekkebin yoğunluğu ve simetrinin gücüyle anlam yüklü dövmeler.",
-  },
-];
+  const titles: Record<string, string> = {
+    tr: "Dövme Hizmetleri — Japon, Black & Grey, Fine Line | Noir Tattoo Konyaaltı",
+    en: "Tattoo Services — Japanese, Black & Grey, Fine Line | Noir Tattoo Antalya",
+    de: "Tattoo-Leistungen — Japanisch, Black & Grey, Fine Line | Noir Tattoo Antalya",
+  };
+  const descriptions: Record<string, string> = {
+    tr: "Antalya Konyaaltı Noir Tattoo dövme hizmetleri: Japon dövme (irezumi), Black & Grey realizm, fine line, dövme kapatma ve özel tasarım.",
+    en: "Noir Tattoo Antalya tattoo services: Japanese tattoo (irezumi), Black & Grey realism, fine line, cover up, and custom design.",
+    de: "Noir Tattoo Antalya Tattoo-Leistungen: Japanisches Tattoo, Black & Grey Realismus, Fine Line, Cover Up und individuelles Design.",
+  };
 
-export default function HizmetlerPage() {
+  return {
+    title: titles[locale] || titles.tr,
+    description: descriptions[locale] || descriptions.tr,
+    alternates: {
+      canonical: `${prefix}/hizmetler`,
+      languages: {
+        tr: "/hizmetler",
+        en: "/en/hizmetler",
+        de: "/de/hizmetler",
+      },
+    },
+    openGraph: {
+      title: titles[locale] || titles.tr,
+      description: descriptions[locale] || descriptions.tr,
+      url: `${SITE_URL}${prefix}/hizmetler`,
+    },
+  };
+}
+
+export default async function HizmetlerPage() {
+  const t = await getTranslations("services");
+  const locale = await getLocale();
+  const prefix = locale === "tr" ? "" : `/${locale}`;
+
+  const items = t.raw("items") as Array<{
+    slug: string;
+    title: string;
+    tag: string;
+    icon: string;
+    description: string;
+  }>;
+
+  const faqs = t.raw("faqs") as Array<{ q: string; a: string }>;
+
   return (
     <main style={{ background: "#000000" }}>
       {/* Hero */}
@@ -96,7 +72,7 @@ export default function HizmetlerPage() {
             margin: "0 0 20px",
           }}
         >
-          Antalya • Konyaaltı
+          {t("location")}
         </p>
         <h1
           style={{
@@ -107,9 +83,10 @@ export default function HizmetlerPage() {
             letterSpacing: "-0.04em",
             lineHeight: 1,
             margin: "0 0 28px",
+            whiteSpace: "pre-line",
           }}
         >
-          DÖVME<br />HİZMETLERİ
+          {t("heading")}
         </h1>
         <p
           style={{
@@ -121,15 +98,13 @@ export default function HizmetlerPage() {
             margin: 0,
           }}
         >
-          Antalya Konyaaltı atölyesinde her çizginin arkasında bir niyet var.
-          Eren Can Kaya ile 10 yılı aşkın deneyim, sınırları zorlayan teknik
-          ve deriye işlenen hikâyeler.
+          {t("description")}
         </p>
       </section>
 
       {/* Services grid */}
       <section
-        aria-label="Dövme hizmetleri listesi"
+        aria-label={t("heading")}
         style={{
           padding: "0 clamp(12px, 2vw, 24px) clamp(60px, 8vw, 120px)",
           background: "#000000",
@@ -142,7 +117,7 @@ export default function HizmetlerPage() {
             gap: "2px",
           }}
         >
-          {services.map((s) => (
+          {items.map((s) => (
             <article
               key={s.slug}
               id={s.slug}
@@ -207,9 +182,9 @@ export default function HizmetlerPage() {
         </div>
       </section>
 
-      {/* FAQ — featured snippet bait */}
+      {/* FAQ */}
       <section
-        aria-label="Sık sorulan sorular"
+        aria-label={t("faqTitle")}
         style={{
           padding: "clamp(60px, 8vw, 100px) clamp(24px, 5vw, 80px)",
           background: "#080808",
@@ -226,7 +201,7 @@ export default function HizmetlerPage() {
             margin: "0 0 40px",
           }}
         >
-          Sık Sorulan Sorular
+          {t("faqTitle")}
         </h2>
         <div
           style={{
@@ -236,32 +211,7 @@ export default function HizmetlerPage() {
             maxWidth: "1080px",
           }}
         >
-          {[
-            {
-              q: "Dövme randevusu nasıl alınır?",
-              a: "WhatsApp (+90 551 721 12 70), Instagram (@inkthevoid.tattoo) veya e-posta (thevoidink@gmail.com) üzerinden iletişime geçerek randevu alabilirsiniz. İlk görüşme ücretsizdir.",
-            },
-            {
-              q: "Konyaaltı dövme fiyatları ne kadar?",
-              a: "Dövme fiyatları boyuta, karmaşıklığa, stile ve vücut bölgesine göre değişir. Tasarımınızı paylaşmanız halinde ücretsiz fiyat danışmanlığı yapılmaktadır.",
-            },
-            {
-              q: "Dövme kapatma (cover up) mümkün mü?",
-              a: "Evet. Eski, soluk veya istenmeyen dövmeler üzerine profesyonel cover up çalışması yapılmaktadır. Ücretsiz danışma için iletişime geçin.",
-            },
-            {
-              q: "İlk dövme için ne önerirsiniz?",
-              a: "İlk dövme için fine line veya minimal tasarımlar ideal başlangıçtır. Seçim sürecinde yönlendirme yapılmakta, prosedür ve bakım konusunda detaylı bilgi verilmektedir.",
-            },
-            {
-              q: "Dövmeden önce ne yapmalıyım?",
-              a: "İyi uyumanız, bol su içmeniz ve tok karnına gelmenizi öneririz. Alkol ve kan sulandırıcıları 24 saat öncesinden bırakmanız gerekmektedir.",
-            },
-            {
-              q: "Dövme iyileşme süresi ne kadar?",
-              a: "Yüzeysel iyileşme ortalama 2–3 haftada tamamlanır. Derin doku iyileşmesi 2–3 ay sürebilir. Bakım talimatları randevu sonrasında detaylı olarak aktarılır.",
-            },
-          ].map(({ q, a }) => (
+          {faqs.map(({ q, a }) => (
             <div key={q} style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
               <h3
                 style={{
@@ -313,7 +263,7 @@ export default function HizmetlerPage() {
             margin: 0,
           }}
         >
-          Antalya Konyaaltı Dövme Stüdyosu
+          {t("ctaLocation")}
         </p>
         <h2
           style={{
@@ -326,7 +276,7 @@ export default function HizmetlerPage() {
             maxWidth: "640px",
           }}
         >
-          Fikrinizi Gerçeğe Dönüştürelim
+          {t("ctaHeading")}
         </h2>
         <p
           style={{
@@ -338,12 +288,11 @@ export default function HizmetlerPage() {
             margin: 0,
           }}
         >
-          WhatsApp, Instagram veya e-posta ile iletişime geçin.
-          İlk danışma ücretsizdir.
+          {t("ctaText")}
         </p>
         <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", justifyContent: "center" }}>
           <Link
-            href="/contact"
+            href={`${prefix}/contact`}
             style={{
               display: "inline-flex",
               alignItems: "center",
@@ -360,13 +309,13 @@ export default function HizmetlerPage() {
               textTransform: "uppercase",
             }}
           >
-            Randevu Al
+            {t("ctaBook")}
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M5 12h14M12 5l7 7-7 7" />
             </svg>
           </Link>
           <Link
-            href="/projects"
+            href={`${prefix}/projects`}
             style={{
               display: "inline-flex",
               alignItems: "center",
@@ -384,7 +333,7 @@ export default function HizmetlerPage() {
               textTransform: "uppercase",
             }}
           >
-            Galeriyi Gör
+            {t("ctaGallery")}
           </Link>
         </div>
       </section>

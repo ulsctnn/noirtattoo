@@ -2,26 +2,46 @@ import type { Metadata } from "next";
 import FooterSection from "@/components/FooterSection";
 import ProjectsGallery from "@/components/sections/ProjectsGallery";
 import Image from "next/image";
+import { getTranslations, getLocale } from "next-intl/server";
 
-export const metadata: Metadata = {
-  title: "Dövme Galerisi — Seçilmiş Çalışmalar | Noir Tattoo Konyaaltı",
-  description:
-    "Noir Tattoo dövme galerisi — Antalya Konyaaltı atölyesinden Japon dövme, Black & Grey realizm, fine line ve özel tasarım çalışmaları. Eren Can Kaya'nın seçilmiş işleri.",
-  alternates: { canonical: "/projects" },
-  keywords: [
-    "dövme galerisi Antalya", "Konyaaltı dövme örnekleri", "Noir Tattoo çalışmaları",
-    "Japon dövme örnekleri", "black and grey dövme örnekleri", "dövme portfolio Antalya",
-    "fine line dövme örnekleri", "Eren Can Kaya çalışmaları",
-  ],
-  openGraph: {
-    title: "Dövme Galerisi | Noir Tattoo Konyaaltı Antalya",
-    description:
-      "Antalya Konyaaltı dövme atölyesi Noir Tattoo'nun seçilmiş çalışmaları — Japon dövme, Black & Grey realizm, fine line.",
-    url: "/projects",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://noirtattoo.com";
+  const prefix = locale === "tr" ? "" : `/${locale}`;
 
-export default function ProjectsPage() {
+  const titles: Record<string, string> = {
+    tr: "Dövme Galerisi — Seçilmiş Çalışmalar | Noir Tattoo Konyaaltı",
+    en: "Tattoo Gallery — Selected Works | Noir Tattoo Antalya",
+    de: "Tattoo Galerie — Ausgewählte Arbeiten | Noir Tattoo Antalya",
+  };
+  const descriptions: Record<string, string> = {
+    tr: "Noir Tattoo dövme galerisi — Antalya Konyaaltı atölyesinden Japon dövme, Black & Grey realizm, fine line ve özel tasarım çalışmaları.",
+    en: "Noir Tattoo tattoo gallery — Japanese tattoo, Black & Grey realism, fine line, and custom design works from the Antalya Konyaaltı studio.",
+    de: "Noir Tattoo Galerie — Japanische Tattoos, Black & Grey Realismus, Fine Line und individuelle Designs aus dem Atelier Antalya Konyaaltı.",
+  };
+
+  return {
+    title: titles[locale] || titles.tr,
+    description: descriptions[locale] || descriptions.tr,
+    alternates: {
+      canonical: `${prefix}/projects`,
+      languages: {
+        tr: "/projects",
+        en: "/en/projects",
+        de: "/de/projects",
+      },
+    },
+    openGraph: {
+      title: titles[locale] || titles.tr,
+      description: descriptions[locale] || descriptions.tr,
+      url: `${SITE_URL}${prefix}/projects`,
+    },
+  };
+}
+
+export default async function ProjectsPage() {
+  const t = await getTranslations("projects");
+
   return (
     <main style={{ background: "#ffffff" }}>
       <section style={{ width: "100%", padding: "84px 8px 8px", background: "#ffffff" }}>
@@ -36,13 +56,12 @@ export default function ProjectsPage() {
         >
           <Image
             src="/images/projeler.png"
-            alt="Noir Tattoo projeler — Antalya dövme çalışmaları"
+            alt="Noir Tattoo projects — Antalya tattoo works"
             fill
             priority
             style={{ objectFit: "cover", objectPosition: "center center" }}
           />
 
-          {/* Sol tarafı açan yumuşak fade — içerik bu zemin üzerinde durur */}
           <div
             className="projects-page-fade"
             style={{
@@ -56,7 +75,6 @@ export default function ProjectsPage() {
             }}
           />
 
-          {/* İçerik: sol kolonda başlık */}
           <div
             className="projects-page-grid"
             style={{
@@ -88,7 +106,7 @@ export default function ProjectsPage() {
                   textShadow: "0 2px 16px rgba(0,0,0,0.4)",
                 }}
               >
-                PROJELER
+                {t("heading")}
               </h1>
               <p
                 style={{
@@ -101,7 +119,7 @@ export default function ProjectsPage() {
                   textTransform: "uppercase",
                 }}
               >
-                Seçilmiş Çalışmalar
+                {t("subtitle")}
               </p>
             </div>
             <div />
@@ -109,7 +127,6 @@ export default function ProjectsPage() {
         </div>
       </section>
 
-      {/* Galeri — IrreGallery ile aynı siyah gradyan zemin */}
       <div
         style={{
           background:
@@ -119,7 +136,6 @@ export default function ProjectsPage() {
         <ProjectsGallery />
         <FooterSection />
       </div>
-
     </main>
   );
 }

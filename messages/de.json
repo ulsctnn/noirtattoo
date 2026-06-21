@@ -1,0 +1,145 @@
+{
+  "nav": {
+    "home": "START",
+    "services": "LEISTUNGEN",
+    "about": "ÜBER MICH",
+    "projects": "ARBEITEN",
+    "contact": "KONTAKT +"
+  },
+  "footer": {
+    "stayConnected": "IN VERBINDUNG BLEIBEN.",
+    "bio": "Wir hinterlassen bleibende Spuren auf der Haut. Jede Linie ein Gefühl, jeder Schatten eine Geschichte. Wir sind für originelle, grenzenlose Tattoos da, die der Zeit trotzen.",
+    "contactLabel": "— Kontakt",
+    "copyright": "© 2026 Noir Tattoo. Alle Rechte vorbehalten.",
+    "navHome": "Start",
+    "navServices": "Leistungen",
+    "navAbout": "Über mich",
+    "navProjects": "Arbeiten",
+    "navContact": "Kontakt"
+  },
+  "hero": {
+    "subtitle": "Tattoo Artist • Antalya",
+    "cta": "TERMIN BUCHEN"
+  },
+  "home": {
+    "aboutTitle": "Eren Can Kaya — der Künstler, der Geschichten in die Haut schreibt.",
+    "aboutText": "Über 10 Jahre Erfahrung in japanischer Tätowierkunst, Black & Grey Realismus und individuellen Designs. Im Atelier in Antalya entstehen persönliche, zeitlose Arbeiten. Erfahren Sie mehr über meine Geschichte auf der Über-mich-Seite.",
+    "aboutButton": "Über mich"
+  },
+  "about": {
+    "label": "Über mich",
+    "heading1": "Technische",
+    "heading2": "Präzision,",
+    "typewriter": ["künstlerischer Ausdruck.", "originelles Design.", "zeitlose Spuren."],
+    "paragraphs": [
+      "Seit über 10 Jahren widme ich meine Karriere der Erstellung individueller Tattoo-Arbeiten, die technische Präzision mit künstlerischem Ausdruck verbinden.",
+      "Spezialisiert auf japanische Tätowierkunst, Black & Grey Realismus und individuelle Designs, strebe ich danach, zeitlose Tattoos zu schaffen, die sich der Geschichte und Anatomie jedes Kunden anpassen.",
+      "Durch Erfahrungen als Gastkünstler mit Kunden in der Türkei und Europa entwickle ich mein Handwerk kontinuierlich weiter und biete gleichzeitig ein professionelles, detailorientiertes Erlebnis.",
+      "Jedes Tattoo wird als einzigartige Zusammenarbeit betrachtet — mit dem Ziel, über Jahre hinweg schön zu altern und lebenslang Bedeutung zu tragen."
+    ],
+    "tags": ["Japanische Tätowierkunst", "Black & Grey Realismus", "Individuelles Design"]
+  },
+  "contact": {
+    "heading": "KONTAKT",
+    "headingCard": "KONTAKT AUFNEHMEN",
+    "nameLabel": "Vor- und Nachname",
+    "namePlaceholder": "Ihr Name",
+    "emailLabel": "E-Mail",
+    "emailPlaceholder": "beispiel@mail.com",
+    "phoneLabel": "Telefon",
+    "phonePlaceholder": "+90 5__ ___ __ __",
+    "messageLabel": "Nachricht",
+    "messagePlaceholder": "Beschreiben Sie Ihr Tattoo-Vorhaben...",
+    "photoLabel": "Referenzfoto",
+    "photoSelect": "Foto auswählen (optional)",
+    "photosSelected": "{count} Foto(s) ausgewählt",
+    "submit": "Senden",
+    "successTitle": "Nachricht gesendet.",
+    "successText": "Wir melden uns so schnell wie möglich bei Ihnen."
+  },
+  "services": {
+    "location": "Antalya • Konyaaltı",
+    "heading": "TATTOO-\nLEISTUNGEN",
+    "description": "Im Atelier in Antalya Konyaaltı steckt hinter jeder Linie eine Absicht. Über 10 Jahre Erfahrung mit Eren Can Kaya — grenzenlose Technik und in die Haut geritzte Geschichten.",
+    "faqTitle": "Häufig gestellte Fragen",
+    "ctaLocation": "Tattoo Studio Antalya Konyaaltı",
+    "ctaHeading": "Lassen Sie Ihre Vision Wirklichkeit werden",
+    "ctaText": "Kontaktieren Sie uns per WhatsApp, Instagram oder E-Mail. Erstberatung kostenlos.",
+    "ctaBook": "Termin buchen",
+    "ctaGallery": "Galerie ansehen",
+    "items": [
+      {
+        "slug": "japon-dovme",
+        "title": "Japanisches Tattoo (Irezumi)",
+        "tag": "Japanisches Tattoo Antalya • Irezumi • traditionelles japanisches Tattoo",
+        "icon": "鯉",
+        "description": "Eine moderne Interpretation traditioneller japanischer Tätowierkunst. Koi-Fische, Drachen, Hannya-Masken, Kirschblüten und beeindruckende Hokusai-Wellen. Jedes Design bringt die Tiefe der japanischen Ikonographie in unserem Konyaaltı-Atelier zum Leben. Spezialisten für großformatige Kompositionen, volle Ärmel und Rückenarbeiten."
+      },
+      {
+        "slug": "black-grey-realizm",
+        "title": "Black & Grey Realismus",
+        "tag": "Schwarz-Grau Tattoo Antalya • realistisches Tattoo • fotorealistisches Tattoo",
+        "icon": "◐",
+        "description": "Hochdetaillierte, realistische Arbeiten, die durch die Magie von Schwarz- und Grautönen entstehen. Porträts, Naturmotive, Tierdesigns und 3D-Effekt-Kompositionen. Fotoästhetik in die Haut eingeschrieben — jede Schattenschicht, jeder Tonübergang akribisch berechnet."
+      },
+      {
+        "slug": "fine-line",
+        "title": "Fine Line Tattoo",
+        "tag": "Fine Line Tattoo Antalya • Dünnlinien-Tattoo • minimalistisches Tattoo",
+        "icon": "—",
+        "description": "Präzise, elegant und zeitlos. Minimalistische Designs mit feinen Linien — Botanik-Motive, geometrische Formen und Typografie. Ideal für Ihr erstes Tattoo — klein aber bedeutungsvoll, schlicht aber kraftvoll. Besonders wirkungsvoll am Handgelenk, Hals, Schlüsselbein und den Rippen."
+      },
+      {
+        "slug": "dovme-kapatma",
+        "title": "Cover-Up Tattoo",
+        "tag": "Cover-Up Tattoo Antalya • Tattoo überdecken • altes Tattoo abdecken",
+        "icon": "↺",
+        "description": "Alte, verblasste oder bereute Tattoos in neue Kunstwerke verwandeln. Jedes Cover-Up ist ein eigenständiger Design-Prozess — wir decken es nicht nur ab, wir schreiben eine neue Geschichte. Vereinbaren Sie eine kostenlose Beratung in unserem Konyaaltı-Atelier."
+      },
+      {
+        "slug": "ozel-tasarim",
+        "title": "Individuelles Design Tattoo",
+        "tag": "individuelles Tattoo Antalya • maßgeschneidertes Tattoo • persönliches Tattoo",
+        "icon": "✦",
+        "description": "Einzigartig für Sie — einmalig auf der Welt. Wir gestalten gemeinsam Ihre Geschichte, Ihren Moment oder Ihr vorgestelltes Bild. Von der ersten Beratung bis zur Skizze, von der Skizze auf die Haut — wir begleiten Sie bei jedem Schritt. Umfassender, partizipativer Designprozess; das Endergebnis ist 100 % original."
+      },
+      {
+        "slug": "tribal-geometrik",
+        "title": "Tribal & Geometrisches Tattoo",
+        "tag": "Tribal Tattoo Antalya • geometrisches Tattoo • polynesisches Tattoo",
+        "icon": "△",
+        "description": "Polynesische, Maori- und zeitgenössische geometrische Motive. Kraftvolle Kompositionen und rhythmische Muster — fließende Arbeiten, die sich der Anatomie des Körpers anpassen. Bedeutungsvolle Tattoos angetrieben von der Intensität der schwarzen Tinte und der Kraft der Symmetrie."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Wie buche ich einen Tattoo-Termin?",
+        "a": "Sie können einen Termin per WhatsApp (+90 551 721 12 70), Instagram (@inkthevoid.tattoo) oder E-Mail (thevoidink@gmail.com) vereinbaren. Das Erstgespräch ist kostenlos."
+      },
+      {
+        "q": "Was kosten Tattoos in Konyaaltı?",
+        "a": "Tattoo-Preise variieren je nach Größe, Komplexität, Stil und Körperposition. Teilen Sie Ihre Design-Idee mit und wir bieten eine kostenlose Preisberatung an."
+      },
+      {
+        "q": "Ist ein Cover-Up Tattoo möglich?",
+        "a": "Ja. Professionelle Cover-Up-Arbeiten sind für alte, verblasste oder unerwünschte Tattoos erhältlich. Kontaktieren Sie uns für eine kostenlose Beratung."
+      },
+      {
+        "q": "Was empfehlen Sie für ein erstes Tattoo?",
+        "a": "Fine Line oder minimalistische Designs sind ein idealer Ausgangspunkt für ein erstes Tattoo. Während der Auswahl wird Führung geleistet, zusammen mit detaillierten Informationen zum Ablauf und zur Nachsorge."
+      },
+      {
+        "q": "Was sollte ich vor dem Tätowieren tun?",
+        "a": "Wir empfehlen, gut zu schlafen, viel Wasser zu trinken und satt zu erscheinen. Vermeiden Sie 24 Stunden vorher Alkohol und blutverdünnende Mittel."
+      },
+      {
+        "q": "Wie lange dauert die Heilung eines Tattoos?",
+        "a": "Die oberflächliche Heilung dauert in der Regel etwa 2–3 Wochen. Die Heilung des tiefen Gewebes kann 2–3 Monate dauern. Pflegeanweisungen werden nach Ihrem Termin detailliert erläutert."
+      }
+    ]
+  },
+  "projects": {
+    "heading": "ARBEITEN",
+    "subtitle": "Ausgewählte Projekte"
+  }
+}

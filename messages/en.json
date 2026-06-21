@@ -1,0 +1,145 @@
+{
+  "nav": {
+    "home": "HOME",
+    "services": "SERVICES",
+    "about": "ABOUT",
+    "projects": "WORKS",
+    "contact": "CONTACT +"
+  },
+  "footer": {
+    "stayConnected": "STAY CONNECTED.",
+    "bio": "We leave permanent marks on skin. Every line a feeling, every shadow a story. We are here for original, boundary-pushing tattoos that defy time.",
+    "contactLabel": "— Contact",
+    "copyright": "© 2026 Noir Tattoo. All rights reserved.",
+    "navHome": "Home",
+    "navServices": "Services",
+    "navAbout": "About",
+    "navProjects": "Works",
+    "navContact": "Contact"
+  },
+  "hero": {
+    "subtitle": "Tattoo Artist • Antalya",
+    "cta": "BOOK NOW"
+  },
+  "home": {
+    "aboutTitle": "Eren Can Kaya, the artist who writes stories on skin.",
+    "aboutText": "Over 10 years of experience in Japanese tattooing, Black & Grey realism, and custom designs. Creating timeless, personal work at the Antalya studio. Explore my story and approach on the About page.",
+    "aboutButton": "About"
+  },
+  "about": {
+    "label": "About",
+    "heading1": "Technical",
+    "heading2": "precision,",
+    "typewriter": ["artistic expression.", "original design.", "timeless marks."],
+    "paragraphs": [
+      "For over 10 years, I have dedicated my career to creating custom tattoo work that merges technical precision with artistic expression.",
+      "Specializing in Japanese tattooing, Black & Grey realism, and custom designs, I aim to create timeless tattoos that adapt to each client's story and anatomy.",
+      "Through guest artist experience working with clients across Turkey and Europe, I continue to evolve my craft while delivering a professional, detail-focused experience.",
+      "Every tattoo is treated as a unique collaboration — intended to age beautifully and carry meaning for a lifetime."
+    ],
+    "tags": ["Japanese Tattoo Art", "Black & Grey Realism", "Custom Design"]
+  },
+  "contact": {
+    "heading": "CONTACT",
+    "headingCard": "GET IN TOUCH",
+    "nameLabel": "Full Name",
+    "namePlaceholder": "Your name",
+    "emailLabel": "Email",
+    "emailPlaceholder": "example@mail.com",
+    "phoneLabel": "Phone",
+    "phonePlaceholder": "+90 5__ ___ __ __",
+    "messageLabel": "Message",
+    "messagePlaceholder": "Tell us about the tattoo you have in mind...",
+    "photoLabel": "Reference Photo",
+    "photoSelect": "Choose photo (optional)",
+    "photosSelected": "{count} photo(s) selected",
+    "submit": "Send",
+    "successTitle": "Message Sent.",
+    "successText": "We will get back to you as soon as possible."
+  },
+  "services": {
+    "location": "Antalya • Konyaaltı",
+    "heading": "TATTOO\nSERVICES",
+    "description": "Every line at the Antalya Konyaaltı studio has intention behind it. Over 10 years of experience with Eren Can Kaya — boundary-pushing technique and stories etched into skin.",
+    "faqTitle": "Frequently Asked Questions",
+    "ctaLocation": "Antalya Konyaaltı Tattoo Studio",
+    "ctaHeading": "Let's Bring Your Vision to Life",
+    "ctaText": "Reach out via WhatsApp, Instagram, or email. First consultation is free.",
+    "ctaBook": "Book Appointment",
+    "ctaGallery": "View Gallery",
+    "items": [
+      {
+        "slug": "japon-dovme",
+        "title": "Japanese Tattoo (Irezumi)",
+        "tag": "Japanese tattoo Antalya • irezumi • traditional Japanese tattoo",
+        "icon": "鯉",
+        "description": "A modern take on traditional Japanese tattooing. Koi fish, dragons, Hannya masks, cherry blossoms, and striking Hokusai waves. Every design brings the depth of Japanese iconography to life at our Konyaaltı studio. Specialists in large-format compositions, full sleeves, and back pieces."
+      },
+      {
+        "slug": "black-grey-realizm",
+        "title": "Black & Grey Realism",
+        "tag": "black and grey tattoo Antalya • realistic tattoo • photorealistic tattoo",
+        "icon": "◐",
+        "description": "Highly detailed realistic work created through the magic of black and grey tones. Portraits, nature motifs, animal designs, and 3D-effect compositions. Photo aesthetics etched into skin — every shadow layer and tone transition meticulously calculated."
+      },
+      {
+        "slug": "fine-line",
+        "title": "Fine Line Tattoo",
+        "tag": "fine line tattoo Antalya • thin line tattoo • minimalist tattoo",
+        "icon": "—",
+        "description": "Precise, elegant, and timeless. Minimalist designs created with fine lines — botanical motifs, geometric forms, and typography. Ideal for your first tattoo — small but meaningful, simple yet powerful. Particularly effective on the wrist, neck, collarbone, and ribcage."
+      },
+      {
+        "slug": "dovme-kapatma",
+        "title": "Cover Up Tattoo",
+        "tag": "cover up tattoo Antalya • tattoo cover up • old tattoo cover",
+        "icon": "↺",
+        "description": "Transforming old, faded, or regretted tattoos into new works of art. Every cover up is its own unique design process — we don't just cover it up, we write a new story. Book a free consultation at our Konyaaltı studio."
+      },
+      {
+        "slug": "ozel-tasarim",
+        "title": "Custom Design Tattoo",
+        "tag": "custom tattoo design Antalya • bespoke tattoo • personal tattoo",
+        "icon": "✦",
+        "description": "Completely unique to you — one of a kind in the world. We design your story, your moment, or your imagined visual together. From initial consultation to sketch, from sketch to skin — we are with you at every step. A comprehensive, collaborative design process; the final result is 100% original."
+      },
+      {
+        "slug": "tribal-geometrik",
+        "title": "Tribal & Geometric Tattoo",
+        "tag": "tribal tattoo Antalya • geometric tattoo • Polynesian tattoo",
+        "icon": "△",
+        "description": "Polynesian, Maori, and contemporary geometric motifs. Powerful compositions and rhythmic patterns — fluid work that flows with the body's anatomy. Meaningful tattoos powered by the intensity of black ink and the force of symmetry."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How do I book a tattoo appointment?",
+        "a": "You can book by reaching out via WhatsApp (+90 551 721 12 70), Instagram (@inkthevoid.tattoo), or email (thevoidink@gmail.com). The first consultation is free."
+      },
+      {
+        "q": "How much do tattoos cost in Konyaaltı?",
+        "a": "Tattoo prices vary depending on size, complexity, style, and body placement. Share your design idea and we will provide a free price consultation."
+      },
+      {
+        "q": "Is a cover up tattoo possible?",
+        "a": "Yes. Professional cover up work is available for old, faded, or unwanted tattoos. Contact us for a free consultation."
+      },
+      {
+        "q": "What do you recommend for a first tattoo?",
+        "a": "Fine line or minimal designs are an ideal starting point for a first tattoo. Guidance is provided during the selection process, along with detailed information on the procedure and aftercare."
+      },
+      {
+        "q": "What should I do before getting a tattoo?",
+        "a": "We recommend getting a good night's sleep, drinking plenty of water, and arriving on a full stomach. Avoid alcohol and blood thinners for 24 hours beforehand."
+      },
+      {
+        "q": "How long does tattoo healing take?",
+        "a": "Surface healing typically completes in about 2–3 weeks. Deep tissue healing can take 2–3 months. Aftercare instructions are provided in detail after your appointment."
+      }
+    ]
+  },
+  "projects": {
+    "heading": "WORKS",
+    "subtitle": "Selected Projects"
+  }
+}

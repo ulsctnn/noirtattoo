@@ -1,0 +1,145 @@
+{
+  "nav": {
+    "home": "ANASAYFA",
+    "services": "HİZMETLER",
+    "about": "HAKKIMDA",
+    "projects": "PROJELER",
+    "contact": "İLETİŞİM +"
+  },
+  "footer": {
+    "stayConnected": "BAĞLANTIDA KAL.",
+    "bio": "Deri üzerine kalıcı izler bırakıyoruz. Her çizgi bir his, her gölge bir hikaye. Özgün ve sınırları zorlayan, zamana meydan okuyan dövmeler için buradayız.",
+    "contactLabel": "— İletişim",
+    "copyright": "© 2026 Noir Tattoo. Tüm hakları saklıdır.",
+    "navHome": "Anasayfa",
+    "navServices": "Hizmetler",
+    "navAbout": "Hakkımda",
+    "navProjects": "Projeler",
+    "navContact": "İletişim"
+  },
+  "hero": {
+    "subtitle": "Tattoo Artist • Antalya",
+    "cta": "RANDEVU AL"
+  },
+  "home": {
+    "aboutTitle": "Eren Can Kaya, deriye hikâye işleyen sanatçı.",
+    "aboutText": "10 yılı aşkın deneyimle Japon dövme sanatı, Black & Grey realizm ve özel tasarım dövmeler. Antalya'daki atölyede kişiye özel, zamansız işler üretiyorum. Hikâyemi ve çalışma yaklaşımımı keşfetmek için Hakkımda sayfasına göz atın.",
+    "aboutButton": "Hakkımda"
+  },
+  "about": {
+    "label": "Hakkımda",
+    "heading1": "Teknik",
+    "heading2": "hassasiyet,",
+    "typewriter": ["sanatsal ifade.", "özgün tasarım.", "zamansız izler."],
+    "paragraphs": [
+      "10 yılı aşkın süredir kariyerimi, teknik hassasiyeti sanatsal ifadeyle birleştiren kişiye özel dövme çalışmaları üretmeye adadım.",
+      "Japon dövme sanatı, Black & Grey realizm ve özel tasarım dövmeler üzerine uzmanlaşarak, her müşterinin hikayesine ve anatomisine uyum sağlayan zamansız dövmeler yaratmayı hedefliyorum.",
+      "Türkiye ve Avrupa'da farklı müşterilerle guest artist olarak çalışma deneyimim sayesinde, sanatımı sürekli geliştirirken profesyonel ve detay odaklı bir deneyim sunmaya devam ediyorum.",
+      "Her dövme, benzersiz bir iş birliği olarak ele alınır; yıllar içinde güzel yaşlanması ve ömür boyu anlamını koruması amaçlanır."
+    ],
+    "tags": ["Japon Dövme Sanatı", "Black & Grey Realizm", "Özel Tasarım"]
+  },
+  "contact": {
+    "heading": "İLETİŞİM",
+    "headingCard": "İLETİŞİME GEÇ",
+    "nameLabel": "Ad Soyad",
+    "namePlaceholder": "İsminiz",
+    "emailLabel": "E-posta",
+    "emailPlaceholder": "ornek@mail.com",
+    "phoneLabel": "Telefon",
+    "phonePlaceholder": "0 5__ ___ __ __",
+    "messageLabel": "Mesajınız",
+    "messagePlaceholder": "Aklınızdaki dövme fikrini anlatın...",
+    "photoLabel": "Referans Fotoğraf",
+    "photoSelect": "Fotoğraf seç (isteğe bağlı)",
+    "photosSelected": "{count} fotoğraf seçildi",
+    "submit": "Gönder",
+    "successTitle": "Mesajınız Gönderildi.",
+    "successText": "En kısa sürede size geri döneceğiz."
+  },
+  "services": {
+    "location": "Antalya • Konyaaltı",
+    "heading": "DÖVME\nHİZMETLERİ",
+    "description": "Antalya Konyaaltı atölyesinde her çizginin arkasında bir niyet var. Eren Can Kaya ile 10 yılı aşkın deneyim, sınırları zorlayan teknik ve deriye işlenen hikâyeler.",
+    "faqTitle": "Sık Sorulan Sorular",
+    "ctaLocation": "Antalya Konyaaltı Dövme Stüdyosu",
+    "ctaHeading": "Fikrinizi Gerçeğe Dönüştürelim",
+    "ctaText": "WhatsApp, Instagram veya e-posta ile iletişime geçin. İlk danışma ücretsizdir.",
+    "ctaBook": "Randevu Al",
+    "ctaGallery": "Galeriyi Gör",
+    "items": [
+      {
+        "slug": "japon-dovme",
+        "title": "Japon Dövme (Irezumi)",
+        "tag": "Japon dövme Antalya • irezumi • geleneksel Japon tattoo",
+        "icon": "鯉",
+        "description": "Geleneksel Japon dövme sanatının modern yorumu. Koi balıkları, ejderhalar, Hannya maskeleri, kiraz çiçekleri ve çarpıcı Hokusai dalgaları. Her tasarım, Japon ikonografisinin derinliğini Konyaaltı atölyemizde hayata geçiriyor. Büyük format kompozisyonlar, tam kol (sleeve) ve sırt çalışmalarında uzmanız."
+      },
+      {
+        "slug": "black-grey-realizm",
+        "title": "Black & Grey Realizm",
+        "tag": "black and grey dövme Antalya • realistik dövme • gerçekçi tattoo",
+        "icon": "◐",
+        "description": "Siyah ve gri tonlarının büyüsüyle yaratılan yüksek detaylı gerçekçi çalışmalar. Portreler, doğa motifleri, hayvan tasarımları ve 3D etkili kompozisyonlar. Deriye işlenmiş fotoğraf estetiği. Her gölge katmanı, her ton geçişi titizlikle hesaplanır."
+      },
+      {
+        "slug": "fine-line",
+        "title": "Fine Line Dövme",
+        "tag": "fine line dövme Antalya • ince çizgi dövme • minimalist tattoo",
+        "icon": "—",
+        "description": "Hassas, zarif ve zamansız. İnce çizgilerle oluşturulan minimalist tasarımlar, botanik motifler, geometrik formlar ve tipografi. İlk dövmeniz için ideal — küçük ama anlamlı, sade ama güçlü çalışmalar. Bilek, boyun, köprücük kemiği ve kaburgada özellikle etkili."
+      },
+      {
+        "slug": "dovme-kapatma",
+        "title": "Dövme Kapatma (Cover Up)",
+        "tag": "dövme kapatma Antalya • cover up tattoo • eski dövme kapatma",
+        "icon": "↺",
+        "description": "Eski, soluk veya pişmanlık duyduğunuz dövmeleri yeni bir sanat eserine dönüştürüyoruz. Her cover up, başlı başına özgün bir tasarım sürecidir; sadece üstünü kapatmıyoruz, yeni bir hikâye yazıyoruz. Konyaaltı atölyemizde ücretsiz danışma randevusu alın."
+      },
+      {
+        "slug": "ozel-tasarim",
+        "title": "Özel Tasarım Dövme",
+        "tag": "özel tasarım dövme Antalya • custom tattoo • kişisel dövme",
+        "icon": "✦",
+        "description": "Tamamen size özel, dünyada tek. Hikâyenizi, anınızı veya hayal ettiğiniz görseli birlikte tasarlıyoruz. Ön görüşmeden eskize, eskizden deriye — sürecin her adımında yanınızdayız. Tasarım süreci kapsamlı ve katılımcı; nihai sonuç %100 özgün."
+      },
+      {
+        "slug": "tribal-geometrik",
+        "title": "Tribal & Geometrik Dövme",
+        "tag": "tribal dövme Antalya • geometrik dövme • Polinezya tattoo",
+        "icon": "△",
+        "description": "Polinezya, Maori ve çağdaş geometrik motifler. Güçlü kompozisyonlar ve ritimsel desenler, vücudun anatomisine uyumlu akışkan çalışmalar. Siyah mürekkebin yoğunluğu ve simetrinin gücüyle anlam yüklü dövmeler."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Dövme randevusu nasıl alınır?",
+        "a": "WhatsApp (+90 551 721 12 70), Instagram (@inkthevoid.tattoo) veya e-posta (thevoidink@gmail.com) üzerinden iletişime geçerek randevu alabilirsiniz. İlk görüşme ücretsizdir."
+      },
+      {
+        "q": "Konyaaltı dövme fiyatları ne kadar?",
+        "a": "Dövme fiyatları boyuta, karmaşıklığa, stile ve vücut bölgesine göre değişir. Tasarımınızı paylaşmanız halinde ücretsiz fiyat danışmanlığı yapılmaktadır."
+      },
+      {
+        "q": "Dövme kapatma (cover up) mümkün mü?",
+        "a": "Evet. Eski, soluk veya istenmeyen dövmeler üzerine profesyonel cover up çalışması yapılmaktadır. Ücretsiz danışma için iletişime geçin."
+      },
+      {
+        "q": "İlk dövme için ne önerirsiniz?",
+        "a": "İlk dövme için fine line veya minimal tasarımlar ideal başlangıçtır. Seçim sürecinde yönlendirme yapılmakta, prosedür ve bakım konusunda detaylı bilgi verilmektedir."
+      },
+      {
+        "q": "Dövmeden önce ne yapmalıyım?",
+        "a": "İyi uyumanız, bol su içmeniz ve tok karnına gelmenizi öneririz. Alkol ve kan sulandırıcıları 24 saat öncesinden bırakmanız gerekmektedir."
+      },
+      {
+        "q": "Dövme iyileşme süresi ne kadar?",
+        "a": "Yüzeysel iyileşme ortalama 2–3 haftada tamamlanır. Derin doku iyileşmesi 2–3 ay sürebilir. Bakım talimatları randevu sonrasında detaylı olarak aktarılır."
+      }
+    ]
+  },
+  "projects": {
+    "heading": "PROJELER",
+    "subtitle": "Seçilmiş Çalışmalar"
+  }
+}

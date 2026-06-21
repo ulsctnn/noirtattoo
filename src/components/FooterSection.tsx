@@ -1,12 +1,7 @@
 "use client";
 
-const navLinks = [
-  { label: "Anasayfa", href: "/" },
-  { label: "Hizmetler", href: "/hizmetler" },
-  { label: "Hakkımda", href: "/about" },
-  { label: "Projeler", href: "/projects" },
-  { label: "İletişim", href: "/contact" },
-];
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 
 const contactButtons = [
   {
@@ -43,6 +38,16 @@ const contactButtons = [
 ];
 
 export default function FooterSection() {
+  const t = useTranslations("footer");
+
+  const navLinks = [
+    { label: t("navHome"), href: "/" as const },
+    { label: t("navServices"), href: "/hizmetler" as const },
+    { label: t("navAbout"), href: "/about" as const },
+    { label: t("navProjects"), href: "/projects" as const },
+    { label: t("navContact"), href: "/contact" as const },
+  ];
+
   return (
     <footer
       className="footer-wrapper"
@@ -62,7 +67,6 @@ export default function FooterSection() {
           justifyContent: "space-between",
         }}
       >
-        {/* Üst alan */}
         <div
           className="footer-grid"
           style={{
@@ -83,7 +87,7 @@ export default function FooterSection() {
                 textTransform: "uppercase",
               }}
             >
-              BAĞLANTIDA KAL.
+              {t("stayConnected")}
             </p>
             <h3
               style={{
@@ -107,9 +111,7 @@ export default function FooterSection() {
                 margin: "0 0 16px",
               }}
             >
-              Deri üzerine kalıcı izler bırakıyoruz. Her çizgi bir his,
-              her gölge bir hikaye. Özgün ve sınırları zorlayan,
-              zamana meydan okuyan dövmeler için buradayız.
+              {t("bio")}
             </p>
             <address
               style={{
@@ -130,8 +132,8 @@ export default function FooterSection() {
           {/* Orta: navigasyon */}
           <div className="footer-nav-col" style={{ paddingTop: "15px", paddingLeft: "80px" }}>
             {navLinks.map((link) => (
-              <a
-                key={link.label}
+              <Link
+                key={link.href}
                 href={link.href}
                 style={{
                   display: "flex",
@@ -146,7 +148,7 @@ export default function FooterSection() {
                 }}
               >
                 <span>{link.label}</span>
-              </a>
+              </Link>
             ))}
           </div>
 
@@ -162,7 +164,7 @@ export default function FooterSection() {
                 textTransform: "uppercase",
               }}
             >
-              — İletişim
+              {t("contactLabel")}
             </p>
             <div style={{ display: "inline-flex", flexDirection: "column", gap: "8px" }}>
               {contactButtons.map((btn) => (
@@ -191,7 +193,6 @@ export default function FooterSection() {
                     overflow: "hidden",
                   }}
                 >
-                  {/* sol accent çizgisi */}
                   <span
                     style={{
                       position: "absolute",
@@ -254,7 +255,7 @@ export default function FooterSection() {
               textAlign: "center",
             }}
           >
-            © 2026 Noir Tattoo. Tüm hakları saklıdır.
+            {t("copyright")}
           </p>
         </div>
       </div>

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import ContactDetails from "./ContactDetails";
+import { useTranslations } from "next-intl";
 
 /**
  * Galeri/gooey yazı ile footer arasında oturan iletişim kartı.
@@ -9,6 +10,7 @@ import ContactDetails from "./ContactDetails";
  * sağ kolonda "İLETİŞİM" başlığı + ContactDetails (form + harita).
  */
 export default function ContactGlassCard() {
+  const t = useTranslations("contact");
   return (
     <div style={{ width: "100%", padding: "0 8px 8px", marginBottom: "clamp(24px, 4vw, 56px)" }}>
       <div
@@ -71,7 +73,7 @@ export default function ContactGlassCard() {
                 textShadow: "0 0 40px rgba(0,0,0,0.45), 0 0 80px rgba(0,0,0,0.25), 0 2px 12px rgba(0,0,0,0.35)",
               }}
             >
-              İLETİŞİME GEÇ
+              {t("headingCard")}
             </h2>
             <ContactDetails showMap={false} showContactItems={false} />
           </div>

@@ -3,15 +3,7 @@
 import { motion } from "framer-motion";
 import { CSSProperties } from "react";
 import { Typewriter } from "@/components/ui/typewriter-text";
-
-const paragraphs = [
-  "10 yılı aşkın süredir kariyerimi, teknik hassasiyeti sanatsal ifadeyle birleştiren kişiye özel dövme çalışmaları üretmeye adadım.",
-  "Japon dövme sanatı, Black & Grey realizm ve özel tasarım dövmeler üzerine uzmanlaşarak, her müşterinin hikayesine ve anatomisine uyum sağlayan zamansız dövmeler yaratmayı hedefliyorum.",
-  "Türkiye ve Avrupa'da farklı müşterilerle guest artist olarak çalışma deneyimim sayesinde, sanatımı sürekli geliştirirken profesyonel ve detay odaklı bir deneyim sunmaya devam ediyorum.",
-  "Her dövme, benzersiz bir iş birliği olarak ele alınır; yıllar içinde güzel yaşlanması ve ömür boyu anlamını koruması amaçlanır.",
-];
-
-const tags = ["Japon Dövme Sanatı", "Black & Grey Realizm", "Özel Tasarım"];
+import { useTranslations } from "next-intl";
 
 const labelStyle: CSSProperties = {
   fontSize: "11px",
@@ -23,6 +15,11 @@ const labelStyle: CSSProperties = {
 };
 
 export default function AboutBio() {
+  const t = useTranslations("about");
+  const paragraphs = t.raw("paragraphs") as string[];
+  const tags = t.raw("tags") as string[];
+  const typewriterTexts = t.raw("typewriter") as string[];
+
   return (
     <section style={{ width: "100%", background: "#ffffff", padding: "clamp(64px, 9vw, 140px) 8px" }}>
       <div
@@ -44,7 +41,7 @@ export default function AboutBio() {
           viewport={{ once: true, amount: 0.1 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         >
-          <p style={labelStyle}>Hakkımda</p>
+          <p style={labelStyle}>{t("label")}</p>
           <h2
             style={{
               fontSize: "clamp(30px, 4vw, 56px)",
@@ -56,13 +53,13 @@ export default function AboutBio() {
               margin: 0,
             }}
           >
-            Teknik
+            {t("heading1")}
             <br />
-            hassasiyet,
+            {t("heading2")}
             <br />
             <span style={{ color: "rgba(120,160,0,0.95)" }}>
               <Typewriter
-                text={["sanatsal ifade.", "özgün tasarım.", "zamansız izler."]}
+                text={typewriterTexts}
                 speed={75}
                 cursor="|"
                 loop={true}

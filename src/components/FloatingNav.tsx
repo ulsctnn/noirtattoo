@@ -1,14 +1,15 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
+import { useTranslations, useLocale } from "next-intl";
+import { Link, usePathname, useRouter } from "@/i18n/navigation";
+import { routing } from "@/i18n/routing";
 
-const navLinks = [
-  { label: "ANASAYFA", href: "/" },
-  { label: "HİZMETLER", href: "/hizmetler" },
-  { label: "HAKKIMDA", href: "/about" },
-  { label: "PROJELER", href: "/projects" },
-];
+const localeLabels: Record<string, string> = {
+  tr: "TR",
+  en: "EN",
+  de: "DE",
+};
 
 function GlassFilter() {
   return (
@@ -50,6 +51,16 @@ function GlassFilter() {
 }
 
 export default function FloatingNav() {
+  const t = useTranslations("nav");
+  const locale = useLocale();
+
+  const navLinks = [
+    { label: t("home"), href: "/" as const },
+    { label: t("services"), href: "/hizmetler" as const },
+    { label: t("about"), href: "/about" as const },
+    { label: t("projects"), href: "/projects" as const },
+  ];
+
   return (
     <>
       <GlassFilter />
@@ -67,7 +78,6 @@ export default function FloatingNav() {
           borderRadius: "100px",
           padding: "6px",
           maxWidth: "calc(100vw - 12px)",
-          /* Liquid glass base */
           background: "rgba(255,255,255,0.18)",
           backdropFilter: "blur(24px) saturate(180%)",
           WebkitBackdropFilter: "blur(24px) saturate(180%)",
@@ -99,7 +109,7 @@ export default function FloatingNav() {
 
         {/* Nav links */}
         {navLinks.map((link) => (
-          <NavItem key={link.label} href={link.href} label={link.label} />
+          <NavItem key={link.href} href={link.href} label={link.label} />
         ))}
 
         {/* Divider */}
@@ -115,8 +125,24 @@ export default function FloatingNav() {
           }}
         />
 
-        {/* Contact button — inner liquid glass pill */}
-        <ContactButton />
+        {/* Language switcher */}
+        <LocaleSwitcher currentLocale={locale} />
+
+        {/* Divider */}
+        <div
+          style={{
+            width: "1px",
+            height: "20px",
+            background: "rgba(0,0,0,0.12)",
+            flexShrink: 0,
+            margin: "0 2px",
+            position: "relative",
+            zIndex: 1,
+          }}
+        />
+
+        {/* Contact button */}
+        <ContactButton label={t("contact")} />
       </nav>
     </>
   );
@@ -126,7 +152,7 @@ function NavItem({ href, label }: { href: string; label: string }) {
   const [hover, setHover] = useState(false);
   return (
     <Link
-      href={href}
+      href={href as "/"}
       className="nav-item"
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
@@ -156,7 +182,68 @@ function NavItem({ href, label }: { href: string; label: string }) {
   );
 }
 
-function ContactButton() {
+function LocaleSwitcher({ currentLocale }: { currentLocale: string }) {
+  const pathname = usePathname();
+  const router = useRouter();
+
+  const otherLocales = routing.locales.filter((l) => l !== currentLocale);
+
+  return (
+    <div
+      style={{
+        position: "relative",
+        zIndex: 1,
+        display: "flex",
+        alignItems: "center",
+        gap: "2px",
+      }}
+    >
+      {otherLocales.map((loc) => (
+        <button
+          key={loc}
+          onClick={() => router.replace(pathname, { locale: loc })}
+          style={{
+            fontSize: "clamp(8px, 2vw, 10px)",
+            fontFamily: "var(--font-kode), monospace",
+            fontWeight: 600,
+            color: "rgba(0,0,0,0.45)",
+            background: "transparent",
+            border: "none",
+            cursor: "pointer",
+            padding: "6px clamp(4px, 1.5vw, 10px)",
+            borderRadius: "100px",
+            letterSpacing: "0.08em",
+            transition: "color 0.2s ease, background 0.2s ease",
+          }}
+          onMouseEnter={(e) => {
+            (e.currentTarget as HTMLButtonElement).style.color = "#000000";
+            (e.currentTarget as HTMLButtonElement).style.background = "rgba(0,0,0,0.06)";
+          }}
+          onMouseLeave={(e) => {
+            (e.currentTarget as HTMLButtonElement).style.color = "rgba(0,0,0,0.45)";
+            (e.currentTarget as HTMLButtonElement).style.background = "transparent";
+          }}
+        >
+          {localeLabels[loc]}
+        </button>
+      ))}
+      <span
+        style={{
+          fontSize: "clamp(8px, 2vw, 10px)",
+          fontFamily: "var(--font-kode), monospace",
+          fontWeight: 700,
+          color: "#000000",
+          padding: "6px clamp(4px, 1.5vw, 10px)",
+          letterSpacing: "0.08em",
+        }}
+      >
+        {localeLabels[currentLocale]}
+      </span>
+    </div>
+  );
+}
+
+function ContactButton({ label }: { label: string }) {
   const [hover, setHover] = useState(false);
   return (
     <Link
@@ -200,7 +287,6 @@ function ContactButton() {
           transition: "background 0.25s ease",
         }}
       />
-      {/* Liquid distortion on button */}
       <div
         aria-hidden="true"
         style={{
@@ -213,7 +299,6 @@ function ContactButton() {
           pointerEvents: "none",
         }}
       />
-      {/* Glass rim shadow */}
       <div
         aria-hidden="true"
         style={{
@@ -253,7 +338,7 @@ function ContactButton() {
           transition: "color 0.2s ease",
         }}
       >
-        İLETİŞİM +
+        {label}
       </span>
     </Link>
   );

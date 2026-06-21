@@ -1,9 +1,10 @@
 import type { NextConfig } from "next";
+import createNextIntlPlugin from "next-intl/plugin";
+
+const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 const nextConfig: NextConfig = {
-  // Telefondan LAN IP ile dev server'a girince Next, farkli origin'den gelen
-  // /_next/* isteklerini engelliyordu (beyaz ekran). Bu IP'lere izin ver.
   allowedDevOrigins: ["192.168.1.4", "localhost"],
 };
 
-export default nextConfig;
+export default withNextIntl(nextConfig);

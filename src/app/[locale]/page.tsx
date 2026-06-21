@@ -5,16 +5,16 @@ import IrreGallery from "@/components/sections/IrreGallery";
 import FooterSection from "@/components/FooterSection";
 import { GooeyText } from "@/components/ui/gooey-text-morphing";
 import ContactGlassCard from "@/components/sections/ContactGlassCard";
+import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 
-export default function Home() {
+export default async function Home() {
+  const t = await getTranslations("home");
+
   return (
     <main style={{ background: "#000000" }}>
       <HeroSection />
 
-      {/* One continuous backdrop behind logos → gallery → footer.
-          The sections themselves are transparent, so this single gradient
-          drives every gutter — white into black around the gallery and back
-          to white at the footer, with no per-section seams. */}
       <div
         style={{
           background:
@@ -24,9 +24,8 @@ export default function Home() {
         <LogoMarquee />
         <IrreGallery />
 
-        {/* Hakkımda kartı — about sayfasına gider */}
         <div style={{ width: "100%", padding: "0 8px 8px" }}>
-          <a
+          <Link
             href="/about"
             className="section-card home-about-card"
             style={{
@@ -38,7 +37,6 @@ export default function Home() {
               textDecoration: "none",
             }}
           >
-            {/* Background — getintouch.png */}
             <Image
               src="/images/home_hakkimda.png"
               alt=""
@@ -48,7 +46,6 @@ export default function Home() {
               className="home-about-img"
               style={{ objectFit: "cover", objectPosition: "center 25%", zIndex: 0 }}
             />
-            {/* Okunabilirlik için karartma */}
             <div
               style={{
                 position: "absolute",
@@ -59,9 +56,7 @@ export default function Home() {
               }}
             />
 
-            {/* İçerik — sağ bölgede, serbest hizalı */}
             <div className="home-about-inner" style={{ position: "relative", zIndex: 2, display: "flex", flexDirection: "column", alignItems: "flex-start", maxWidth: "560px", marginLeft: "auto" }}>
-              {/* Açıklama metni — liquid glass panel */}
               <div
                 className="home-about-panel"
                 style={{
@@ -88,7 +83,7 @@ export default function Home() {
                     letterSpacing: "-0.01em",
                   }}
                 >
-                  Eren Can Kaya, deriye hikâye işleyen sanatçı.
+                  {t("aboutTitle")}
                 </p>
                 <p
                   style={{
@@ -98,23 +93,19 @@ export default function Home() {
                     color: "rgba(255,255,255,0.8)",
                   }}
                 >
-                  10 yılı aşkın deneyimle Japon dövme sanatı, Black &amp; Grey
-                  realizm ve özel tasarım dövmeler. Antalya&apos;daki atölyede
-                  kişiye özel, zamansız işler üretiyorum. Hikâyemi ve çalışma
-                  yaklaşımımı keşfetmek için Hakkımda sayfasına göz atın.
+                  {t("aboutText")}
                 </p>
                 <span className="artwork-cta" style={{ alignSelf: "center", margin: "32px 0 0", transform: "none" }}>
-                  <span>Hakkımda</span>
+                  <span>{t("aboutButton")}</span>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M5 12h14M12 5l7 7-7 7"/>
                   </svg>
                 </span>
               </div>
             </div>
-          </a>
+          </Link>
         </div>
 
-        {/* Gooey morphing yazı — galeri kartı ile footer arası */}
         <div
           style={{
             width: "100%",
@@ -133,12 +124,10 @@ export default function Home() {
           />
         </div>
 
-        {/* İletişim kartı — getintouch.png + Liquid Glass form */}
         <ContactGlassCard />
 
         <FooterSection />
       </div>
-
     </main>
   );
 }

@@ -2,8 +2,10 @@
 
 import { useEffect, useRef } from "react";
 import { LiquidStarButton } from "@/components/ui/liquid-star-button";
+import { useTranslations } from "next-intl";
 
 export default function HeroSection() {
+  const t = useTranslations("hero");
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -126,7 +128,7 @@ export default function HeroSection() {
                 textShadow: "0 0 20px rgba(204,255,0,0.4)",
               }}
             >
-              Tattoo Artist • Antalya
+              {t("subtitle")}
             </p>
           </div>
 
@@ -145,7 +147,7 @@ export default function HeroSection() {
           }}
         >
           <LiquidStarButton href="/contact" duration={3} ringWidth={2} lightColor="#ffffff">
-            RANDEVU AL
+            {t("cta")}
           </LiquidStarButton>
         </div>
       </div>

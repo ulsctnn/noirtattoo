@@ -2,24 +2,46 @@ import type { Metadata } from "next";
 import FooterSection from "@/components/FooterSection";
 import ContactDetails from "@/components/sections/ContactDetails";
 import Image from "next/image";
+import { getTranslations, getLocale } from "next-intl/server";
 
-export const metadata: Metadata = {
-  title: "Randevu & İletişim | Noir Tattoo Konyaaltı Antalya",
-  description:
-    "Noir Tattoo Konyaaltı Antalya ile iletişime geçin. WhatsApp, Instagram, e-posta ile dövme randevusu alın. Telefon: 0551 721 12 70. Aklınızdaki tasarımı gerçeğe dönüştürelim.",
-  alternates: { canonical: "/contact" },
-  keywords: [
-    "Noir Tattoo iletişim", "Antalya dövme randevu", "Konyaaltı dövme randevu",
-    "dövme randevusu Antalya", "Noir Tattoo telefon", "dövme stüdyosu Konyaaltı",
-  ],
-  openGraph: {
-    title: "Randevu & İletişim | Noir Tattoo Konyaaltı Antalya",
-    description: "Antalya Konyaaltı dövme stüdyosu Noir Tattoo ile iletişime geçin. WhatsApp, Instagram veya e-posta ile randevu alın.",
-    url: "/contact",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://noirtattoo.com";
+  const prefix = locale === "tr" ? "" : `/${locale}`;
 
-export default function ContactPage() {
+  const titles: Record<string, string> = {
+    tr: "Randevu & İletişim | Noir Tattoo Konyaaltı Antalya",
+    en: "Book & Contact | Noir Tattoo Konyaaltı Antalya",
+    de: "Termin & Kontakt | Noir Tattoo Konyaaltı Antalya",
+  };
+  const descriptions: Record<string, string> = {
+    tr: "Noir Tattoo Konyaaltı Antalya ile iletişime geçin. WhatsApp, Instagram, e-posta ile dövme randevusu alın.",
+    en: "Get in touch with Noir Tattoo Konyaaltı Antalya. Book your tattoo appointment via WhatsApp, Instagram, or email.",
+    de: "Kontaktieren Sie Noir Tattoo Konyaaltı Antalya. Buchen Sie Ihren Tattoo-Termin per WhatsApp, Instagram oder E-Mail.",
+  };
+
+  return {
+    title: titles[locale] || titles.tr,
+    description: descriptions[locale] || descriptions.tr,
+    alternates: {
+      canonical: `${prefix}/contact`,
+      languages: {
+        tr: "/contact",
+        en: "/en/contact",
+        de: "/de/contact",
+      },
+    },
+    openGraph: {
+      title: titles[locale] || titles.tr,
+      description: descriptions[locale] || descriptions.tr,
+      url: `${SITE_URL}${prefix}/contact`,
+    },
+  };
+}
+
+export default async function ContactPage() {
+  const t = await getTranslations("contact");
+
   return (
     <main style={{ background: "#ffffff" }}>
       <section style={{ width: "100%", padding: "84px 8px 32px", background: "#ffffff" }}>
@@ -32,11 +54,10 @@ export default function ContactPage() {
             background: "#ededed",
           }}
         >
-          <Image src="/images/contact.png" alt="Noir Tattoo iletişim — Antalya dövme stüdyosu" fill priority
+          <Image src="/images/contact.png" alt="Noir Tattoo contact — Antalya tattoo studio" fill priority
             className="contact-page-img"
             style={{ objectFit: "cover", objectPosition: "center 30%", transform: "translateX(-5%)" }} />
 
-          {/* Sag tarafi acan yumusak fade — panel bu acik zeminin uzerinde durur */}
           <div
             className="contact-page-fade"
             style={{
@@ -50,7 +71,6 @@ export default function ContactPage() {
             }}
           />
 
-          {/* Icerik: sag kolonda baslik + iletisim + form + harita */}
           <div
             className="contact-page-grid"
             style={{
@@ -83,7 +103,7 @@ export default function ContactPage() {
                   textShadow: "0 0 40px rgba(0,0,0,0.45), 0 0 80px rgba(0,0,0,0.25), 0 2px 12px rgba(0,0,0,0.35)",
                 }}
               >
-                İLETİŞİM
+                {t("heading")}
               </h1>
               <ContactDetails />
             </div>
