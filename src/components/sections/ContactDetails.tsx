@@ -13,21 +13,20 @@ const contactItems = [
 ];
 
 const countryCodes = [
-  { code: "+90", flag: "🇹🇷", name: "TR" },
-  { code: "+49", flag: "🇩🇪", name: "DE" },
-  { code: "+43", flag: "🇦🇹", name: "AT" },
-  { code: "+41", flag: "🇨🇭", name: "CH" },
-  { code: "+31", flag: "🇳🇱", name: "NL" },
-  { code: "+32", flag: "🇧🇪", name: "BE" },
-  { code: "+44", flag: "🇬🇧", name: "GB" },
-  { code: "+33", flag: "🇫🇷", name: "FR" },
-  { code: "+39", flag: "🇮🇹", name: "IT" },
-  { code: "+34", flag: "🇪🇸", name: "ES" },
-  { code: "+31", flag: "🇳🇱", name: "NL" },
-  { code: "+1",  flag: "🇺🇸", name: "US" },
-  { code: "+61", flag: "🇦🇺", name: "AU" },
+  { code: "+90",  flag: "🇹🇷", name: "TR" },
+  { code: "+49",  flag: "🇩🇪", name: "DE" },
+  { code: "+43",  flag: "🇦🇹", name: "AT" },
+  { code: "+41",  flag: "🇨🇭", name: "CH" },
+  { code: "+31",  flag: "🇳🇱", name: "NL" },
+  { code: "+32",  flag: "🇧🇪", name: "BE" },
+  { code: "+44",  flag: "🇬🇧", name: "GB" },
+  { code: "+33",  flag: "🇫🇷", name: "FR" },
+  { code: "+39",  flag: "🇮🇹", name: "IT" },
+  { code: "+34",  flag: "🇪🇸", name: "ES" },
+  { code: "+1",   flag: "🇺🇸", name: "US" },
+  { code: "+61",  flag: "🇦🇺", name: "AU" },
   { code: "+971", flag: "🇦🇪", name: "AE" },
-  { code: "+7",  flag: "🇷🇺", name: "RU" },
+  { code: "+7",   flag: "🇷🇺", name: "RU" },
 ];
 
 const labelStyle: CSSProperties = {
