@@ -4,15 +4,12 @@ import { NextRequest, NextResponse } from "next/server";
 const resend = new Resend(process.env.RESEND_API_KEY);
 const TO_EMAIL = process.env.CONTACT_EMAIL_TO || "thevoidink@gmail.com";
 
-// basit rate limit: IP başına 60 saniyede 1 istek
 const rateMap = new Map<string, number>();
 
 export async function POST(req: NextRequest) {
-  // rate limit
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0] ?? "unknown";
   const now = Date.now();
-  const last = rateMap.get(ip) ?? 0;
-  if (now - last < 60_000) {
+  if (now - (rateMap.get(ip) ?? 0) < 60_000) {
     return NextResponse.json({ error: "Çok fazla istek. 1 dakika bekleyin." }, { status: 429 });
   }
   rateMap.set(ip, now);
@@ -29,19 +26,25 @@ export async function POST(req: NextRequest) {
   const phone   = (body.get("phone") as string | null)?.trim() ?? "";
   const message = (body.get("message") as string | null)?.trim() ?? "";
 
-  // zorunlu alan kontrolü
   if (!name || !email || !message) {
     return NextResponse.json({ error: "Ad, e-posta ve mesaj zorunludur." }, { status: 400 });
   }
-
-  // e-posta format kontrolü
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return NextResponse.json({ error: "Geçersiz e-posta adresi." }, { status: 400 });
   }
-
-  // uzunluk limitleri
   if (name.length > 100 || email.length > 200 || phone.length > 30 || message.length > 2000) {
     return NextResponse.json({ error: "Alan çok uzun." }, { status: 400 });
+  }
+
+  // dosyaları oku — FormData'da birden fazla "photos" key'i olabilir
+  const photoEntries = body.getAll("photos") as File[];
+  const attachments: { filename: string; content: Buffer }[] = [];
+
+  for (const file of photoEntries) {
+    if (!(file instanceof File) || file.size === 0) continue;
+    if (file.size > 5 * 1024 * 1024) continue; // 5 MB per file limit
+    const buffer = Buffer.from(await file.arrayBuffer());
+    attachments.push({ filename: file.name, content: buffer });
   }
 
   try {
@@ -50,6 +53,7 @@ export async function POST(req: NextRequest) {
       to: TO_EMAIL,
       replyTo: email,
       subject: `Yeni Dövme Talebi — ${name}`,
+      attachments,
       html: `
         <div style="font-family: monospace; max-width: 600px; margin: 0 auto; background: #0a0a0a; color: #ffffff; padding: 32px; border-radius: 12px;">
           <h2 style="color: #ccff00; letter-spacing: 0.1em; margin: 0 0 24px;">YENİ RANDEVU TALEBİ</h2>
@@ -71,6 +75,11 @@ export async function POST(req: NextRequest) {
               <td style="padding: 12px 0; color: rgba(255,255,255,0.5); vertical-align: top;">Mesaj</td>
               <td style="padding: 12px 0; line-height: 1.6;">${message.replace(/\n/g, "<br>")}</td>
             </tr>
+            ${attachments.length > 0 ? `
+            <tr style="border-top: 1px solid rgba(255,255,255,0.1);">
+              <td style="padding: 12px 0; color: rgba(255,255,255,0.5);">Fotoğraf</td>
+              <td style="padding: 12px 0; color: rgba(204,255,0,0.8);">${attachments.length} dosya eklendi</td>
+            </tr>` : ""}
           </table>
           <p style="margin: 24px 0 0; color: rgba(255,255,255,0.3); font-size: 12px;">
             Noir Tattoo İletişim Formu — ${new Date().toLocaleString("tr-TR")}
@@ -79,9 +88,8 @@ export async function POST(req: NextRequest) {
       `,
     });
 
-    console.log("Resend result:", JSON.stringify(result));
     if (result.error) {
-      console.error("Resend error detail:", result.error);
+      console.error("Resend error:", result.error);
       return NextResponse.json({ error: result.error.message }, { status: 500 });
     }
     return NextResponse.json({ success: true });

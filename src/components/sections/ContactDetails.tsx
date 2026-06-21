@@ -142,6 +142,7 @@ export default function ContactDetails({
                 <p style={labelStyle}>{t("photoLabel")}</p>
                 <input
                   ref={fileInputRef}
+                  name="photos"
                   type="file"
                   accept="image/*"
                   multiple
