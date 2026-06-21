@@ -28,6 +28,7 @@
   },
   "about": {
     "label": "About",
+    "role": "Tattoo Artist",
     "heading1": "Technical",
     "heading2": "precision,",
     "typewriter": ["artistic expression.", "original design.", "timeless marks."],

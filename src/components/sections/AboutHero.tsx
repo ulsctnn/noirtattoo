@@ -2,8 +2,10 @@
 
 import Image from "next/image";
 import styles from "./aboutHero.module.css";
+import { useTranslations } from "next-intl";
 
 export default function AboutHero() {
+  const t = useTranslations("about");
   return (
     <section style={{ width: "100%", padding: "84px 8px 8px", background: "#ffffff" }}>
       <div className={`section-card ${styles.card}`}>
@@ -30,7 +32,7 @@ export default function AboutHero() {
         <div className={styles.contentGrid}>
           <div className={styles.textCol}>
             <h1 className={styles.name}>EREN CAN KAYA</h1>
-            <p className={styles.role}>Dövme Sanatçısı</p>
+            <p className={styles.role}>{t("role")}</p>
           </div>
           <div />
           <div />

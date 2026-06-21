@@ -28,6 +28,7 @@
   },
   "about": {
     "label": "Über mich",
+    "role": "Tattoo-Künstler",
     "heading1": "Technische",
     "heading2": "Präzision,",
     "typewriter": ["künstlerischer Ausdruck.", "originelles Design.", "zeitlose Spuren."],
