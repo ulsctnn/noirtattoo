@@ -120,7 +120,7 @@ export default async function Home() {
             morphTime={1}
             cooldownTime={0.25}
             className="font-bold"
-            textClassName="text-[#0a0a0a] font-[family-name:var(--font-geist)] uppercase tracking-[-0.04em]"
+            textClassName="text-white font-[family-name:var(--font-geist)] uppercase tracking-[-0.04em]"
           />
         </div>
 

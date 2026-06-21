@@ -1,19 +1,12 @@
 import { Resend } from "resend";
 import { NextRequest, NextResponse } from "next/server";
 
+export const runtime = "edge";
+
 const resend = new Resend(process.env.RESEND_API_KEY);
 const TO_EMAIL = process.env.CONTACT_EMAIL_TO || "thevoidink@gmail.com";
 
-const rateMap = new Map<string, number>();
-
 export async function POST(req: NextRequest) {
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0] ?? "unknown";
-  const now = Date.now();
-  if (now - (rateMap.get(ip) ?? 0) < 60_000) {
-    return NextResponse.json({ error: "Çok fazla istek. 1 dakika bekleyin." }, { status: 429 });
-  }
-  rateMap.set(ip, now);
-
   let body: FormData;
   try {
     body = await req.formData();
@@ -21,10 +14,12 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Geçersiz istek." }, { status: 400 });
   }
 
-  const name    = (body.get("name") as string | null)?.trim() ?? "";
-  const email   = (body.get("email") as string | null)?.trim() ?? "";
-  const phone   = (body.get("phone") as string | null)?.trim() ?? "";
-  const message = (body.get("message") as string | null)?.trim() ?? "";
+  const name        = (body.get("name") as string | null)?.trim() ?? "";
+  const email       = (body.get("email") as string | null)?.trim() ?? "";
+  const phoneRaw    = (body.get("phone") as string | null)?.trim() ?? "";
+  const countryCode = (body.get("countryCode") as string | null)?.trim() ?? "";
+  const phone       = phoneRaw ? `${countryCode} ${phoneRaw}` : "";
+  const message     = (body.get("message") as string | null)?.trim() ?? "";
 
   if (!name || !email || !message) {
     return NextResponse.json({ error: "Ad, e-posta ve mesaj zorunludur." }, { status: 400 });
@@ -36,15 +31,16 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Alan çok uzun." }, { status: 400 });
   }
 
-  // dosyaları oku — FormData'da birden fazla "photos" key'i olabilir
+  // dosyaları oku
   const photoEntries = body.getAll("photos") as File[];
-  const attachments: { filename: string; content: Buffer }[] = [];
+  const attachments: { filename: string; content: string }[] = [];
 
   for (const file of photoEntries) {
     if (!(file instanceof File) || file.size === 0) continue;
-    if (file.size > 5 * 1024 * 1024) continue; // 5 MB per file limit
-    const buffer = Buffer.from(await file.arrayBuffer());
-    attachments.push({ filename: file.name, content: buffer });
+    if (file.size > 5 * 1024 * 1024) continue;
+    const arrayBuf = await file.arrayBuffer();
+    const base64 = btoa(String.fromCharCode(...new Uint8Array(arrayBuf)));
+    attachments.push({ filename: file.name, content: base64 });
   }
 
   try {
@@ -89,7 +85,6 @@ export async function POST(req: NextRequest) {
     });
 
     if (result.error) {
-      console.error("Resend error:", result.error);
       return NextResponse.json({ error: result.error.message }, { status: 500 });
     }
     return NextResponse.json({ success: true });

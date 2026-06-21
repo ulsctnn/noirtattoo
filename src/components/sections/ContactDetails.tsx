@@ -12,6 +12,24 @@ const contactItems = [
   { label: "Instagram", value: "@inkthevoid.tattoo", href: "https://www.instagram.com/inkthevoid.tattoo/" },
 ];
 
+const countryCodes = [
+  { code: "+90", flag: "🇹🇷", name: "TR" },
+  { code: "+49", flag: "🇩🇪", name: "DE" },
+  { code: "+43", flag: "🇦🇹", name: "AT" },
+  { code: "+41", flag: "🇨🇭", name: "CH" },
+  { code: "+31", flag: "🇳🇱", name: "NL" },
+  { code: "+32", flag: "🇧🇪", name: "BE" },
+  { code: "+44", flag: "🇬🇧", name: "GB" },
+  { code: "+33", flag: "🇫🇷", name: "FR" },
+  { code: "+39", flag: "🇮🇹", name: "IT" },
+  { code: "+34", flag: "🇪🇸", name: "ES" },
+  { code: "+31", flag: "🇳🇱", name: "NL" },
+  { code: "+1",  flag: "🇺🇸", name: "US" },
+  { code: "+61", flag: "🇦🇺", name: "AU" },
+  { code: "+971", flag: "🇦🇪", name: "AE" },
+  { code: "+7",  flag: "🇷🇺", name: "RU" },
+];
+
 const labelStyle: CSSProperties = {
   fontSize: "11px",
   fontFamily: "var(--font-kode), monospace",
@@ -50,6 +68,7 @@ export default function ContactDetails({
   const [focused, setFocused] = useState<string | null>(null);
   const [hoverBtn, setHoverBtn] = useState(false);
   const [files, setFiles] = useState<File[]>([]);
+  const [countryCode, setCountryCode] = useState("+90");
   const fileInputRef = useRef<HTMLInputElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -130,7 +149,38 @@ export default function ContactDetails({
 
               <div>
                 <p style={labelStyle}>{t("phoneLabel")}</p>
-                <input name="phone" type="tel" placeholder={t("phonePlaceholder")} style={fieldStyle("phone")} onFocus={() => setFocused("phone")} onBlur={() => setFocused(null)} />
+                <div style={{ display: "flex", gap: "6px" }}>
+                  <select
+                    value={countryCode}
+                    onChange={(e) => setCountryCode(e.target.value)}
+                    style={{
+                      ...inputBase,
+                      width: "auto",
+                      flexShrink: 0,
+                      padding: "10px 8px",
+                      borderRadius: "14px",
+                      border: focused === "phone" ? "1px solid rgba(120,160,0,0.65)" : "1px solid rgba(0,0,0,0.12)",
+                      background: focused === "phone" ? "rgba(204,255,0,0.12)" : "rgba(255,255,255,0.6)",
+                      cursor: "pointer",
+                      fontSize: "12px",
+                    }}
+                  >
+                    {countryCodes.map((c) => (
+                      <option key={c.name + c.code} value={c.code}>
+                        {c.flag} {c.code}
+                      </option>
+                    ))}
+                  </select>
+                  <input
+                    name="phone"
+                    type="tel"
+                    placeholder={t("phonePlaceholder")}
+                    style={{ ...fieldStyle("phone"), flex: 1 }}
+                    onFocus={() => setFocused("phone")}
+                    onBlur={() => setFocused(null)}
+                  />
+                  <input type="hidden" name="countryCode" value={countryCode} />
+                </div>
               </div>
 
               <div>
