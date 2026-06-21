@@ -48,7 +48,7 @@
     "emailLabel": "E-Mail",
     "emailPlaceholder": "beispiel@mail.com",
     "phoneLabel": "Telefon",
-    "phonePlaceholder": "+90 5__ ___ __ __",
+    "phonePlaceholder": "555 123 45 67",
     "messageLabel": "Nachricht",
     "messagePlaceholder": "Beschreiben Sie Ihr Tattoo-Vorhaben...",
     "photoLabel": "Referenzfoto",
