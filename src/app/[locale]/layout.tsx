@@ -4,6 +4,7 @@ import "../globals.css";
 import LenisProvider from "@/components/LenisProvider";
 import PageTransition from "@/components/PageTransition";
 import FloatingNav from "@/components/FloatingNav";
+import WhatsAppButton from "@/components/WhatsAppButton";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { routing } from "@/i18n/routing";
@@ -218,6 +219,7 @@ export default async function LocaleLayout({
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
         <NextIntlClientProvider messages={messages}>
           <FloatingNav />
+          <WhatsAppButton />
           <LenisProvider>
             <PageTransition>{children}</PageTransition>
           </LenisProvider>
