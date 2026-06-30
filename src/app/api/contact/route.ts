@@ -14,6 +14,25 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Geçersiz istek." }, { status: 400 });
   }
 
+  const hcaptchaToken = (body.get("hcaptcha_token") as string | null)?.trim() ?? "";
+
+  if (!hcaptchaToken) {
+    return NextResponse.json({ error: "Captcha doğrulaması gerekli." }, { status: 400 });
+  }
+
+  const captchaVerify = await fetch("https://api.hcaptcha.com/siteverify", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      secret: process.env.HCAPTCHA_SECRET ?? "",
+      response: hcaptchaToken,
+    }),
+  });
+  const captchaResult = await captchaVerify.json() as { success: boolean };
+  if (!captchaResult.success) {
+    return NextResponse.json({ error: "Captcha doğrulaması başarısız." }, { status: 400 });
+  }
+
   const name        = (body.get("name") as string | null)?.trim() ?? "";
   const email       = (body.get("email") as string | null)?.trim() ?? "";
   const phoneRaw    = (body.get("phone") as string | null)?.trim() ?? "";

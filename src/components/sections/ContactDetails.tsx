@@ -2,6 +2,7 @@
 
 import { CSSProperties, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import HCaptcha from "@hcaptcha/react-hcaptcha";
 
 const MAP_SRC =
   "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d797.9437552203173!2d30.631565540517833!3d36.87180361013517!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14c3915fe20701c3%3A0x390381da06825746!2sVeys%20Art%20Tattoo%20Studio!5e0!3m2!1str!2str!4v1781516501129!5m2!1str!2str";
@@ -68,8 +69,10 @@ export default function ContactDetails({
   const [hoverBtn, setHoverBtn] = useState(false);
   const [files, setFiles] = useState<File[]>([]);
   const [countryCode, setCountryCode] = useState("+90");
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
+  const captchaRef = useRef<HCaptcha>(null);
 
   const fieldStyle = (name: string): CSSProperties => ({
     ...inputBase,
@@ -120,16 +123,25 @@ export default function ContactDetails({
               ref={formRef}
               onSubmit={async (e) => {
                 e.preventDefault();
+                if (!captchaToken) {
+                  setError("Lütfen robot olmadığınızı doğrulayın.");
+                  return;
+                }
                 setLoading(true);
                 setError(null);
                 const data = new FormData(e.currentTarget);
+                data.set("hcaptcha_token", captchaToken);
                 try {
                   const res = await fetch("/api/contact", { method: "POST", body: data });
                   const json = await res.json();
                   if (!res.ok) throw new Error(json.error || "Hata oluştu.");
                   setSent(true);
+                  captchaRef.current?.resetCaptcha();
+                  setCaptchaToken(null);
                 } catch (err) {
                   setError(err instanceof Error ? err.message : "Bir hata oluştu.");
+                  captchaRef.current?.resetCaptcha();
+                  setCaptchaToken(null);
                 } finally {
                   setLoading(false);
                 }
@@ -246,6 +258,15 @@ export default function ContactDetails({
                   </div>
                 )}
               </div>
+
+              <HCaptcha
+                ref={captchaRef}
+                sitekey={process.env.NEXT_PUBLIC_HCAPTCHA_SITE_KEY!}
+                onVerify={(token) => setCaptchaToken(token)}
+                onExpire={() => setCaptchaToken(null)}
+                theme="light"
+                size="normal"
+              />
 
               {error && (
                 <p style={{ fontSize: "12px", color: "#ff4444", fontFamily: "var(--font-inter), Inter, sans-serif", margin: "2px 0 0" }}>
